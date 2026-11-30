@@ -110,7 +110,7 @@ mark {
   border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(27,27,58,.05);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 16px; }
-.header-logo img { height: 46px; width: auto; display: block; } /* sized by height, like the Innovation School header */
+.header-logo img { height: 40px; width: auto; display: block; } /* sized by height, like the Innovation School header */
 .header-nav { margin-left: auto; display: flex; gap: 6px; }
 .header-nav a { padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .header-nav a:hover { background: var(--blue-soft); color: var(--blue); }
@@ -643,7 +643,7 @@ mark {
   .container { padding: 0 20px; }
   .header-nav { display: none; }
   .header-inner { justify-content: space-between; }
-  .header-logo img { height: 38px; }
+  .header-logo img { height: 32px; }
 
   .hero { padding-top: calc(var(--header-h) + 28px); padding-bottom: 60px; }
   .hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1; }
@@ -725,7 +725,7 @@ mark {
   .consent { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: none; }
 }
 @media (max-width: 380px) {
-  .header-logo img { height: 33px; }
+  .header-logo img { height: 28px; }
   .site-header .btn-sm { font-size: 13px; padding: 7px 10px; }
   .btn-lg { padding: 14px 18px; font-size: 16.5px; }
 }
