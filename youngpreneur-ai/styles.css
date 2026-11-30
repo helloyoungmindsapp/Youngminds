@@ -110,7 +110,7 @@ mark {
   border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(27,27,58,.05);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 16px; }
-.header-logo img { width: 168px; height: auto; }
+.header-logo img { height: 46px; width: auto; display: block; } /* sized by height, like the Innovation School header */
 .header-nav { margin-left: auto; display: flex; gap: 6px; }
 .header-nav a { padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .header-nav a:hover { background: var(--blue-soft); color: var(--blue); }
@@ -515,41 +515,51 @@ mark {
 
 /* ============ 07 EXPERIENCES ============ */
 .experiences { background: var(--cream); }
-.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.offer { display: flex; flex-direction: column; padding: 34px 32px; border: 2px solid var(--ink); border-radius: var(--radius-lg); }
+/* Three offers as one pricing component: equal columns, equal heights, and (with subgrid) the tag, price,
+   description and button of every card sit on the same lines. Mobile/tablet: one column. */
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; gap: 0 26px; }
+.offer {
+  grid-row: span 5; display: grid; grid-template-rows: subgrid; align-content: start;
+  padding: 28px 26px; border: 2px solid var(--ink); border-radius: var(--radius-lg);
+}
+.offer > .offer-tag { grid-row: 1; }
+.offer > h3 { grid-row: 2; }
+.offer > .offer-desc { grid-row: 3; }
+.offer > .of-list { grid-row: 4; }
+.offer > .btn { grid-row: 5; align-self: end; }
+.offer > .offer-refund { grid-row: 6; }
 .offer-99 { background: var(--white); box-shadow: 8px 8px 0 0 var(--ink-2); }
 .offer-999 { background: var(--navy); color: #fff; box-shadow: 8px 8px 0 0 var(--yellow); }
-.offer-tag { align-self: flex-start; font-size: 12.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-cta); }
+.offer-full { background: var(--white); box-shadow: 8px 8px 0 0 var(--blue); }
+.offer-tag { justify-self: start; align-self: start; font-size: 12px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-cta); }
 .offer-999 .offer-tag { background: var(--yellow); color: var(--ink); }
-.offer h3 { margin: 20px 0 12px; font-size: 1.5rem; font-weight: 800; }
-.offer-price { display: block; font-size: clamp(3rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-bottom: 6px; }
-.offer-desc { flex: 1; margin-bottom: 26px !important; color: var(--gray); font-size: 1.05rem; }
+.offer-full .offer-tag { background: var(--blue-soft); color: var(--blue); }
+.offer h3 { margin: 18px 0 10px; font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+.offer-price { display: block; font-size: clamp(2.6rem, 4.2vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-bottom: 8px; }
+.offer-full .offer-price { color: var(--blue); }
+.offer-desc { margin-bottom: 20px !important; color: var(--gray); font-size: 1rem; }
 .offer-999 .offer-desc { color: #c9cbe0; }
+.offer .btn-lg { min-height: 54px; padding: 14px 12px; font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 900px) { .offer .btn-lg { font-size: 13.5px; letter-spacing: .01em; } }
 .offer-foot { margin-top: 14px; text-align: center; font-size: 14px; color: var(--gray); }
 .offer-999 .offer-foot { color: #b9bbdc; }
 .offer-refund { margin-top: 10px; text-align: center; font-size: 14px; color: var(--yellow); }
-/* Full programme: spans both columns below the two experiences; same card language, blue accent */
-.offer-full {
-  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px 40px; align-items: center;
-  padding: 26px 30px; background: var(--white); box-shadow: 8px 8px 0 0 var(--blue);
-}
-.offer-full .offer-tag { background: var(--blue-soft); color: var(--blue); }
-.of-main { display: flex; flex-direction: column; }
-.of-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
-.offer-full .offer-price { display: inline; margin: 0; color: var(--blue); font-size: clamp(2.6rem, 4.6vw, 3.25rem); }
-.of-fee { font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gray); }
-.offer-full h3 { margin: 6px 0 6px; font-size: 1.3rem; }
-.offer-full .offer-desc { flex: none; margin: 0 !important; font-size: 1rem; }
-.of-side { display: flex; flex-direction: column; gap: 16px; }
-.of-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
-.of-list li { position: relative; padding-left: 28px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.of-list { display: grid; gap: 7px; margin-bottom: 20px; align-self: start; }
+.of-list li { position: relative; padding-left: 26px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
 .of-list li::before { /* tick */
-  content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--blue);
+  content: ""; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--blue);
 }
 .of-list li::after {
-  content: ""; position: absolute; left: 6px; top: 5px; width: 7px; height: 4px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: rotate(-45deg);
+  content: ""; position: absolute; left: 5px; top: 5.5px; width: 6px; height: 3.5px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg);
 }
-.offer-full .btn-lg { min-height: 52px; padding: 13px 24px; font-size: 16.5px; }
+@supports not (grid-template-rows: subgrid) { /* older browsers: plain equal-height cards, button at the bottom */
+  .offer { display: flex; flex-direction: column; }
+  .offer > .btn { margin-top: auto; }
+}
+@media (max-width: 899px) {
+  .offers { grid-template-columns: minmax(0, 560px); grid-template-rows: none; justify-content: center; gap: 26px; }
+  .offer { grid-row: auto; display: flex; flex-direction: column; }
+}
 
 /* ============ 08 FAQ (copied from /startup-idea-session/) ============ */
 .faq-section { padding-top: 88px; padding-bottom: 32px; }
@@ -633,7 +643,7 @@ mark {
   .container { padding: 0 20px; }
   .header-nav { display: none; }
   .header-inner { justify-content: space-between; }
-  .header-logo img { width: 140px; }
+  .header-logo img { height: 38px; }
 
   .hero { padding-top: calc(var(--header-h) + 28px); padding-bottom: 60px; }
   .hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1; }
@@ -687,13 +697,11 @@ mark {
   .v-who { margin-top: 20px; }
   .v-dots { margin-top: 18px; }
 
-  .offers { grid-template-columns: 1fr; gap: 26px; }
-  .offer { padding: 26px 22px; }
+  .offers { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .offer { padding: 24px 22px; }
   .offer-99 { box-shadow: 6px 6px 0 0 var(--ink-2); }
   .offer-999 { box-shadow: 6px 6px 0 0 var(--yellow); }
-  .offer-full { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; box-shadow: 6px 6px 0 0 var(--blue); }
-  .of-list { grid-template-columns: 1fr; gap: 7px; }
-  .of-side { gap: 14px; }
+  .offer-full { box-shadow: 6px 6px 0 0 var(--blue); }
 
   .faq-section { padding-top: 64px; }
   .faq-title { text-align: left; }
@@ -717,7 +725,7 @@ mark {
   .consent { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: none; }
 }
 @media (max-width: 380px) {
-  .header-logo img { width: 118px; }
+  .header-logo img { height: 33px; }
   .site-header .btn-sm { font-size: 13px; padding: 7px 10px; }
   .btn-lg { padding: 14px 18px; font-size: 16.5px; }
 }
