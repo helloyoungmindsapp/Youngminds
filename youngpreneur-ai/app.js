@@ -33,6 +33,9 @@
   });
   var refund = $("[data-refund]"); if (refund && t.refundTerms) { refund.textContent = t.refundTerms; refund.hidden = false; }
   $$("a[data-wa]").forEach(function (a) { a.href = waLink(C.contact && C.contact.whatsappMessage); });
+  // ₹20,000 full programme → WhatsApp with its own pre-filled enquiry (new tab)
+  var fp = C.fullProgramme || {};
+  $$("a[data-full-wa]").forEach(function (a) { a.href = waLink(fp.whatsappMessage); a.target = "_blank"; a.rel = "noopener"; });
 
   /* ---------- Header background on scroll (as ₹99 page) ---------- */
   var header = $(".site-header");

@@ -48,6 +48,15 @@ window.YP_CONFIG = {
     refundTerms: "",
   },
 
+  /* ---------------- FULL PROGRAMME (₹20,000) ----------------
+     "Apply for the full programme" opens a WhatsApp chat with the official
+     number (contact below) and this pre-filled message the visitor can edit.
+     Not the booking form. Also written in index.html for no-JS.          */
+  fullProgramme: {
+    whatsappMessage:
+      "Hi YoungMinds! I'm interested in joining the YoungPreneurAi 100-Day Full Programme (₹20,000). I'd like to know more about the enrolment process.",
+  },
+
   contact: {
     whatsappNumber: "919496040431",
     whatsappMessage: "Hi YoungMinds! I have a question about YoungPreneurAi.",

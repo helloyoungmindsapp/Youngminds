@@ -528,6 +528,28 @@ mark {
 .offer-foot { margin-top: 14px; text-align: center; font-size: 14px; color: var(--gray); }
 .offer-999 .offer-foot { color: #b9bbdc; }
 .offer-refund { margin-top: 10px; text-align: center; font-size: 14px; color: var(--yellow); }
+/* Full programme: spans both columns below the two experiences; same card language, blue accent */
+.offer-full {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px 40px; align-items: center;
+  padding: 26px 30px; background: var(--white); box-shadow: 8px 8px 0 0 var(--blue);
+}
+.offer-full .offer-tag { background: var(--blue-soft); color: var(--blue); }
+.of-main { display: flex; flex-direction: column; }
+.of-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
+.offer-full .offer-price { display: inline; margin: 0; color: var(--blue); font-size: clamp(2.6rem, 4.6vw, 3.25rem); }
+.of-fee { font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gray); }
+.offer-full h3 { margin: 6px 0 6px; font-size: 1.3rem; }
+.offer-full .offer-desc { flex: none; margin: 0 !important; font-size: 1rem; }
+.of-side { display: flex; flex-direction: column; gap: 16px; }
+.of-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.of-list li { position: relative; padding-left: 28px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.of-list li::before { /* tick */
+  content: ""; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--blue);
+}
+.of-list li::after {
+  content: ""; position: absolute; left: 6px; top: 5px; width: 7px; height: 4px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: rotate(-45deg);
+}
+.offer-full .btn-lg { min-height: 52px; padding: 13px 24px; font-size: 16.5px; }
 
 /* ============ 08 FAQ (copied from /startup-idea-session/) ============ */
 .faq-section { padding-top: 88px; padding-bottom: 32px; }
@@ -669,6 +691,9 @@ mark {
   .offer { padding: 26px 22px; }
   .offer-99 { box-shadow: 6px 6px 0 0 var(--ink-2); }
   .offer-999 { box-shadow: 6px 6px 0 0 var(--yellow); }
+  .offer-full { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; box-shadow: 6px 6px 0 0 var(--blue); }
+  .of-list { grid-template-columns: 1fr; gap: 7px; }
+  .of-side { gap: 14px; }
 
   .faq-section { padding-top: 64px; }
   .faq-title { text-align: left; }
