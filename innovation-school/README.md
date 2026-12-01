@@ -75,13 +75,18 @@ Same consent banner, consent key and GTM container (`GTM-5N65PMRQ`) as the other
 
 | Event | When | Parameters |
 |---|---|---|
-| `demo_cta_clicked` | any ₹199 demo button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `destination`, `booking_channel`, `demo_price` |
-| `whatsapp_contact_clicked` | any WhatsApp contact link | `cta_location` (fees_enrolment / final_contact / footer) |
-| `booking_completed` | **not sent** — a booking can't be verified from this page; send it only from the booking system | — |
-| `is_page_view`, `is_section_view`, `is_scroll_depth` | page, section ≥ 50% for 1 s, 25/50/75/90 % | `section_id`, `section_name`, `section_order`, `scroll_percentage` |
-| `is_journey_start` / `is_journey_phase_view` / `is_journey_complete` / `is_journey_milestone_select` | journey progress and taps | `journey_mode`, `phase_name`, `milestone_id`, `milestone_index` |
-| `is_domain_view`, `is_dt_stage_select`, `is_highlight_open`, `is_world_stage_view` | domain tile hovered, wheel stage chosen by the visitor, hero highlight opened, world-stage block seen | `domain`, `dt_stage`, `stage_index`, `highlight`, `interaction` |
-| `is_video_play` / `is_video_50` / `is_video_complete`, `is_fees_view`, `is_faq_open` | videos, fees, FAQ | `video_id`, `video_location`, `faq_id` |
+| `is_demo_cta_click` | any ₹199 demo button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `cta_text`, `destination_url` |
+| `is_whatsapp_enrolment_click` | any WhatsApp contact / enrolment link | `cta_location` (fees_enrolment / final_contact / footer), `cta_text`, `destination_url` |
+| `is_section_view` | Hero, Journey, Design Thinking, Beyond Programme, Mentorship, Hardware Kit, Real Learning, Pricing, FAQ (≥ 50 % visible for 1 s, once each) | `section_id`, `section_name`, `section_order` |
+| `is_scroll_depth` | 25 / 50 / 75 / 90 % | `scroll_percentage` |
+| `is_journey_phase_view` / `is_journey_phase_click` | phase reached on screen (once per phase) / journey stop tapped | `journey_phase` (start / tinkering / innovation / showcase), `phase_order`, `milestone_name` (click) |
+| `is_design_thinking_stage_click` | stage clicked or chosen by keyboard; automatic wheel steps are never sent | `stage_name`, `stage_order`, `interaction` |
+| `is_faq_open` | FAQ opened, once per question | `faq_question`, `faq_id` |
+| also | `is_journey_start` / `_complete`, `is_world_stage_view`, `is_domain_view`, `is_highlight_open`, `is_video_*` (only if a video is set) | |
+| **not sent** | `is_demo_form_submit` (booking happens in WhatsApp, so a submission can't be verified), `is_pricing_card_interaction` (fee cards are static), `is_opportunity_card_click` (cards aren't links) | |
+
+`destination_url` never includes the query string, so the pre-filled WhatsApp message is not sent. No names, phone numbers or form inputs are sent.
+GTM: tags "GA4 - Google tag (innovation-school)" and "GA4 - Event - Innovation School (is_*)". Import file: `D:\startup-idea-sessionnalytics\gtm-import-innovation-school.json`.
 
 A click is interest, not a booking.
 

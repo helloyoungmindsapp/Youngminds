@@ -13,21 +13,24 @@
      "Booking completed" cannot be verified from this page (WhatsApp /
      external booking page), so no such event is sent.
 
-   Events (all carry page_name="innovation_school" + page_path):
-     CONVERSION PATHS (tracked separately; a click is interest, never a booking):
-     demo_cta_clicked                any ₹199 demo booking button (cta_location, destination, booking_channel, demo_price)
-     whatsapp_contact_clicked        the WhatsApp contact CTA / footer link (cta_location)
-     booking_completed               NOT sent: bookings happen on WhatsApp / the external booking page and
-                                     cannot be verified here. Send it only from the booking system.
+   Events (all carry page_name="innovation_school" + page_path; GTM sends every is_* event except
+   is_page_view to GA4, only on /innovation-school/):
+     CONVERSION INTENT (a click is interest, never a booking):
+     is_demo_cta_click               any ₹199 demo button (cta_location, cta_text, destination_url)
+     is_whatsapp_enrolment_click     any WhatsApp contact / enrolment link (cta_location, cta_text, destination_url)
+     NOT SENT (cannot be verified from this page):
+       is_demo_form_submit           booking happens in WhatsApp / an external page; send it from the booking system
+       is_pricing_card_interaction   the Junior / Senior cards are static (no interaction to measure)
+       is_opportunity_card_click     the Beyond-the-programme cards are not links
      ENGAGEMENT:
-     is_page_view, is_section_view (section_id, section_name, section_order), is_scroll_depth (scroll_percentage)
-     is_journey_start / is_journey_phase_view / is_journey_complete (journey_mode, phase_name)
-     is_journey_milestone_select     milestone tapped (milestone_id, phase_name, milestone_index)
-     is_domain_view                  domain tile hovered, once each (domain)
-     is_highlight_open               hero highlight card opened, once each (highlight, interaction: tap | hover)
-     is_dt_stage_select              Design Thinking stage picked by the visitor (automatic steps are not tracked) (dt_stage, stage_index, interaction)
-     is_video_play / is_video_50 / is_video_complete   once per video (video_id, video_location)
-     is_fees_view, is_faq_open (faq_id)
+     is_section_view                 9 sections, once each (section_id, section_name, section_order)
+     is_scroll_depth                 25 / 50 / 75 / 90 % (scroll_percentage)
+     is_journey_phase_view           journey reaches a phase on screen, once per phase (journey_phase, phase_order)
+     is_journey_phase_click          a journey stop tapped (journey_phase, phase_order, milestone_name)
+     is_design_thinking_stage_click  stage chosen by the visitor; automatic steps are never sent (stage_name, stage_order, interaction)
+     is_faq_open                     FAQ opened, once per question (faq_question, faq_id)
+     also: is_journey_start / is_journey_complete, is_world_stage_view, is_domain_view, is_highlight_open,
+           is_video_play / is_video_50 / is_video_complete (only if a video is configured)
    Debug: add ?ym_debug=1 to the URL to log every event in the console.
    ===================================================================== */
 (function () {
@@ -48,9 +51,9 @@
   gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
 
   var consentState = null, queue = [];
-  var PARAM_KEYS = ["cta_location", "destination", "booking_channel", "link_purpose", "section_id", "section_name", "section_order",
-    "scroll_percentage", "journey_mode", "milestone_id", "week", "phase_name", "milestone_index", "grade", "dt_stage", "stage_index",
-    "interaction", "component_name", "components_explored", "domain", "highlight", "plan", "demo_price", "video_id", "video_location", "faq_id"];
+  var PARAM_KEYS = ["cta_location", "cta_text", "destination_url", "section_id", "section_name", "section_order", "scroll_percentage",
+    "journey_phase", "phase_order", "milestone_name", "journey_mode", "stage_name", "stage_order", "interaction",
+    "domain", "highlight", "video_id", "video_location", "faq_question", "faq_id"];
   function track(event, params) {
     var data = { event: event, page_name: PAGE_NAME, page_path: PAGE_PATH };
     for (var r = 0; r < PARAM_KEYS.length; r++) data[PARAM_KEYS[r]] = undefined; // never leak values between events
@@ -129,32 +132,34 @@
      ===================================================================== */
   track("is_page_view", {});
 
+  // URL without query string or hash: never sends the pre-filled WhatsApp message or anything typed
   function destOf(a) {
-    try { var u = new URL(a.href, location.href); return u.origin === location.origin ? u.pathname + u.hash : u.origin + u.pathname; } // drops ?text=…
+    try { var u = new URL(a.href, location.href); return u.origin + u.pathname; }
     catch (e) { return ""; }
   }
+  function textOf(a) { return (a.textContent || "").replace(/\s+/g, " ").replace(/[→]/g, "").trim().slice(0, 100); }
   // The two conversion paths (capture phase; links still open normally). Each click sends exactly one event.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a"); if (!a || !a.href) return;
     if (a.hasAttribute("data-book")) {
-      track("demo_cta_clicked", { cta_location: a.getAttribute("data-cta") || "other", destination: destOf(a),
-        booking_channel: /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href) ? "whatsapp" : "booking_page",
-        demo_price: (C.demo && C.demo.price) || "" });
+      track("is_demo_cta_click", { cta_location: a.getAttribute("data-cta") || "other", cta_text: textOf(a), destination_url: destOf(a) });
     } else if (a.hasAttribute("data-wa")) {
-      track("whatsapp_contact_clicked", { cta_location: a.getAttribute("data-wa") || "other" });
+      track("is_whatsapp_enrolment_click", { cta_location: a.getAttribute("data-wa") || "other", cta_text: textOf(a), destination_url: destOf(a) });
     }
   }, true);
 
   // Interaction events dispatched by app.js
   function on(name, fn) { document.addEventListener(name, function (e) { fn(e.detail || {}); }); }
   on("is:journeystart", function (d) { track("is_journey_start", { journey_mode: d.mode }); });
-  on("is:milestone", function (d) { track("is_journey_milestone_select", { milestone_id: d.milestone, phase_name: d.phase, milestone_index: d.index }); });
-  on("is:phaseview", function (d) { track("is_journey_phase_view", { phase_name: d.phase, journey_mode: d.mode }); });
+  var PHASE_ORDER = { start: 1, tinkering: 2, innovation: 3, showcase: 4 };
+  on("is:milestone", function (d) { track("is_journey_phase_click", { journey_phase: d.phase, phase_order: PHASE_ORDER[d.phase] || 0, milestone_name: d.milestone }); });
+  on("is:phaseview", function (d) { track("is_journey_phase_view", { journey_phase: d.phase, phase_order: PHASE_ORDER[d.phase] || 0, journey_mode: d.mode }); });
   on("is:journeycomplete", function (d) { track("is_journey_complete", { journey_mode: d.mode }); });
   on("is:worldstage", function () { track("is_world_stage_view", {}); });
   on("is:domain", function (d) { track("is_domain_view", { domain: d.domain }); });
   on("is:highlight", function (d) { track("is_highlight_open", { highlight: d.highlight, interaction: d.interaction }); });
-  on("is:dtstage", function (d) { track("is_dt_stage_select", { dt_stage: d.stage, stage_index: d.index, interaction: d.interaction }); });
+  // only visitor clicks / key presses reach here; the automatic wheel animation never emits is:dtstage with an interaction
+  on("is:dtstage", function (d) { if (!d.interaction) return; track("is_design_thinking_stage_click", { stage_name: d.stage, stage_order: d.index, interaction: d.interaction }); });
   var vSeen = {};
   on("is:video", function (d) {
     var k = d.kind + ":" + d.video_id; if (vSeen[k]) return; vSeen[k] = true;
@@ -169,18 +174,15 @@
 
   // Section views (≥50% of the section, or of the screen for tall ones, for 1 s; once each)
   var SECTIONS = [
-    { id: "hero", name: "Hero + Highlights", sel: "section.hero" },
-    { id: "journey", name: "Learning Journey", sel: "#journey" },
-    { id: "domains", name: "Domains & Tools", sel: "#domains" },
-    { id: "beacon", name: "Quiet Status Beacon", sel: "#beacon" },
+    { id: "hero", name: "Hero", sel: "section.hero" },
+    { id: "journey", name: "Journey", sel: "#journey" },
     { id: "design_thinking", name: "Design Thinking", sel: "#learn" },
-    { id: "competitions", name: "Beyond the programme", sel: "#competitions" },
-    { id: "mentoring_kit", name: "Mentoring & Hardware Kit", sel: "#mentoring" },
-    { id: "proof", name: "Student & Parent Proof", sel: "#proof" },
-    { id: "demo", name: "Demo Booking", sel: "#demo" },
-    { id: "fees", name: "Programme Fees", sel: "#fees" },
+    { id: "beyond_programme", name: "Beyond Programme", sel: "#competitions" },
+    { id: "mentorship", name: "Mentorship", sel: "#mentoring .mk-mentor" },
+    { id: "hardware_kit", name: "Hardware Kit", sel: "#mentoring .mk-kit" },
+    { id: "real_learning", name: "Real Learning", sel: "#proof" },
+    { id: "pricing", name: "Pricing", sel: "#fees" },
     { id: "faq", name: "FAQ", sel: "#faq" },
-    { id: "final_contact", name: "Final Contact", sel: "section.final" },
   ];
   if ("IntersectionObserver" in window) {
     var th = []; for (var ti = 0; ti <= 20; ti++) th.push(ti / 20);
@@ -195,7 +197,6 @@
           timers.set(en.target, setTimeout(function () {
             timers.delete(en.target); if (sx.done) return; sx.done = true; io.unobserve(en.target);
             track("is_section_view", { section_id: sx.id, section_name: sx.name, section_order: sx.order });
-            if (sx.id === "fees") track("is_fees_view", {});
           }, 1000));
         } else if (!vis && timers.has(en.target)) { clearTimeout(timers.get(en.target)); timers.delete(en.target); }
       });
@@ -213,7 +214,8 @@
   document.addEventListener("toggle", function (e) {
     var d = e.target; if (!d || d.tagName !== "DETAILS" || !d.open || !d.hasAttribute("data-faq")) return;
     var id = d.getAttribute("data-faq"); if (faqSeen[id]) return; faqSeen[id] = true;
-    track("is_faq_open", { faq_id: id });
+    var q = d.querySelector("summary"); // the question shown on the page (no visitor input)
+    track("is_faq_open", { faq_question: q ? q.textContent.replace(/\s+/g, " ").trim().slice(0, 100) : id, faq_id: id });
   }, true);
 
   // Scroll depth
