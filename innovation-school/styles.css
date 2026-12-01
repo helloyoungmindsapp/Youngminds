@@ -232,10 +232,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .world-lead { margin: 0 0 18px; color: #dfe2fb; font-size: 1.02rem; line-height: 1.45; }
 .world .hl-coral { color: var(--coral); }
 .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 6px; height: 250px; }
-.ladder li { height: calc(34% + var(--i) * 16.5%); display: flex; flex-direction: column; gap: 4px; padding: 8px 7px; border-radius: 10px 10px 4px 4px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.28); transform-origin: bottom; }
-.ladder li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 800; }
-.ladder b { font-size: 12.5px; line-height: 1.2; }
-.ladder small { font-size: 10.5px; color: #d6d9f5; line-height: 1.2; }
+.ladder li { height: calc(34% + var(--i) * 16.5%); min-height: fit-content; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 9px 9px 10px; text-align: left; overflow-wrap: break-word; border-radius: 10px 10px 4px 4px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.28); transform-origin: bottom; }
+.ladder li span { display: grid; place-items: center; flex: none; margin-bottom: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 800; }
+.ladder b { display: block; font-size: 12.5px; line-height: 1.2; }
+.ladder small { display: block; margin-top: 4px; font-size: 10.5px; color: #d6d9f5; line-height: 1.3; }
 .ladder li:nth-child(3) { background: var(--coral); border-color: var(--ink); box-shadow: 0 0 0 4px rgba(239,58,93,.25); }
 .ladder li:nth-child(4) { background: var(--mint); border-color: var(--ink); }
 .ladder li:nth-child(5) { background: var(--blue); border-color: var(--ink); }
@@ -614,10 +614,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   .world { grid-template-columns: 1fr; gap: 18px; padding: 20px 16px; margin-top: 30px; box-shadow: 6px 6px 0 0 var(--yellow); }
   .world h3 { margin-bottom: 12px; }
   .ladder { grid-template-columns: 1fr; height: auto; gap: 6px; }
-  .ladder li { height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; margin-left: calc(var(--i) * 10px); border-radius: 10px; transform-origin: left; }
+  .ladder li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: center; height: auto; min-height: 0; padding: 9px 12px; margin-left: calc(var(--i) * 10px); border-radius: 10px; transform-origin: left; }
+  .ladder li span { grid-row: 1 / 3; margin-bottom: 0; }
+  .ladder li b, .ladder li small { grid-column: 2; }
   .js .world:not(.go) .ladder li { transform: scaleX(.3); }
   .ladder b { font-size: 14px; }
-  .ladder small { font-size: 12px; }
+  .ladder small { margin-top: 2px; font-size: 12px; }
   .mk-card { padding: 18px; }
   .mk-card h2 { font-size: 1.55rem; }
   .mentor-points li { padding: 8px 10px; }
