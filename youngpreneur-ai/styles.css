@@ -515,46 +515,48 @@ mark {
 
 /* ============ 07 EXPERIENCES ============ */
 .experiences { background: var(--cream); }
-/* Three offers as one pricing component: equal columns, equal heights, and (with subgrid) the tag, price,
-   description and button of every card sit on the same lines. Mobile/tablet: one column. */
-.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; gap: 0 26px; }
+/* Three offers as one pricing component (order: full programme → 7-day → ₹99). Equal columns and heights;
+   with subgrid, every card's label, name, benefits, price and button sit on the same lines.
+   Card hierarchy: label → name → benefits → price → CTA. Mobile/tablet: one column, same order. */
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto; gap: 0 26px; }
 .offer {
+  --accent: var(--green-cta); --tick: var(--green-cta); --tick-mark: #fff; --rule: var(--line);
   grid-row: span 5; display: grid; grid-template-rows: subgrid; align-content: start;
-  padding: 28px 26px; border: 2px solid var(--ink); border-radius: var(--radius-lg);
+  padding: 28px 26px 26px; border: 2px solid var(--ink); border-radius: var(--radius-lg);
 }
 .offer > .offer-tag { grid-row: 1; }
 .offer > h3 { grid-row: 2; }
-.offer > .offer-desc { grid-row: 3; }
-.offer > .of-list { grid-row: 4; }
+.offer > .offer-list { grid-row: 3; }
+.offer > .offer-price { grid-row: 4; }
 .offer > .btn { grid-row: 5; align-self: end; }
 .offer > .offer-refund { grid-row: 6; }
+.offer-full { --accent: var(--blue); --tick: var(--blue); background: var(--white); box-shadow: 8px 8px 0 0 var(--blue); }
+.offer-999 { --accent: #fff; --tick: var(--yellow); --tick-mark: var(--ink); --rule: rgba(255,255,255,.16); background: var(--navy); color: #fff; box-shadow: 8px 8px 0 0 var(--yellow); }
 .offer-99 { background: var(--white); box-shadow: 8px 8px 0 0 var(--ink-2); }
-.offer-999 { background: var(--navy); color: #fff; box-shadow: 8px 8px 0 0 var(--yellow); }
-.offer-full { background: var(--white); box-shadow: 8px 8px 0 0 var(--blue); }
 .offer-tag { justify-self: start; align-self: start; font-size: 12px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-cta); }
 .offer-999 .offer-tag { background: var(--yellow); color: var(--ink); }
 .offer-full .offer-tag { background: var(--blue-soft); color: var(--blue); }
-.offer h3 { margin: 18px 0 10px; font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
-.offer-price { display: block; font-size: clamp(2.6rem, 4.2vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-bottom: 8px; }
-.offer-full .offer-price { color: var(--blue); }
-.offer-desc { margin-bottom: 20px !important; color: var(--gray); font-size: 1rem; }
-.offer-999 .offer-desc { color: #c9cbe0; }
+.offer h3 { margin: 16px 0 16px; font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+.offer-list { display: grid; gap: 10px; align-content: start; }
+.offer-list li { position: relative; padding-left: 28px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.offer-999 .offer-list li { color: #e3e5f5; }
+.offer-list li::before { /* tick in the card's accent colour */
+  content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--tick);
+}
+.offer-list li::after {
+  content: ""; position: absolute; left: 5.5px; top: 7px; width: 6px; height: 3.5px; border: solid var(--tick-mark); border-width: 0 0 2px 2px; transform: rotate(-45deg);
+}
+.offer-price { /* sits after the benefits, on the same line in every card */
+  display: block; margin: 20px 0 16px; padding-top: 16px; border-top: 1.5px solid var(--rule);
+  font-size: clamp(2.4rem, 3.8vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--accent);
+}
+.offer-99 .offer-price { color: var(--ink); }
 .offer .btn-lg { min-height: 54px; padding: 14px 12px; font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
 @media (max-width: 1100px) and (min-width: 900px) { .offer .btn-lg { font-size: 13.5px; letter-spacing: .01em; } }
-.offer-foot { margin-top: 14px; text-align: center; font-size: 14px; color: var(--gray); }
-.offer-999 .offer-foot { color: #b9bbdc; }
 .offer-refund { margin-top: 10px; text-align: center; font-size: 14px; color: var(--yellow); }
-.of-list { display: grid; gap: 7px; margin-bottom: 20px; align-self: start; }
-.of-list li { position: relative; padding-left: 26px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.of-list li::before { /* tick */
-  content: ""; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--blue);
-}
-.of-list li::after {
-  content: ""; position: absolute; left: 5px; top: 5.5px; width: 6px; height: 3.5px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg);
-}
-@supports not (grid-template-rows: subgrid) { /* older browsers: plain equal-height cards, button at the bottom */
+@supports not (grid-template-rows: subgrid) { /* older browsers: plain equal-height cards, price + button at the bottom */
   .offer { display: flex; flex-direction: column; }
-  .offer > .btn { margin-top: auto; }
+  .offer > .offer-price { margin-top: auto; }
 }
 @media (max-width: 899px) {
   .offers { grid-template-columns: minmax(0, 560px); grid-template-rows: none; justify-content: center; gap: 26px; }
