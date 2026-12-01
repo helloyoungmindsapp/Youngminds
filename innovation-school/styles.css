@@ -347,7 +347,13 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .statement { padding: 8px 0 72px; background: var(--white); }
 .statement-box { margin: 0; padding: clamp(44px, 7vw, 88px) clamp(22px, 6vw, 80px); border-radius: var(--r-xl); background: #E9EAFB; border: 2px solid var(--ink); box-shadow: 8px 8px 0 0 var(--blue);
   text-align: center; font-weight: 800; font-size: clamp(2rem, 5.4vw, 4.2rem); line-height: 1.08; letter-spacing: -.025em; color: var(--ink); }
-.statement-box > span { display: block; }
+.statement-box > span { display: block; text-wrap: balance; }
+.statement-box .sb, .statement-box .hl-coral { display: block; }
+.statement-box .st-a { font-size: .72em; color: var(--ink); }
+/* "demonstrate" crossed out with a hand-drawn-feeling red line (through the word, not under it) */
+.statement-box .strike { position: relative; display: inline-block; text-decoration: none; }
+.statement-box .strike::after { content: ""; position: absolute; left: -4%; right: -4%; top: 50%; height: .13em; margin-top: -.02em; border-radius: .1em; background: var(--coral); transform: rotate(-4deg); pointer-events: none; }
+.statement-box .st-b { margin-top: .32em; }
 .statement-box .hl-coral { color: var(--coral); }
 
 /* ============ 10. PROOF ============ */
@@ -688,5 +694,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 @media (max-width: 760px) {
   .statement { padding: 0 0 50px; }
   .statement-box { box-shadow: 6px 6px 0 0 var(--blue); font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
-  .statement-box .sb { display: block; }
+  .statement-box .sb { display: inline; }
+  .statement-box .st-a { font-size: .78em; }
 }

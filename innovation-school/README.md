@@ -194,10 +194,10 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
   - The grid has 3 columns on desktop, 2 on tablet (≤1000px) and 1 on small phones (≤560px).
   - The eligibility disclaimer under the cards is removed.
 - **Brand statement** (its own band after Beyond the programme, text only):
-  - Text: "We turn curious minds / into creators of / **real-world innovations.**", with the last line in `#ef3a5d`.
+  - Text: "We don't prepare children / just to ~~demonstrate~~." (bold black, slightly smaller) then "We prepare them to / **create real innovations.**" (large, with the last line in `#ef3a5d`).
+  - "demonstrate" alone is crossed out by a slightly angled `#ef3a5d` line through the middle of the word (`.strike::after`).
   - Styling: a lavender box (`#E9EAFB`) with the page's ink border and blue offset shadow.
-  - On phones it breaks as "We turn / curious minds / …".
-  - It replaces the earlier "We don't prepare children just to demonstrate something…" statement.
+  - It replaced "We turn curious minds into creators of real-world innovations." (deployed in 28fc9f2), which itself replaced an earlier wording.
 - **Placeholder cards removed**: the local-preview "Content needed" cards (student project, parent testimonial, student video review) are gone completely.
   - That includes the `#proof-items` block, the `proof()` renderer in `app.js`, the `studentStories` / `testimonials` config and the card CSS.
   - "See it happening" keeps its real photo collage and caption.
