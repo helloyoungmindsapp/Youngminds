@@ -76,14 +76,49 @@ Same consent banner, consent key and GTM container (`GTM-5N65PMRQ`) as the other
 | Event | When | Parameters |
 |---|---|---|
 | `demo_cta_clicked` | any ₹199 demo button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `destination`, `booking_channel`, `demo_price` |
-| `whatsapp_contact_clicked` | WhatsApp contact CTA or footer link | `cta_location` (final_contact / footer) |
+| `whatsapp_contact_clicked` | any WhatsApp contact link | `cta_location` (fees_enrolment / final_contact / footer) |
 | `booking_completed` | **not sent** — a booking can't be verified from this page; send it only from the booking system | — |
 | `is_page_view`, `is_section_view`, `is_scroll_depth` | page, section ≥ 50% for 1 s, 25/50/75/90 % | `section_id`, `section_name`, `section_order`, `scroll_percentage` |
 | `is_journey_start` / `is_journey_phase_view` / `is_journey_complete` / `is_journey_milestone_select` | journey progress and taps | `journey_mode`, `phase_name`, `milestone_id`, `milestone_index` |
-| `is_domain_view`, `is_dt_stage_select`, `is_kit_explore` | domain tile hovered, wheel stage chosen, kit part opened | `domain`, `dt_stage`, `stage_index`, `interaction`, `component_name` |
+| `is_domain_view`, `is_dt_stage_select`, `is_highlight_open`, `is_world_stage_view` | domain tile hovered, wheel stage chosen by the visitor, hero highlight opened, world-stage block seen | `domain`, `dt_stage`, `stage_index`, `highlight`, `interaction` |
 | `is_video_play` / `is_video_50` / `is_video_complete`, `is_fees_view`, `is_faq_open` | videos, fees, FAQ | `video_id`, `video_location`, `faq_id` |
 
-A click is interest, not a booking. To send these to GA4: update `/privacy-policy/` to cover this page (the under-18 DPDP review applies, and this audience is younger), then add a GTM trigger for this path and the events above, and test with `?ym_debug=1`.
+A click is interest, not a booking.
+
+### Switching on GA4 for this page (decisions for YoungMinds)
+
+The live GTM container only fires on `/startup-idea-session/` and `/youngpreneur-ai/`. On `/innovation-school/`, GTM
+loads after **Accept**, but **no tag fires, so nothing reaches GA4** (checked on the live site, 1 Dec 2026).
+
+1. **Legal check first.** This page is for Grades 3–9 (about ages 8–15), younger than the other pages. The open DPDP
+   under-18 review (due Feb 2027) applies, and a cookie-banner "Accept" is not verifiable parental consent. Get a
+   lawyer's OK before step 3.
+2. **Privacy policy.** Branch `feature/innovation-school-analytics` updates `/privacy-policy/` to cover this page.
+   Changes: three pages instead of two, Innovation School measurement, ages "8 to 18, or their parents",
+   Cookie settings available on all three pages, and the date. Deploy it **before** publishing GTM.
+3. **GTM (`GTM-5N65PMRQ`)**: create a new workspace and make these changes:
+   - **Google tag** (G-41KZ12WXRK): change the page-view trigger regex to
+     `^/(startup-idea-session|youngpreneur-ai|innovation-school)/?$`.
+   - **Data Layer Variables** (Version 2); add any that don't exist yet:
+     `page_name`, `cta_location`, `destination`, `booking_channel`, `demo_price`, `section_id`, `section_name`,
+     `section_order`, `scroll_percentage`, `journey_mode`, `phase_name`, `milestone_id`, `milestone_index`,
+     `dt_stage`, `stage_index`, `domain`, `highlight`, `interaction`, `video_id`, `video_location`, `faq_id`.
+   - **Trigger** "IS – events": Custom Event, event name (regex)
+     `^(is_.*|demo_cta_clicked|whatsapp_contact_clicked)$`, with the condition Page Path matches RegEx
+     `^/innovation-school/?$`.
+   - **GA4 Event tag** "IS – GA4 events": event name `{{Event}}`, parameters = the variables above, firing on
+     "IS – events".
+   - Leave Meta Pixel paused, and keep ad storage denied.
+4. **GA4**: register these as event-scoped custom dimensions, if they don't exist yet: `page_name`, `cta_location`,
+   `phase_name`, `dt_stage`, `domain`, `faq_id`, `interaction`. Optionally mark `demo_cta_clicked` and
+   `whatsapp_contact_clicked` as key events, labelled as clicks, not bookings.
+5. **Test** in GTM Preview on `https://www.youngminds.app/innovation-school/?ym_debug=1`:
+   - **Accept**: `page_view`, then one `demo_cta_clicked` per demo click and one `whatsapp_contact_clicked` per
+     WhatsApp click, all visible in GA4 DebugView.
+   - **Decline**: nothing loads.
+   - **Cookie settings → Decline**: tracking stops.
+   - The other two pages still report as before.
+6. Publish the GTM version with a note ("v5: Innovation School").
 
 ## Local preview
 
