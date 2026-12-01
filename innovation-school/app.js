@@ -259,7 +259,7 @@
   (function dtWheel() {
     var box = $("#dtw"); if (!box) return;
     var segs = $$(".dtw-seg", box), cap = $("#dtw-caption"), orbit = $("#dtw-orbit-on");
-    var MS = 3500, cur = 0, turns = 0, timer = null, hold = false, visible = false;
+    var MS = 1500, cur = 0, turns = 0, timer = null, hold = false, visible = false;
     function show(i, how) {
       var next = (i + segs.length) % segs.length;
       var stepCount = how ? ((next - cur + segs.length) % segs.length) : (next === 0 && cur === segs.length - 1 ? 1 : next - cur);
@@ -284,8 +284,6 @@
         else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(cur - 1 + segs.length, "keyboard"); segs[cur].focus(); }
       });
     });
-    box.addEventListener("mouseenter", function () { hold = true; sync(); });
-    box.addEventListener("mouseleave", function () { hold = false; sync(); });
     box.addEventListener("focusin", function () { hold = true; sync(); });
     box.addEventListener("focusout", function () { hold = false; sync(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .3 }).observe(box);

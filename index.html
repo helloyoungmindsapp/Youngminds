@@ -652,6 +652,12 @@
     display:inline-block;
   }
 
+  /* Whole programme card clickable: invisible overlay link; the visible button stays on top */
+  .program-card--link{ cursor:pointer; }
+  .program-card__overlay{ position:absolute; inset:0; z-index:2; border-radius:inherit; }
+  .program-card--link .program-btn{ z-index:3; }
+  .program-card--link:hover .program-btn::after{ transform:translate(6px,6px); }
+
   .program-btn::after{
     content:"";
     position:absolute;
@@ -1973,23 +1979,24 @@
 
     <!-- Program: InnovationSchool -->
 
-      <div class="program-card" id="innovation-school" style="box-shadow: #F77F8A 9px 9px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;">
+      <div class="program-card program-card--link" id="innovation-school" style="box-shadow: #F77F8A 9px 9px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;">
         <div class="program-card__image">
           <img src="./images/Innovation-school.jpg" alt="Two students holding trophies and certificates on stage">
         </div>
+        <a class="program-card__overlay" href="/innovation-school/" aria-hidden="true" tabindex="-1"></a>
         <div class="program-card__body">
           <div class="program-card__title-row">
             <h2 class="program-card__title">InnovationSchool</h2>
-            <span class="program-card__subtitle">24 weeks. 15+ real builds. One national stage.</span>
+            <span class="program-card__subtitle">24 weeks. Hands-on projects. Real innovation.</span>
           </div>
-          <p class="program-card__desc">Your child builds 15+ real innovations across electronics, coding, AI, and design, then takes one to national competition. Grade-based. Same coach, all year.</p>
+          <p class="program-card__desc">A grade-based innovation programme where students explore technology, build projects and develop a real innovation to present on stage.</p>
           <hr class="program-card__divider">
           <ul class="program-card__features">
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>15+ hands-on builds — electronics, coding, AI, design</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Real innovation project submitted to national competition</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>YoungInnovator Certification — earned through build and pitch</li>
+            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hands-on builds — electronics, sensors, coding, AI</li>
+            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly 1:1 live mentoring, hardware kit included</li>
+            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A real innovation project, presented on stage</li>
           </ul>
-          <a href="#" class="program-btn"><span class="program-btn__inner">Learn More</span></a>
+          <a href="/innovation-school/" class="program-btn"><span class="program-btn__inner">Learn More</span></a>
         </div>
         <div class="program-card__meta">
           <div class="program-card__meta-item">
@@ -1998,7 +2005,7 @@
           </div>
           <div class="program-card__meta-item">
             <div class="program-card__meta-label">Students Ages</div>
-            <div class="program-card__meta-value">Class 3 - 8</div>
+            <div class="program-card__meta-value">Grades 3 – 9</div>
           </div>
           <div class="program-card__meta-item">
             <div class="program-card__meta-label">Duration</div>
@@ -2006,7 +2013,7 @@
           </div>
           <div class="program-card__meta-item">
             <div class="program-card__meta-label">Format</div>
-            <div class="program-card__meta-value">Online · Live coach-led · Hardware kit included</div>
+            <div class="program-card__meta-value">Online · Weekly 1:1 mentoring · Hardware kit included</div>
           </div>
         </div>
       </div>
@@ -2298,8 +2305,8 @@
     <nav class="ym-footer__col" aria-label="Programs">
       <h3 class="ym-footer__col-title">Programs</h3>
       <ul class="ym-footer__links">
-        <li><a href="#youngpreneur">YoungPreneurAi</a></li>
-        <li><a href="#innovation-school">InnovationSchool</a></li>
+        <li><a href="https://www.youngminds.app/youngpreneur-ai/">YoungPreneurAi</a></li>
+        <li><a href="https://www.youngminds.app/innovation-school/">InnovationSchool</a></li>
       </ul>
     </nav>
 
