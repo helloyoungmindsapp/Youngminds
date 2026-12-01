@@ -1,0 +1,149 @@
+# Innovation School landing page — `/innovation-school/`
+
+Static page (HTML + CSS + vanilla JS, no build step), same conventions as `/youngpreneur-ai/` and `/startup-idea-session/`.
+Nothing outside this folder is changed except one entry in `/sitemap.xml`.
+
+| File | What it is |
+|---|---|
+| `index.html` | 15 parts: header, hero (explainer video), highlight badges, illustrated journey, domains & tools, Quiet Status Beacon story, Design Thinking wheel, competitions + InnoFest, mentoring + hardware kit, proof, ₹199 demo, fees, FAQ, final contact, footer |
+| `styles.css` | YoungMinds foundations (Gabarito, 1200px container, ink borders + offset shadows, shared FAQ / consent / sticky CTA) with the Innovation School identity: blue `#3C52D6` foundation, yellow `#FED700` accent, coral `#F93F51` identity (`#D3283A` for white-text buttons, `#C21B2E` coral text), off-white `#FAFAF7`, charcoal `#171717`, soft yellow / blue / coral / mint backgrounds |
+| `config.js` | **Everything to configure**: demo price, booking URL, WhatsApp messages, explainer video, domains, Design Thinking copy, kit inventory + hotspots, proof content, Terms URL, GTM |
+| `app.js` | Price + CTA wiring, journey board, domains, Design Thinking wheel, kit hotspots, proof cards, menu, sticky CTA, reveals |
+| `analytics.js` | Consent-first GTM loader (same as the other pages) + events |
+| `assets/brand/` | `innovation-school-logo.svg` (original, untouched) and `innovation-school-logo-web.svg` (transparent copy: the two full-canvas background paths removed, viewBox trimmed to the wordmark; glyphs and colours unchanged) |
+| `assets/journey2/` | 14 journey vignettes + the walking character (one consistent character) |
+| `assets/beacon/`, `assets/dt2/`, `assets/hero/`, `assets/kit/kit-grade8.svg` | Beacon storyboard frame, Design Thinking artefacts, hero poster, Grade 8 kit illustration |
+| `assets/mentor/` | Mubassir MK at NITI Aayog + workshop strip (real photos, cropped from the proposal PDF) |
+| `assets/art-src/` | `build_journey_art.py` (current art), `build_og.py` (share image), `build_art.py` (art for the previous version) |
+
+## The two conversion paths
+
+| Path | Buttons | Destination now | Event |
+|---|---|---|---|
+| **Book a ₹199 demo** (primary) | header, hero, demo section, final section, mobile sticky bar (`data-book`) | WhatsApp +91 94960 40431 with *"Hi YoungMinds! I'd like to book the ₹199 Innovation School demo session. Child's grade: … Preferred day/time: …"* — or `config.bookingUrl` once a booking page exists | `demo_cta_clicked` |
+| **Contact us on WhatsApp** (secondary) | final section, footer (`data-wa`) | WhatsApp +91 94960 40431 with *"Hi YoungMinds! I would like to know more about the Innovation School programme for my child."* — never the booking form | `whatsapp_contact_clicked` |
+
+Both are WhatsApp today because no separate Innovation School booking page exists; they open different pre-filled messages and are tracked separately. The YoungPreneurAi Google Form is not used.
+
+### Changing the demo price
+`config.demo.price` updates every `data-demo-price` element, the booking WhatsApp message and the analytics `demo_price` parameter. Also edit the static text in `index.html`'s `<meta name="description">` and `og:description` (crawlers don't run JavaScript), and regenerate the share image (`assets/art-src/build_og.py`).
+
+## The journey (signature section)
+
+One student (a girl with two hair buns, a blue hoodie with yellow drawstrings and a coral backpack; drawn by one function, so she stays consistent) walks a board-game road through 14 stops: **Welcome → 6 Tinkering stops → 6 Innovation stops → InnoFest**.
+- **Desktop:** the board has four rows on a yellow (Tinkering) and blue (Innovation) landscape, with a phase gate at the turn. Scrolling walks her along the road; the road fills in coral behind her; each milestone illustration comes into colour as she reaches it; the phase key highlights the current phase; she hands over to the InnoFest scene at the end. Tap a stop to walk there. No pinning: it never traps scrolling.
+- **Mobile:** a vertical road down the centre, with illustrations and labels alternating sides, phase banners, and the same student walking down.
+- **Reduced motion / no JavaScript:** every milestone is shown in full colour, with no walking character.
+- Stop text and positions are in `index.html` (`<li class="st" style="--x;--y">`, board units 1200 × 1130).
+
+## Sections removed (vs the previous version)
+Brand statement band, positioning block, grade explorer ("What They Build"), the long 24-week phase cards, the 8-item competition list with filters, the parent portfolio mock-up, the multi-card mentor section and repeated programme explanations.
+
+## Media that needs replacing
+
+| Slot | Now | Needed |
+|---|---|---|
+| Explainer video (`config.explainerVideo`) | Poster illustration; "placeholder" label on local previews only | Real programme explainer (MP4, 16:9, 1–3 min, + poster, optional captions) |
+| Journey / beacon / DT illustrations | Original SVGs (replaceable by file name) | Optional approved artwork, or real photos of the Quiet Status Beacon build |
+| Hardware kit (`config.kit.photo`) | Illustration of the Grade 8 kit | Real top-down kit photo (4:3), then adjust hotspot x / y |
+| Competition logos | Typographic badges | Official logos, only with each organiser's permission |
+| InnoFest | Illustration | Real InnoFest photos or video |
+| Proof (`config.studentStories`, `config.testimonials`) | Hidden on the live site; placeholders on previews | Real student projects, parent testimonials and student videos (written parent consent) |
+| Field photos (`assets/mentor/field-workshops-kerala.webp`) | Low-resolution crop from the PDF | Original full-resolution photos (and consent for the students visible) |
+
+## Content requiring confirmation
+
+1. **WhatsApp number**: the page uses the verified company number 94960 40431; the old proposal PDF printed 94978 40431.
+2. **₹199 demo**: confirm the booking flow charges ₹199. The ₹99 Startup Idea Session is a separate product.
+3. **"10+ projects"**: as instructed; earlier materials said "15+ builds". Confirm per grade.
+4. **1:1 mentoring**: the current Grade 8 curriculum is 1:1, 60 minutes a week; the earlier proposal described cohorts of 10–15. The page shows 1:1 only. Confirm for all grades.
+5. **Programme length and split**: the page avoids week numbers. The Grade 8 plan is 16 Tinkering + 8 Innovation weekly sessions, with InnoFest in Week 24 (and notes a 30-week backbone with flex weeks). Confirm per grade before adding durations.
+6. **Domains & tools**: shown as examples from the Grade 8 plan (electronics, sensors, robotics, 3D design, block coding + Python, web/apps, IoT, AI/computer vision). Animation, digital design and data science (from the handwritten list) are **not** shown because they're not in the current plan. Confirm the domains for other grades.
+7. **Hardware kit**: hotspots list the Grade 8 kit (curriculum hardware table / invoice). Confirm the kits for Grades 3–7 and 9, and any delivery charges.
+8. **Fees**: ₹21,500 (Grades 3–5) and ₹23,000 (Grades 6–9) "per programme", with instalments. Confirm they still apply with 1:1 mentoring.
+9. **Language**: Malayalam (from the proposal).
+10. **Between-session "Field Missions"**: mentioned in the FAQ ("a short hands-on mission between sessions"), from the curriculum. Confirm expected time.
+11. **Competitions shown**: ATL Marathon, Young Innovators Programme, School Youth Ideathon, Codeavour. Verify eligibility for each.
+12. **InnoFest** schedule and YoungInnovator certification requirements.
+13. **Mubassir MK credentials**: Certified Regional Mentor of Change (AIM · NITI Aayog); 1,000+ students coached.
+14. **Beacon code sample**: from `D:\Youngminds\Innovation School\Do_Not_Disturb_Status_Beacon\…ino` (switches a red LED via ON/OFF). It's labelled as the project's version 1, not as a specific student's work.
+15. **Terms & Conditions**: no page exists; the footer link appears once `config.legal.termsUrl` is set.
+
+## Analytics
+
+Same consent banner, consent key and GTM container (`GTM-5N65PMRQ`) as the other pages; nothing loads before **Accept**. All events carry `page_name: "innovation_school"`, `page_path`.
+
+| Event | When | Parameters |
+|---|---|---|
+| `demo_cta_clicked` | any ₹199 demo button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `destination`, `booking_channel`, `demo_price` |
+| `whatsapp_contact_clicked` | WhatsApp contact CTA or footer link | `cta_location` (final_contact / footer) |
+| `booking_completed` | **not sent** — a booking can't be verified from this page; send it only from the booking system | — |
+| `is_page_view`, `is_section_view`, `is_scroll_depth` | page, section ≥ 50% for 1 s, 25/50/75/90 % | `section_id`, `section_name`, `section_order`, `scroll_percentage` |
+| `is_journey_start` / `is_journey_phase_view` / `is_journey_complete` / `is_journey_milestone_select` | journey progress and taps | `journey_mode`, `phase_name`, `milestone_id`, `milestone_index` |
+| `is_domain_view`, `is_dt_stage_select`, `is_kit_explore` | domain tile hovered, wheel stage chosen, kit part opened | `domain`, `dt_stage`, `stage_index`, `interaction`, `component_name` |
+| `is_video_play` / `is_video_50` / `is_video_complete`, `is_fees_view`, `is_faq_open` | videos, fees, FAQ | `video_id`, `video_location`, `faq_id` |
+
+A click is interest, not a booking. To send these to GA4: update `/privacy-policy/` to cover this page (the under-18 DPDP review applies, and this audience is younger), then add a GTM trigger for this path and the events above, and test with `?ym_debug=1`.
+
+## Local preview
+
+```bash
+python -m http.server 5175 --directory D:/youngminds-website
+```
+
+Open `http://localhost:5175/innovation-school/?ym_debug=1`.
+
+## Post-build updates (25 Nov 2026)
+
+1. **Hero**: copy and hierarchy from the proposal's red hero. "Your child on an international stage." (bold white), "This is possible." (yellow highlight), "Not someday. Before they turn 16." (bold white). The hero is now YoungMinds blue so the white type reads; the programme description is unchanged.
+2. **Eyebrow**: GRADES 3–9 · 24 WEEKS · 1:1 PERSONALIZED MENTORING (yellow on blue, coral dot).
+3. **Highlights**: the ₹199 badge is removed (the ₹199 CTA is unchanged); four cards remain.
+4. **Roadmap**: two rows, 3 + 3 milestones. Tinkering: Explore technologies · Build different projects · Become a confident maker. Innovation: Discover a real problem · Build a solution · Test and improve. Plus Welcome and InnoFest. Titles only; the board is about half its previous height.
+5. **"Version 1, in code" card**: removed completely.
+6. **How it gets there (mobile)**: a vertical sequence with full 4:3 illustrations (no cropping) beside the text.
+7. **Highlight cards**: tap / click to open, hover preview on mouse devices, Esc or tap outside to close, keyboard accessible (`aria-expanded`). Event: `is_highlight_open`.
+8. **Design Thinking**: an automatic loop of five circular icons (heart, target, lightbulb, build, checklist), 3.5 s per stage with a timer ring, restarting after Test. Each stage has an icon, a name and one sentence. Pauses on hover / focus / off-screen and with a Pause button. No automatic movement with reduced motion. Visitors can pick a stage; only their picks are tracked.
+9. **Competitions**: NASA Space Apps Challenge, Skill India competitions, ATL Marathon, Young Innovators Programme, School Youth Ideathon and Codeavour, with level tags (International / National / Kerala), InnoFest and a no-guarantee line.
+10. **Mentorship**: "Personalised mentorship. Every step of the journey." — individual guidance, weekly live sessions, project feedback, independent thinking. Mubassir MK's name, photo and credentials are removed from this section (his photo file is no longer used on the page).
+11. **Hardware kit**: one picture and one message: "Everything they need to start building." Hotspots and component descriptions are removed.
+12. **Footer**: the same markup and CSS values as `/youngpreneur-ai/` (brand + links row, then copyright + cookie settings, `#f7faf8` background). YoungPreneurAi's footer has no social icons, so none are shown. The Terms link appears once `config.legal.termsUrl` is set.
+
+### Added to "Content requiring confirmation"
+- **Hero claims**: "Your child on an international stage. This is possible. Not someday. Before they turn 16." is aspirational copy from the proposal. Confirm you're comfortable with it (participation and selection are never guaranteed; the competitions section says so).
+- **"24 weeks"** in the eyebrow: confirm for all grades.
+- **Skill India competitions**: confirm which competition(s) are meant (e.g. IndiaSkills) and eligibility for school students.
+- **NASA Space Apps Challenge**: confirm local event participation and age rules.
+- **Competition logos**: add official logos only with the organisers' permission (typographic badges until then).
+- **Kit photo**: a real photo of the kit (config.kit.photo).
+
+## Design & UX refinements (1 Dec 2026)
+
+1. **Design Thinking**: a circular wheel (inline SVG) after the supplied DesignThinking reference. Five coloured arrow segments (Empathise yellow, Define coral-orange, Ideate pink, Prototype blue, Test green) run clockwise around a central "Design Thinking" circle. It advances every 3.5 s: the active segment lifts, its icon animates, a coral pathway arc travels round to it, and the caption below shows its name and one sentence. There are no visible controls (the pause button is removed). It pauses on hover / keyboard focus and off-screen. Visitors can tap or arrow-key between segments. With reduced motion it doesn't move on its own. The wheel stays circular on mobile.
+2. **Mentoring + kit**: the cards align at the top. Mentor points are compact 2×2 pills, and the kit uses a simpler illustration (`assets/kit/kit-simple.svg`) in a fixed 176px frame with the caption inside it. Heights stay natural (no forced equal heights). The cards stack on mobile.
+3. **Fees**: a "Hardware kit included" badge sits above both prices (₹21,500 / ₹23,000 unchanged).
+4. **Journey finale**: InnoFest is now a milestone ("InnoFest showcase"). Below the road, "From their first build to the world stage." shows a rising ladder: Project demonstration → InnoFest (YoungMinds Innovation Showcase) → School & regional platforms → National competitions → International innovation challenges. The scene changes from InnoFest to the same student on an international stage (`assets/journey2/v14-world.svg`), with "Opportunities, not guarantees…". Event: `is_world_stage_view`.
+5. **Beyond the programme**: one compact grid with InnoFest featured plus the six competitions as small labelled chips and a one-line disclaimer.
+6. **Mobile length**: 14,478px → 11,809px at 375px wide (about 10,800 on the live site, where the proof placeholders are hidden). Achieved with tighter section padding and headings, 2-column domain tiles (tools hidden on mobile), a 2-column beacon storyboard (titles only), side-by-side fee cards, shorter supporting copy, a compact competition grid and tighter journey spacing.
+7. **Journey pace**: the walk now spans the board height plus about 45% of a screen (medium pace), and the student follows the scroll with easing (no jumps). It never moves on its own, never pins, and works the same on desktop and mobile.
+
+## Latest updates (1 Dec 2026, second round)
+
+- **Hero**: the supporting sentence is now "24 weeks to turn curiosity into a real innovation project — built, tested and presented on stage." The old paragraph is removed from the hero; the meta description in `<head>` is unchanged SEO text.
+- **World-stage block**: the "Opportunities, not guarantees…" line is removed. The competition section keeps its own one-line note.
+- **Design Thinking**: circular wheel, automatic, no pause button (unchanged from the previous round).
+- **Mentoring + kit**: shorter kit copy, the picture cropped to fill its frame. The cards are 380px vs 432px, top-aligned.
+- **Pricing**: Junior / Senior are tap/click cards (hover preview on desktop). Selecting one lifts it and reveals a short description and a "Book a ₹199 demo" button (`demo_cta_clicked`, cta_location `fees_junior` / `fees_senior`). The kit badge and prices are unchanged. Event: `is_fee_card_open`.
+- **Below pricing**: "Not sure which programme is right for your child?" with **Talk to us on WhatsApp** (official number; message from `config.contact.feesMessage`: "Hi YoungMinds! I would like to know more about Innovation School and the programme fees."). Event: `whatsapp_contact_clicked`, cta_location `fees_contact`.
+- **The person behind Innovation School**: a dark profile card after mentoring + kit, using the new clear photo (`assets/mentor/mubassir-mk-profile.webp`, a 4:5 crop of `founders-mu.jpg`, no other edits). Shows only what youngminds.app already publishes: "Co-founder, YoungMinds.app", "Certified Regional Mentor of Change, AIM · NITI Aayog", his published quote and his LinkedIn. He is not shown as a student's mentor.
+- **See it happening**: a real photo collage from `Downloads\Photo Ref` (robotics session with a mentor, classroom sticky-note ideation, mentor handing out materials, TinkerCamp group). WebP at 640 / 1200 px with `srcset`, lazy-loaded; originals are not altered. 3-column mosaic on desktop, 2-column stack on mobile.
+- **Mobile**: fee cards stack as compact rows and the leader card uses a side photo (768px → 495px). Live mobile length is about 12,000px; the new leader card and photo collage add content that wasn't there before.
+- **Removed** (no longer used): `assets/mentor/mubassir-mk-niti-aayog.webp`, `assets/mentor/field-workshops-kerala.webp`.
+- **Photo consent**: the collage shows identifiable children. Confirm parental consent for publishing these photos.
+
+## Founder card + pricing refinements (1 Dec 2026, third round)
+
+- **Founder card**: shows the full, uncropped award photo (`assets/mentor/mubassir-mk-award-{800,1400}.webp`, resized from `founders-mu.jpg` with nothing else changed). The frame matches the photo's 2072:1312 shape, uses `object-fit: contain`, and sits in a wider left column. On mobile the photo is on top and the text below. "Connect on LinkedIn" is removed.
+- **Pricing cards**: the "Book a ₹199 demo" buttons inside the Junior and Senior cards are removed (the `fees_junior`/`fees_senior` CTAs no longer exist). Tapping a card still shows its description. Every other ₹199 demo CTA is unchanged (header, hero, demo section, final, mobile sticky).
+- **Below pricing**: the strip is now for enrolment: "Ready to enrol your child? Talk to our team about joining Innovation School." with **Enquire about enrolment on WhatsApp →**. It uses the official number; the message comes from `config.contact.feesMessage` ("Hi YoungMinds! I'm interested in enrolling my child in Innovation School. Please share the admission details."). Event: `whatsapp_contact_clicked`, cta_location `fees_enrolment` (was `fees_contact`).
+- **Mobile pricing**: each card is now stacked vertically like desktop: grade, name, kit badge, price, "per programme", then "Tap to see details".
+- **Removed** (no longer used): `assets/mentor/mubassir-mk-profile.webp` (the old portrait crop).
