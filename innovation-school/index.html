@@ -31,7 +31,7 @@
     "@context": "https://schema.org",
     "@type": "Course",
     "name": "Innovation School",
-    "description": "A hands-on innovation programme with 1:1 mentoring: children explore electronics, robotics, coding and digital making in a Tinkering phase, then solve one real-world problem in an Innovation phase and present it at InnoFest.",
+    "description": "A hands-on innovation programme with 1:1 mentoring: children explore electronics, robotics, coding and digital making in a Tinkering phase, then solve one real-world problem in an Innovation phase by building, testing and improving a working innovation.",
     "url": "https://www.youngminds.app/innovation-school/",
     "provider": { "@type": "Organization", "name": "YoungMinds.app", "legalName": "YM Innovations Pvt Ltd", "url": "https://www.youngminds.app/", "logo": "https://www.youngminds.app/images/logo.png" },
     "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online" }
@@ -166,9 +166,9 @@
               <button type="button" class="st-btn"><span class="st-dot">3</span><span class="st-label"><b>Test and improve</b></span></button>
               <img class="st-vig" src="assets/journey2/v12-test.svg" width="200" height="150" loading="lazy" alt="Her improved beacon shows three colours and she ticks off the test checklist" />
             </li>
-            <li class="st st-final" data-phase="innofest" data-side="b" style="--x:110;--y:440">
-              <button type="button" class="st-btn"><span class="st-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="st-label"><b>InnoFest showcase</b></span></button>
-              <img class="st-vig" src="assets/journey2/v13-innofest.svg" width="200" height="150" loading="lazy" alt="On the InnoFest stage, she proudly presents her finished invention" />
+            <li class="st st-final" data-phase="showcase" data-side="b" style="--x:110;--y:440">
+              <button type="button" class="st-btn"><span class="st-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="st-label"><b>A real innovation</b></span></button>
+              <img class="st-vig" src="assets/journey2/v13-showcase.svg" width="200" height="150" loading="lazy" alt="She explains her working beacon beside a project board showing the problem, the solution and the test results, while judges listen" />
             </li>
           </ol>
 
@@ -176,22 +176,23 @@
           <div class="walker" id="walker" aria-hidden="true"><img src="assets/journey2/walker.svg" width="130" height="300" alt="" /></div>
         </div>
 
-        <!-- Beyond InnoFest: presentation opportunities that can follow (not guaranteed outcomes) -->
+        <!-- Journey destination: a real innovation (the achievement) and a bigger stage (the platform) -->
         <div class="world" id="world">
           <div class="world-copy">
-            <p class="eyebrow">And beyond the programme</p>
-            <h3>From their first build to the <span class="hl-coral">world stage.</span></h3>
-            <ol class="ladder" aria-label="Where a student's innovation can be presented">
-              <li style="--i:0"><span>1</span><b>Project demonstration</b></li>
-              <li style="--i:1"><span>2</span><b>InnoFest</b><small>YoungMinds Innovation Showcase</small></li>
-              <li style="--i:2"><span>3</span><b>School &amp; regional platforms</b></li>
-              <li style="--i:3"><span>4</span><b>National competitions</b></li>
-              <li style="--i:4"><span>5</span><b>International innovation challenges</b></li>
+            <p class="eyebrow">Innovations over demonstrations</p>
+            <h3>Their Idea. Their Innovation. <span class="hl-coral">Their Stage.</span></h3>
+            <p class="world-lead">A working solution, tested with real people and ready to be presented on bigger platforms.</p>
+            <ol class="ladder" aria-label="How a student's idea becomes a real innovation">
+              <li style="--i:0"><span>1</span><b>A real problem</b><small>Understood through people</small></li>
+              <li style="--i:1"><span>2</span><b>An original idea</b><small>Their own solution</small></li>
+              <li style="--i:2"><span>3</span><b>A working prototype</b><small>Built with their hands</small></li>
+              <li style="--i:3"><span>4</span><b>Tested &amp; improved</b><small>With real people</small></li>
+              <li style="--i:4"><span>5</span><b>Bigger platforms</b><small>Competitions &amp; challenges</small></li>
             </ol>
           </div>
           <figure class="world-art">
-            <img class="wa-a" src="assets/journey2/v13-innofest.svg" width="200" height="150" loading="lazy" alt="" aria-hidden="true" />
-            <img class="wa-b" src="assets/journey2/v14-world.svg" width="560" height="300" loading="lazy" alt="The same student, now a confident young innovator, presenting her invention on an international stage" />
+            <img class="wa-a" src="assets/journey2/v11-build.svg" width="200" height="150" loading="lazy" alt="" aria-hidden="true" />
+            <img class="wa-b" src="assets/journey2/v14-innovation-stage.svg" width="560" height="300" loading="lazy" alt="The student explains her working Quiet Status Beacon to a panel of judges and visitors, with her problem and solution on the screen behind her" />
           </figure>
         </div>
       </div>
@@ -276,7 +277,7 @@
       </div>
     </section>
 
-    <!-- ============ 8. COMPETITIONS AND INNOFEST (compact) ============ -->
+    <!-- ============ 8. BEYOND THE PROGRAMME: COMPETITIONS (compact) ============ -->
     <section class="section comps" id="competitions" aria-labelledby="comps-title">
       <div class="container">
         <div class="comps-head">
@@ -284,15 +285,24 @@
           <h2 id="comps-title">Take their ideas <span class="hl-coral">beyond the classroom.</span></h2>
         </div>
         <ul class="comp-chips">
-          <li class="cc-innofest"><img src="assets/journey2/v13-innofest.svg" width="200" height="150" loading="lazy" alt="" aria-hidden="true" /><span><b>InnoFest</b><small>YoungMinds Innovation Showcase</small></span></li>
+          <li data-l="kerala"><span><b>Young Innovators Programme (YIP)</b><small>Kerala · K-DISC · Government of Kerala</small></span></li>
           <li data-l="international"><span><b>NASA Space Apps Challenge</b><small>International</small></span></li>
-          <li data-l="international"><span><b>Codeavour</b><small>International · AI &amp; coding</small></span></li>
-          <li data-l="national"><span><b>Skill India competitions</b><small>National</small></span></li>
+          <li data-l="international"><span><b>Codeavour</b><small>International · AI &amp; Coding</small></span></li>
+          <li data-l="national"><span><b>Skill India Competitions</b><small>National</small></span></li>
           <li data-l="national"><span><b>ATL Marathon</b><small>National · AIM, NITI Aayog</small></span></li>
           <li data-l="national"><span><b>School Youth Ideathon</b><small>National</small></span></li>
-          <li data-l="kerala"><span><b>Young Innovators Programme</b><small>Kerala · K-DISC</small></span></li>
         </ul>
-        <p class="fine">Mentors help eligible students prepare. Participation depends on eligibility, schedules and selection; awards are never guaranteed.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8b. BRAND STATEMENT (text only) ============ -->
+    <section class="statement" aria-label="Our philosophy">
+      <div class="container">
+        <p class="statement-box">
+          <span>We turn <span class="sb">curious minds</span></span>
+          <span>into creators of</span>
+          <span class="hl-coral">real-world innovations.</span>
+        </p>
       </div>
     </section>
 
@@ -356,8 +366,6 @@
           <figure class="ph ph-d"><img src="assets/photos/tinkercamp-group-640.webp" srcset="assets/photos/tinkercamp-group-640.webp 640w, assets/photos/tinkercamp-group-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A group of students and mentors giving a thumbs-up at a YoungMinds TinkerCamp" /></figure>
         </div>
         <p class="collage-cap">Mentoring sessions in classrooms, labs and workshops across Kerala.</p>
-        <!-- config.studentStories / config.testimonials: real, consented content only. Empty = this block stays hidden on the live site. -->
-        <div class="proof-items" id="proof-items" hidden></div>
       </div>
     </section>
 
@@ -409,7 +417,7 @@
             </div>
           </article>
           <ul class="fee-incl" aria-label="Included in both">
-            <li>Weekly 1:1 live mentoring</li><li>Hardware kit</li><li>Tinkering + Innovation phases</li><li>Project portfolio</li><li>Competition guidance</li><li>InnoFest showcase</li>
+            <li>Weekly 1:1 live mentoring</li><li>Hardware kit</li><li>Tinkering + Innovation phases</li><li>Project portfolio</li><li>Competition guidance</li><li>Innovation showcase</li>
           </ul>
         </div>
         <div class="fee-help">

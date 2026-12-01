@@ -174,7 +174,7 @@
     { id: "domains", name: "Domains & Tools", sel: "#domains" },
     { id: "beacon", name: "Quiet Status Beacon", sel: "#beacon" },
     { id: "design_thinking", name: "Design Thinking", sel: "#learn" },
-    { id: "competitions", name: "Competitions & InnoFest", sel: "#competitions" },
+    { id: "competitions", name: "Beyond the programme", sel: "#competitions" },
     { id: "mentoring_kit", name: "Mentoring & Hardware Kit", sel: "#mentoring" },
     { id: "proof", name: "Student & Parent Proof", sel: "#proof" },
     { id: "demo", name: "Demo Booking", sel: "#demo" },

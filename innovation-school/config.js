@@ -100,14 +100,6 @@ window.IS_CONFIG = {
     caption: "Illustration. Kit contents are matched to each grade.",
   },
 
-  /* ---------------- STUDENT & PARENT PROOF ----------------
-     Real, consented content only (written parent/guardian consent for minors).
-       studentStories: { name, grade, title, summary, image, video, poster, consentConfirmed: true }
-       testimonials:   { name, role, text }  or  { type: "video", name, role, src, poster }
-     EMPTY = those blocks stay hidden on the live site (placeholders on previews). */
-  studentStories: [],
-  testimonials: [],
-
   /* ---------------- ANALYTICS ----------------
      Same GTM container as the other YoungMinds pages. Nothing loads until the
      visitor accepts cookies. See README.md → "Analytics" before switching on. */

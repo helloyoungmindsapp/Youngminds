@@ -141,7 +141,7 @@
       if (i === current) return;
       current = i;
       stops.forEach(function (s, j) { s.classList.toggle("active", j === i); if (!reduceMotion) s.classList.toggle("reached", j <= i); });
-      boardEl.classList.toggle("done", i === stops.length - 1); // at InnoFest the finale illustration takes over
+      boardEl.classList.toggle("done", i === stops.length - 1); // at the final stop the finale illustration takes over
       var ph = i >= 0 ? stops[i].getAttribute("data-phase") : "start";
       section.setAttribute("data-now", ph);
       if (i < 0 || !onScreen()) return;
@@ -295,43 +295,6 @@
     var k = C.kit || {}, img = $("#kit-img"), cap = $("#kit-cap");
     if (img && k.photo) { img.src = k.photo; if (k.photoAlt) img.alt = k.photoAlt; }
     if (cap && k.caption) cap.textContent = k.caption;
-  })();
-
-  /* ---------- Student & parent proof (real, consented content only) ---------- */
-  (function proof() {
-    var box = $("#proof-items"); if (!box) return;
-    var stories = (C.studentStories || []).filter(function (s) { return s && s.name && s.title && s.consentConfirmed === true; });
-    var reviews = (C.testimonials || []).filter(function (r) { return r && r.name && (r.text || r.src); });
-    if (!stories.length && !reviews.length) {
-      if (!preview) return;
-      ["Student project photo or video", "Parent testimonial", "Student video review"].forEach(function (t) {
-        var c = el("article", "pcard is-placeholder"); c.innerHTML = '<div class="media"><div class="content-needed"><b>Content needed</b>' + t + "</div></div><b>Real, consented content only</b>"; box.appendChild(c);
-      });
-      box.hidden = false; return;
-    }
-    stories.forEach(function (s, i) {
-      var c = el("article", "pcard"), m = el("div", "media"), id = "story_" + (i + 1);
-      if (s.video) {
-        var b = el("button", "play-btn"); b.type = "button"; b.setAttribute("aria-label", "Play video: " + s.name + ", " + s.title);
-        if (s.poster || s.image) { var im = new Image(); im.src = s.poster || s.image; im.alt = ""; im.loading = "lazy"; m.appendChild(im); }
-        b.innerHTML = '<span class="play">' + PLAY + "</span>";
-        b.addEventListener("click", function () { var v = document.createElement("video"); v.src = s.video; v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("data-video-id", id); v.setAttribute("data-video-location", "proof"); bindVideo(v, box, id, "proof"); m.innerHTML = ""; m.appendChild(v); v.play().catch(function () {}); });
-        m.appendChild(b);
-      } else if (s.image) { var i2 = new Image(); i2.src = s.image; i2.alt = s.name + "'s project: " + s.title; i2.loading = "lazy"; m.appendChild(i2); }
-      c.appendChild(m); c.appendChild(el("span", "tag", "Student project")); c.appendChild(el("b", "", s.title));
-      if (s.summary) c.appendChild(el("p", "", s.summary)); c.appendChild(el("p", "", s.name + (s.grade ? " · Grade " + s.grade : "")));
-      box.appendChild(c);
-    });
-    reviews.forEach(function (r, i) {
-      var c = el("article", "pcard"), id = "testimonial_" + (i + 1);
-      c.appendChild(el("span", "tag", r.role || "Parent"));
-      if (r.type === "video" && r.src) {
-        var m = el("div", "media"), v = document.createElement("video"); v.src = r.src; v.controls = true; v.preload = "none"; v.playsInline = true; if (r.poster) v.poster = r.poster;
-        v.setAttribute("data-video-id", id); v.setAttribute("data-video-location", "proof"); bindVideo(v, box, id, "proof"); m.appendChild(v); c.appendChild(m);
-      } else c.appendChild(el("p", "", "“" + r.text + "”"));
-      c.appendChild(el("b", "", r.name)); box.appendChild(c);
-    });
-    box.hidden = false;
   })();
 
   /* ---------- Mobile sticky booking CTA (hidden over the hero, demo, final section and footer) ---------- */

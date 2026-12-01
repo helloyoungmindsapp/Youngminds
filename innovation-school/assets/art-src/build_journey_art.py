@@ -20,7 +20,7 @@ BLUE_L = "#6F80E8"
 BLUE_S = "#EEF0FC"
 YEL = "#FED700"
 YEL_S = "#FFF6CC"
-CORAL = "#F93F51"
+CORAL = "#EF3A5D"  # approved Innovation School red
 CORAL_S = "#FFE9EC"
 MINT = "#22A06B"
 MINT_S = "#E6F6EE"
@@ -298,13 +298,70 @@ def v_test():
     return vig(BLUE_S, b, "Testing and improving: the improved beacon shows green, amber and red, and she ticks off the test checklist")
 
 
-def v_finale():
-    stage = (f'<rect width="{VW}" height="{VH}" fill="#24264A"/><path d="M40 0 L0 150 H110 Z" fill="{YEL}" opacity=".14"/><path d="M160 0 L100 150 H200 Z" fill="{YEL}" opacity=".14"/>'
-             f'<rect x="108" y="10" width="84" height="26" rx="6" fill="{CORAL}" {S} stroke-width="2.4"/>' + T(150, 28, 13, "InnoFest", WHITE, 800)
-             + f'<rect x="120" y="96" width="62" height="40" rx="4" fill="{WHITE}" {S}/>' + beacon(151, 92, MINT, .85, True, True)
-             + spark(22, 24, .8) + spark(186, 60, .6, WHITE))
-    b = stage + K("proud", [DOWN_L, ((36, 64), (72, 70), (104, 54))], badge=True)
-    return vig("#24264A", b, "InnoFest: she proudly presents her finished Quiet Status Beacon on stage")
+def project_poster(x, y, w, h, fs=9, labels=True):
+    """Tri-fold project board: the innovation story (problem, solution, tested), not an event logo."""
+    cw = w / 3
+    o = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{WHITE}" {S} stroke-width="2.2"/>'
+    o += f'<path d="M{x+cw} {y} V{y+h} M{x+2*cw} {y} V{y+h}" stroke="{INK}" stroke-width="1.6" opacity=".5"/>'
+    for i, (t, c) in enumerate([("PROBLEM", CORAL), ("SOLUTION", BLUE), ("TESTED", MINT)]):
+        cx = x + cw * i + cw / 2
+        o += f'<rect x="{x+cw*i+4}" y="{y+4}" width="{cw-8}" height="{fs+5}" rx="3" fill="{c}"/>' + (T(cx, y + fs + 5, fs * .8, t, WHITE, 800) if labels else "")
+        o += "".join(f'<path d="M{x+cw*i+7} {y+fs+16+j*(fs*.9)} h{cw-14-(j%2)*6}" stroke="{INK}" stroke-width="1.4" opacity=".4"/>' for j in range(3))
+    # tiny pictograms: interrupted student / beacon / tick
+    o += f'<circle cx="{x+cw/2}" cy="{y+h-12}" r="{fs*.55}" fill="{SKIN}" {S} stroke-width="1.4"/><path d="M{x+cw/2+fs*.7} {y+h-18} l{fs*.5} -{fs*.4}" stroke="{CORAL}" stroke-width="1.8"/>'
+    o += f'<path d="M{x+1.5*cw-fs*.7} {y+h-8} a{fs*.7} {fs*.8} 0 0 1 {fs*1.4} 0 z" fill="{MINT}" {S} stroke-width="1.4"/>'
+    o += f'<path d="M{x+2.5*cw-fs*.6} {y+h-12} l{fs*.4} {fs*.4} l{fs*.8} -{fs*.8}" fill="none" stroke="{MINT}" stroke-width="2.4"/>'
+    return o
+
+
+def adult(x, y, s=1, shirt=BLUE_L, skin="#C98B5E", hair=HAIR, card=False, back=False):
+    """Simple judge / visitor (head + shoulders). back=True: seen from behind (audience)."""
+    o = f'<path d="M{x-24*s} {y+52*s} Q{x-24*s} {y+20*s} {x} {y+20*s} Q{x+24*s} {y+20*s} {x+24*s} {y+52*s} Z" fill="{shirt}" {S} stroke-width="2.2"/>'
+    o += f'<circle cx="{x}" cy="{y}" r="{15*s}" fill="{hair if back else skin}" {S} stroke-width="2.2"/>'
+    if not back:
+        o += f'<path d="M{x-15*s} {y-2*s} Q{x-14*s} {y-17*s} {x} {y-16*s} Q{x+14*s} {y-17*s} {x+15*s} {y-3*s} Q{x+6*s} {y-10*s} {x-15*s} {y-2*s} Z" fill="{hair}" {S} stroke-width="1.8"/>'
+        o += f'<circle cx="{x-5*s}" cy="{y+2*s}" r="{1.8*s}" fill="{INK}"/><circle cx="{x+5*s}" cy="{y+2*s}" r="{1.8*s}" fill="{INK}"/><path d="M{x-4*s} {y+8*s} Q{x} {y+11*s} {x+4*s} {y+8*s}" fill="none" stroke="{INK}" stroke-width="{1.6*s}"/>'
+        o += f'<path d="M{x-6*s} {y+21*s} L{x} {y+36*s} L{x+6*s} {y+21*s}" fill="none" stroke="{YEL}" stroke-width="{2.4*s}"/><rect x="{x-5*s}" y="{y+35*s}" width="{10*s}" height="{8*s}" rx="1.5" fill="{WHITE}" stroke="{INK}" stroke-width="1.2"/>'
+    if card:  # score sheet
+        o += f'<g transform="rotate(-8 {x+18*s} {y+36*s})"><rect x="{x+8*s}" y="{y+26*s}" width="{22*s}" height="{28*s}" rx="2" fill="{WHITE}" {S} stroke-width="1.8"/>' \
+             f'<path d="M{x+12*s} {y+34*s} l{2*s} {2*s} l{4*s} -{4*s} M{x+12*s} {y+43*s} l{2*s} {2*s} l{4*s} -{4*s}" fill="none" stroke="{MINT}" stroke-width="1.8"/></g>'
+    return o
+
+
+def v_showcase():
+    """Final stop: her working innovation, its story, and the people evaluating it."""
+    hall = (f'<rect width="{VW}" height="{VH}" fill="{BLUE_S}"/><rect x="0" y="112" width="{VW}" height="38" fill="#DCE1FA"/>'
+            + project_poster(100, 12, 92, 58, 8, labels=False)
+            + f'<rect x="104" y="96" width="92" height="12" rx="3" fill="{WOOD_D}" {S} stroke-width="2.2"/><path d="M112 108 V132 M188 108 V132" stroke="{INK}" stroke-width="3"/>'
+            + board(112, 80, 30, 16) + f'<path d="M142 88 q8 -8 12 2" fill="none" stroke="{CORAL}" stroke-width="2.2"/>' + beacon(170, 92, MINT, .78, True, True))
+    people = adult(150, 128, .62, CORAL_S, "#8A5A3C", card=True, back=True) + adult(184, 132, .58, YEL_S, back=True)
+    b = hall + K("happy", [DOWN_L, ((36, 64), (74, 70), (110, 52))], badge=True) + people + spark(92, 18, .7)
+    return vig(BLUE_S, b, "Her working beacon on display beside a project board showing the problem, the solution and the test results, while judges listen")
+
+
+def innovation_stage():
+    """Finale, 560 x 300: the student is the hero, the working innovation is the achievement, the stage is the platform."""
+    wall = (f'<rect width="560" height="300" fill="{BLUE_S}"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="#C9CFF3"/>' for x in range(14, 560, 24) for y in range(14, 200, 24))
+            + "".join(f'<path d="M{20+i*36} 0 l14 18 l14 -18" fill="{c}" {S} stroke-width="1.6"/>' for i, c in enumerate([CORAL, YEL, BLUE_L, MINT] * 4)))
+    screen = (f'<rect x="196" y="30" width="190" height="104" rx="8" fill="{INK}" {S}/><rect x="204" y="38" width="174" height="88" rx="4" fill="{WHITE}"/>'
+              + T(291, 56, 12, "Problem → Solution", BLUE, 800)
+              + f'<circle cx="236" cy="88" r="12" fill="{SKIN}" {S} stroke-width="2"/><path d="M252 78 l10 -8 M254 90 l12 0" stroke="{CORAL}" stroke-width="3" stroke-linecap="round"/>'
+              + f'<path d="M276 90 h18" {S} stroke-width="3"/><path d="M288 84 l7 6 l-7 6" fill="none" {S} stroke-width="3"/>'
+              + beacon(330, 98, MINT, .7, False, True) + T(291, 118, 10, "tested with real people", INK, 700))
+    stage = f'<rect x="20" y="218" width="380" height="22" rx="4" fill="#B8C1F2" {S}/>'
+    stand = (f'<rect x="214" y="168" width="150" height="52" rx="6" fill="{WHITE}" {S}/><rect x="214" y="168" width="150" height="10" rx="4" fill="{BLUE}" {S} stroke-width="2"/>'
+             + board(228, 182, 44, 26) + f'<path d="M272 194 q14 -14 26 -2" fill="none" stroke="{CORAL}" stroke-width="3"/>'
+             + beacon(326, 166, MINT, 1.25, True, True)
+             + f'<g class="float"><rect x="222" y="142" width="70" height="24" rx="12" fill="{MINT}" {S} stroke-width="2.2"/>{T(257, 159, 12, "Works ✓", WHITE, 800)}</g>')
+    k = place(kid("proud", [DOWN_L, ((36, 64), (78, 66), (112, 44))], badge=True), 130, 92, .92)
+    judges = (adult(436, 170, .82, CORAL_S, "#C98B5E", card=True) + adult(482, 166, .86, YEL_S, "#8A5A3C") + adult(526, 170, .82, BLUE_L, "#B07650", card=True)
+              + f'<rect x="408" y="204" width="146" height="40" rx="4" fill="{WOOD}" {S}/><rect x="408" y="204" width="146" height="8" fill="{WOOD_D}" {S} stroke-width="2"/>'
+              + "".join(f'<rect x="{x}" y="214" width="26" height="12" rx="2" fill="{WHITE}" {S} stroke-width="1.6"/>' for x in (423, 469, 513)))
+    floor = f'<rect x="0" y="240" width="560" height="60" fill="#DCE1FA" {S}/>'
+    crowd = "".join(adult(x, 268 + (i % 2) * 8, .78, c, back=True) for i, (x, c) in enumerate(zip(range(30, 560, 58), [CORAL_S, YEL_S, BLUE_L, MINT_S, WHITE, CORAL_S, YEL_S, BLUE_L, MINT_S, WHITE])))
+    b = wall + screen + floor + stage + stand + k + judges + crowd + spark(520, 54, 1) + spark(170, 40, .8)
+    return svg(560, 300, b, "The student explains her working Quiet Status Beacon to a panel of judges and visitors, with her problem and solution on the screen behind her")
 
 
 # ------------------------------------------------------------------ walking sprite (transparent, faces right)
@@ -417,30 +474,14 @@ def kit_simple():
     return svg(560, 300, b, "Illustration of an open hardware kit box with a microcontroller board, breadboard, LEDs, a sensor, a motor and a small robot chassis")
 
 
-# ------------------------------------------------------------------ world-stage finale (the same student presenting internationally), 560 x 300
-def world_stage():
-    beams = (f'<path d="M110 0 L40 300 H220 Z" fill="{YEL}" opacity=".12"/><path d="M450 0 L340 300 H520 Z" fill="{YEL}" opacity=".12"/>')
-    globe = (f'<circle cx="400" cy="112" r="70" fill="#2E40B0" {S}/>'
-             f'<path d="M352 84 q20 -10 34 6 q10 14 -6 24 q-18 6 -10 24 q6 14 -10 18" fill="none" stroke="{MINT}" stroke-width="10" stroke-linecap="round"/>'
-             f'<path d="M420 60 q16 8 10 26 q-6 14 12 22 q14 8 4 28" fill="none" stroke="{MINT}" stroke-width="10" stroke-linecap="round"/>'
-             f'<ellipse cx="400" cy="112" rx="70" ry="24" fill="none" stroke="{WHITE}" stroke-width="2" opacity=".5"/><path d="M400 42 v140" stroke="{WHITE}" stroke-width="2" opacity=".5"/>')
-    flags = "".join(f'<rect x="{30+i*34}" y="22" width="24" height="16" rx="2" fill="{c}" {S} stroke-width="1.6"/>' for i, c in enumerate([CORAL, YEL, MINT, BLUE_L, WHITE]))
-    stage = (f'<rect x="0" y="240" width="560" height="60" fill="#3A2C5A" {S}/><rect x="0" y="240" width="560" height="10" fill="#4C3B73" {S}/>'
-             f'<rect x="250" y="190" width="90" height="56" rx="6" fill="{WHITE}" {S}/>' + beacon(295, 186, MINT, 1.05, True, True))
-    crowd = "".join(f'<circle cx="{x}" cy="{284 + (i % 2) * 6}" r="13" fill="#1A1430"/>' for i, x in enumerate(range(20, 560, 40)))
-    k = place(kid("proud", [DOWN_L, ((36, 64), (72, 66), (104, 50))], badge=True), 190, 118, .95)
-    b = f'<rect width="560" height="300" fill="#1E2150"/>' + beams + globe + flags + spark(500, 40, 1) + spark(260, 30, .7, WHITE) + k + stage + crowd
-    return svg(560, 300, b, "The same student, now a confident young innovator, presenting her invention on an international stage")
-
-
 FILES = {
     "kit/kit-simple.svg": kit_simple,
-    "journey2/v14-world.svg": world_stage,
+    "journey2/v14-innovation-stage.svg": innovation_stage,
     "journey2/v00-start.svg": v_start, "journey2/v01-first.svg": v_first, "journey2/v02-discover.svg": v_discover,
     "journey2/v03-hardware.svg": v_hardware, "journey2/v04-software.svg": v_software, "journey2/v05-projects.svg": v_projects,
     "journey2/v06-maker.svg": v_maker, "journey2/v07-problem.svg": v_problem, "journey2/v08-people.svg": v_people,
     "journey2/v09-ideas.svg": v_ideas, "journey2/v10-choose.svg": v_choose, "journey2/v11-build.svg": v_build,
-    "journey2/v12-test.svg": v_test, "journey2/v13-innofest.svg": v_finale, "journey2/walker.svg": walker,
+    "journey2/v12-test.svg": v_test, "journey2/v13-showcase.svg": v_showcase, "journey2/walker.svg": walker,
     "beacon/b6-improve.svg": bc_improve,
     "hero/hero-poster.svg": hero_poster,
     "dt2/1-empathise.svg": dt_empathise, "dt2/2-define.svg": dt_define, "dt2/3-ideate.svg": dt_ideate,

@@ -182,3 +182,31 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Below pricing**: the strip is now for enrolment: "Ready to enrol your child? Talk to our team about joining Innovation School." with **Enquire about enrolment on WhatsApp →**. It uses the official number; the message comes from `config.contact.feesMessage` ("Hi YoungMinds! I'm interested in enrolling my child in Innovation School. Please share the admission details."). Event: `whatsapp_contact_clicked`, cta_location `fees_enrolment` (was `fees_contact`).
 - **Mobile pricing**: each card is now stacked vertically like desktop: grade, name, kit badge, price, "per programme", then "Tap to see details".
 - **Removed** (no longer used): `assets/mentor/mubassir-mk-profile.webp` (the old portrait crop).
+
+## Positioning: innovations over demonstrations (1 Dec 2026)
+
+- **Journey finale**: the last stop is now **"A real innovation"** (`assets/journey2/v13-showcase.svg`). It shows her working beacon on display, a project board (problem, solution, tested) and judges listening. There is no InnoFest branding or event art.
+- **Destination block**: "Innovations over demonstrations" / **Their Idea. Their Innovation. Their Stage.**, with "A working solution, tested with real people and ready to be presented on bigger platforms."
+  - The ladder runs: a real problem, an original idea, a working prototype (highlighted), tested and improved, bigger platforms.
+  - The art crossfades from her building the prototype (`v11-build.svg`) to presenting it to a judging panel and visitors (`v14-innovation-stage.svg`).
+- **Beyond the programme**: there is no InnoFest card, and none of the opportunity cards is highlighted.
+  - The six cards are identical apart from their left border colour (mint for Kerala, red for international, blue for national), in this order: YIP (Kerala · K-DISC · Government of Kerala), NASA Space Apps Challenge, Codeavour, Skill India Competitions, ATL Marathon, School Youth Ideathon.
+  - The grid has 3 columns on desktop, 2 on tablet (≤1000px) and 1 on small phones (≤560px).
+  - The eligibility disclaimer under the cards is removed.
+- **Brand statement** (its own band after Beyond the programme, text only):
+  - Text: "We turn curious minds / into creators of / **real-world innovations.**", with the last line in `#ef3a5d`.
+  - Styling: a lavender box (`#E9EAFB`) with the page's ink border and blue offset shadow.
+  - On phones it breaks as "We turn / curious minds / …".
+  - It replaces the earlier "We don't prepare children just to demonstrate something…" statement.
+- **Placeholder cards removed**: the local-preview "Content needed" cards (student project, parent testimonial, student video review) are gone completely.
+  - That includes the `#proof-items` block, the `proof()` renderer in `app.js`, the `studentStories` / `testimonials` config and the card CSS.
+  - "See it happening" keeps its real photo collage and caption.
+  - To add approved student or parent content later, it needs a new block.
+  - Official logos aren't used; add them only with permission.
+- **Other InnoFest mentions**: the fees list now says "Innovation showcase", and the structured-data description and the analytics section name no longer mention InnoFest.
+- **Approved red `#ef3a5d`** is used everywhere:
+  - `--coral`, the button and text variables, and all generated art (`CORAL` in `build_journey_art.py`; all SVGs regenerated).
+  - Button hover no longer darkens; it lifts the shadow instead.
+  - White text on `#ef3a5d` is 3.86:1, below WCAG AA (4.5:1) for normal-size text.
+  - The original logo file (`innovation-school-logo.svg`, not used on the page) is untouched.
+- **Removed**: `v13-innofest.svg`, `v14-world.svg`.
