@@ -19,7 +19,7 @@
 window.YF_CONFIG = {
   /* Google Apps Script web-app URL (ends in /exec). While empty, the page
      works but online applications stay closed.                           */
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbzD7OC-BWuGPs7VaJsfIsrboH8gf---hBzNYzMG9qTf6eW0HgLSOqIfdaoY0aS6ZEQ/exec",
 
   deadline: "2026-12-31T23:59:59+05:30",   // 31 Dec 2026, 11:59:59 PM IST
   target: 100,
@@ -299,6 +299,7 @@ textarea.input{min-height:96px;resize:vertical}
 .err::before{content:"!";flex:none;display:grid;place-items:center;width:17px;height:17px;margin-top:1px;border-radius:50%;background:var(--error);color:#fff;font-size:12px;font-weight:800}
 .consent{display:flex;gap:14px;align-items:flex-start;padding:16px;border:2px solid var(--line-strong);border-radius:14px;background:var(--white);cursor:pointer;font-size:15px;line-height:1.5}
 .consent.is-selected{border-color:var(--purple);background:var(--yellow-tint)}
+.consent-note{margin-top:10px;font-size:14px;line-height:1.45;color:var(--muted)}
 .consent input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--purple)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
@@ -906,7 +907,7 @@ textarea.input{min-height:96px;resize:vertical}
       '<div class="span-2 age-city">' + fieldHtml(fields[1]) + fieldHtml(fields[2]) + "</div>" +
       '<div class="span-2">' + fieldHtml(fields[3]) + "</div>" +
       '<div class="span-2">' + fieldHtml(fields[4]) + "</div>" +
-      '<div class="span-2"><label class="consent' + (S.consent ? " is-selected" : "") + '"><input id="consent" type="checkbox"' + (S.consent ? " checked" : "") + ' aria-describedby="err_consent"><span>I am the parent or guardian, or I have their permission. I agree that YoungPreneurAi may contact us about this application and store these answers to prepare for the call.</span></label><span class="err" id="err_consent"></span></div>' +
+      '<div class="span-2"><label class="consent' + (S.consent ? " is-selected" : "") + '"><input id="consent" type="checkbox"' + (S.consent ? " checked" : "") + ' aria-describedby="err_consent"><span>I am the parent or guardian, or I have their permission. I agree that YoungPreneurAi may contact us about this application and store these answers to prepare for the call.</span></label><span class="err" id="err_consent"></span><p class="consent-note">We’ll ask the parent or guardian to confirm on WhatsApp before the call. If they don’t confirm within 7 days, the application is deleted.</p></div>' +
       '<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>' +
       '<div class="span-2"><div id="form-msg" role="alert"></div><button class="btn btn-block" id="send" type="submit">Submit application</button></div>' +
       "</div></form>";
