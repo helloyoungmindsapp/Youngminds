@@ -385,8 +385,9 @@ textarea.input{min-height:96px;resize:vertical}
 .price-row span{font-weight:600}
 .price-row span small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;max-width:52ch}
 .price-row strong{font-size:20px;font-weight:800;white-space:nowrap}
-.price-amt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
-.price-amt s{font-size:16px;font-weight:800;color:#1F1236;opacity:1;text-decoration-line:line-through;text-decoration-color:var(--error);text-decoration-thickness:3px;white-space:nowrap}
+.price-amt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.price-amt s{position:relative;display:inline-block;font-size:18px;font-weight:800;line-height:1.2;color:#432878;opacity:1;text-decoration:none;white-space:nowrap}
+.price-amt s:not(.none)::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(50% - .12em);height:2px;margin-top:-1px;background:#432878;pointer-events:none}
 .price-amt s.none{visibility:hidden}
 .price-amt strong.offer{background:var(--yellow);padding:1px 8px;border-radius:6px}
 .price-row.featured{background:var(--yellow-tint);margin:0 -28px;padding-left:28px;padding-right:28px;border-radius:0 0 var(--radius-card) var(--radius-card)}
