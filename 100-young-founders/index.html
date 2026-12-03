@@ -192,8 +192,6 @@ html{scroll-padding-top:calc(var(--header-h,76px) + 12px)}
 @media (max-width:480px){.hero-actions .btn{width:100%}}
 
 .hero-deadline{margin-top:14px;font-size:14px;color:var(--on-purple-muted)}
-.lang-note{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;line-height:1.35;padding:7px 12px;border-radius:8px;background:rgba(255,212,0,.12);border:1.5px solid rgba(255,212,0,.45)}
-.lang-note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
 
 /* facts */
 .facts-grid{display:grid;gap:14px}
@@ -347,7 +345,7 @@ textarea.input{min-height:96px;resize:vertical}
 .v-media.v-error::after{content:"Video unavailable";position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--white);font-weight:600}
 /* trust: figures and reviews as on /youngpreneur-ai/ */
 .trust-stats{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;padding:0;list-style:none}
-.trust-stats li{flex:1 1 0;min-width:96px;padding:14px 14px 12px;border:2px solid var(--purple);border-radius:14px;background:var(--white)}
+.trust-stats li{flex:0 1 auto;min-width:96px;padding:14px 14px 12px;border:2px solid var(--purple);border-radius:14px;background:var(--white)}
 .trust-stats b{display:block;font-size:28px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .trust-stats span{display:block;margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--muted)}
 .trust-src{margin-top:8px;font-size:13px;color:var(--muted)}
@@ -387,7 +385,7 @@ textarea.input{min-height:96px;resize:vertical}
 .price-row span small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;max-width:52ch}
 .price-row strong{font-size:20px;font-weight:800;white-space:nowrap}
 .price-amt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
-.price-amt s{font-size:15px;font-weight:600;color:var(--muted);text-decoration-thickness:2px;white-space:nowrap}
+.price-amt s{font-size:16px;font-weight:700;color:var(--purple);text-decoration-line:line-through;text-decoration-color:var(--purple);text-decoration-thickness:2.5px;white-space:nowrap}
 .price-amt s.none{visibility:hidden}
 .price-amt strong.offer{background:var(--yellow);padding:1px 8px;border-radius:6px}
 .price-row.featured{background:var(--yellow-tint);margin:0 -28px;padding-left:28px;padding-right:28px;border-radius:0 0 var(--radius-card) var(--radius-card)}
@@ -479,7 +477,6 @@ textarea.input{min-height:96px;resize:vertical}
             <button type="button" class="btn btn-yellow" data-apply="hero">Apply to become a young founder <span class="arrow" aria-hidden="true">→</span></button>
           </div>
           <p class="hero-deadline">Applications close 31 December 2026, 11:59 PM IST</p>
-          <p class="lang-note">The free 20-minute discovery call is in Malayalam.</p>
         </div>
 
         <div class="facts-grid">
@@ -505,11 +502,9 @@ textarea.input{min-height:96px;resize:vertical}
       <div>
         <h2 class="display h2" id="proof-title">Meet young founders in the programme</h2>
         <p class="lead">See how students turn ideas into action.</p>
-        <!-- Same YoungMinds.app-wide figures as /youngpreneur-ai/ (1000+ and 4.9 verified 17 Nov 2026; Google 5.0 checked 17 Nov 2026, config.googleRating). Keep in sync. -->
+        <!-- Same YoungMinds.app-wide figure as /youngpreneur-ai/ (1000+ verified 17 Nov 2026). Keep in sync. -->
         <ul class="trust-stats" aria-label="YoungMinds.app in numbers">
           <li><b>1000+</b><span>Families enrolled</span></li>
-          <li><b>4.9</b><span>Parent rating</span></li>
-          <li><b>5.0</b><span>Google rating</span></li>
         </ul>
         <p class="trust-src">Across YoungMinds.app programmes</p>
         <a class="text-link" data-program="proof" href="https://www.youngminds.app/youngpreneur-ai/">See what students do in all 100 days <span class="arrow" aria-hidden="true">→</span></a>
@@ -520,15 +515,15 @@ textarea.input{min-height:96px;resize:vertical}
           <h3>Feva</h3><p>Explores what potential customers need before deciding what to build.</p>
         </article>
         <article class="founder">
-          <div class="v-media" data-video="nehan"><button type="button" class="v-play" aria-label="Play video: Nehan explaining his idea for a Duolingo-style technology app for older people (Malayalam with subtitles)"><img src="https://www.youngminds.app/youngpreneur-ai/assets/voices/nehan-cover.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
+          <div class="v-media" data-video="nehan"><button type="button" class="v-play" aria-label="Play video: Nehan explaining his idea for a Duolingo-style technology app for older people (with subtitles)"><img src="https://www.youngminds.app/youngpreneur-ai/assets/voices/nehan-cover.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button></div>
           <h3>Nehan</h3><p>Explores how to help older people use everyday technology.</p>
         </article>
       </div>
     </div>
-    <!-- Reviews copied unedited from /youngpreneur-ai/ config.sessionReviews. Always labelled as ₹99 session reviews. -->
+    <!-- Reviews copied unedited from /youngpreneur-ai/ config.sessionReviews. Always labelled as Startup Idea Session reviews. -->
     <div class="container reviews" aria-labelledby="reviews-title">
       <h3 id="reviews-title">Hear it from the students.</h3>
-      <p class="reviews-note">From students who joined our ₹99 Startup Idea Session — the first step into YoungPreneurAi.</p>
+      <p class="reviews-note">From students who joined our Startup Idea Session — the first step into YoungPreneurAi.</p>
       <ul class="review-list">
         <li><q>I struggled for a week with my startup idea, but this one-hour session gave me clarity. It was really useful, and I'm excited for the next session!</q><cite>Roshan <span>· 17</span></cite></li>
         <li><q>I never thought a simple problem I see every day could become a startup idea. It was something I had never really paid attention to before. This session helped me look at ordinary problems differently and discover an idea I could actually work on.</q><cite>Labeeb <span>· 16</span></cite></li>
@@ -554,7 +549,7 @@ textarea.input{min-height:96px;resize:vertical}
       <div class="price-wrap">
         <div class="price">
           <div class="price-row"><span>Application</span><span class="price-amt"><s class="none" aria-hidden="true">—</s><strong class="offer">Free</strong></span></div>
-          <div class="price-row"><span>Discovery call, 20 min<small>In Malayalam.</small></span><span class="price-amt"><s><span class="sr-only">Was </span>₹99</s><strong class="offer"><span class="sr-only">now </span>Free</strong></span></div>
+          <div class="price-row"><span>Discovery call, 20 min</span><span class="price-amt"><s><span class="sr-only">Was </span>₹99</s><strong class="offer"><span class="sr-only">now </span>Free</strong></span></div>
           <div class="price-row"><span>Seven-day founder demo</span><span class="price-amt"><s><span class="sr-only">Was </span>₹1,999</s><strong class="offer"><span class="sr-only">now </span>₹999</strong></span></div>
           <div class="price-row featured"><span>Full 100-day programme<small>₹999 demo fee credited towards the programme.<br>₹19,000 payable after demo credit.<br>First instalment: ₹5,000.</small></span><span class="price-amt"><s><span class="sr-only">Was </span>₹39,999</s><strong class="offer"><span class="sr-only">now </span>₹19,999</strong></span></div>
         </div>
@@ -567,7 +562,7 @@ textarea.input{min-height:96px;resize:vertical}
     <div class="container">
       <h2 class="display h2" id="closing-title">No startup idea yet? Start with a free mentor call.</h2>
       <button type="button" class="btn" id="closing" data-apply="closing">Apply to become a young founder</button>
-      <p class="muted">Free application. Free 20-minute discovery call, in Malayalam. Applications close 31 December.</p>
+      <p class="muted">Free application. Free 20-minute discovery call. Applications close 31 December.</p>
     </div>
   </section>
 </main>
@@ -886,7 +881,7 @@ textarea.input{min-height:96px;resize:vertical}
       var blocked = appState === "closed" || closed() ? MSG.closed : appState === "not_open" ? MSG.not_open : "";
       html = back(3) + '<div class="task">' + title(parent ? "The first task we would set them" : "Your first founder task") +
         '<p class="t1">' + copy[k] + '</p><hr><p class="t2">' + copy[S.outcome] + "</p></div>" +
-        '<p class="note">' + (parent ? "Try this with your child before the free mentor call." : "Bring your notes to the free mentor call.") + " The call is in Malayalam.</p>" +
+        '<p class="note">' + (parent ? "Try this with your child before the free mentor call." : "Bring your notes to the free mentor call.") + "</p>" +
         '<div class="actions"><button type="button" class="btn btn-block" id="book"' + (blocked ? " disabled" : "") + ">" + (blocked === MSG.closed ? "Applications closed" : "Book my free mentor call") + "</button>" +
         (!parent ? '<button type="button" class="btn btn-ghost btn-block" id="share">Send this to a parent</button>' : "") + "</div>" +
         (blocked && blocked !== MSG.closed ? '<p class="notice" role="status">' + blocked + "</p>" : "");
@@ -962,7 +957,7 @@ textarea.input{min-height:96px;resize:vertical}
   }
   function formView() {
     return back(4) + title("Book the discovery call") +
-      '<p class="sub">A mentor calls ' + (S.audience === "parent" ? "your child" : "you") + " for 20 minutes, in Malayalam. Nothing to pay.</p>" +
+      '<p class="sub">A mentor calls ' + (S.audience === "parent" ? "your child" : "you") + " for 20 minutes. Nothing to pay.</p>" +
       '<form novalidate id="appform"><div class="form-grid">' +
       '<div class="span-2">' + fieldHtml(fields[0]) + "</div>" +
       '<div class="span-2 age-city">' + fieldHtml(fields[1]) + fieldHtml(fields[2]) + "</div>" +
