@@ -454,9 +454,9 @@ textarea.input{min-height:96px;resize:vertical}
       </div>
       <p class="sr-only" id="cd-sr" aria-live="polite"></p>
     </div>
-    <div class="enrol" id="enrol" data-state="loading" aria-live="polite">
-      <p class="enrol-line"><strong id="enrol-n">0</strong> / <span id="enrol-t">100</span> Young Founders enrolled</p>
-      <div class="meter" role="progressbar" aria-label="Young Founders enrolled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="enrol-meter"><i></i></div>
+    <div class="enrol" id="enrol" data-state="ready">
+      <p class="enrol-line"><strong id="enrol-n">8</strong> / <span id="enrol-t">100</span> Young Founders enrolled</p>
+      <div class="meter" role="progressbar" aria-label="Young Founders enrolled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="enrol-meter"><i style="width:8%"></i></div>
     </div>
     <button type="button" class="btn btn-sm header-cta" data-apply="header">Apply — it's free</button>
   </div>
@@ -467,7 +467,7 @@ textarea.input{min-height:96px;resize:vertical}
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Young Minds Entrepreneurship Coaching Program</p>
+          <p class="eyebrow">Young Mind Entrepreneurship Coaching Program</p>
           <h1 class="hero-title" id="hero-title">
             <span class="kicker">We're looking for</span>
             <img class="hero-mark" src="/100-young-founders/assets/hero-mark.svg" width="707" height="150" alt="100 young founders.">
@@ -720,8 +720,7 @@ textarea.input{min-height:96px;resize:vertical}
   }
 
   function loadStats() {
-    var box = $("#enrol");
-    if (!C.endpoint) { box.dataset.state = "unavailable"; return; }
+    if (!C.endpoint) return;
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
     fetch(C.endpoint + (C.endpoint.indexOf("?") > -1 ? "&" : "?") + "action=stats", { credentials: "omit", signal: ctrl && ctrl.signal, cache: "no-store" })
@@ -729,17 +728,12 @@ textarea.input{min-height:96px;resize:vertical}
       .then(function (j) {
         clearTimeout(timer);
         if (j && j.server_time) { var st = Date.parse(j.server_time); if (!isNaN(st)) skew = st - Date.now(); }
-        if (!j || !j.ok || typeof j.enrolled !== "number") throw new Error("unavailable");
-        var target = j.target || C.target, n = Math.max(0, Math.min(j.enrolled, target));
-        $("#enrol-n").textContent = n; $("#enrol-t").textContent = target;
-        var meter = $("#enrol-meter"); meter.setAttribute("aria-valuenow", n); meter.setAttribute("aria-valuemax", target);
-        meter.firstElementChild.style.width = (n / target * 100) + "%";
-        box.dataset.state = "ready";
+        if (!j || !j.ok) throw new Error("unavailable");
+        // Enrolment count is fixed in the HTML (8 / 100), not read from the backend.
         if (!closed()) setAppState(j.applications_open ? "open" : "not_open");
       })
       .catch(function () {
         clearTimeout(timer);
-        box.dataset.state = "unavailable";
         if (!closed() && appState === "checking") setAppState("open"); // the backend still decides on submit
       });
   }
