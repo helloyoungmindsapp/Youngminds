@@ -188,6 +188,7 @@ html{scroll-padding-top:calc(var(--header-h,76px) + 12px)}
 .hero-mark{display:block;width:100%;max-width:600px;height:auto}
 .promise{margin-top:22px;font-size:clamp(21px,2.2vw,26px);font-weight:700;line-height:1.25;max-width:34ch}
 .stance{margin-top:18px;padding-top:16px;border-top:2px solid var(--on-purple-line);max-width:46ch;color:var(--on-purple-muted)}
+.cohort{display:inline-block;padding:6px 14px;border-radius:8px;background:var(--yellow);color:var(--purple);font-size:19px;font-weight:800;line-height:1.3;letter-spacing:.01em;box-shadow:3px 3px 0 0 var(--purple-deep)}
 .hero-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
 @media (max-width:480px){.hero-actions .btn{width:100%}}
 
@@ -385,7 +386,7 @@ textarea.input{min-height:96px;resize:vertical}
 .price-row span small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;max-width:52ch}
 .price-row strong{font-size:20px;font-weight:800;white-space:nowrap}
 .price-amt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
-.price-amt s{font-size:16px;font-weight:700;color:var(--purple-deep);text-decoration-line:line-through;text-decoration-color:var(--purple-deep);text-decoration-thickness:2.5px;white-space:nowrap}
+.price-amt s{font-size:16px;font-weight:800;color:#1F1236;opacity:1;text-decoration-line:line-through;text-decoration-color:var(--error);text-decoration-thickness:3px;white-space:nowrap}
 .price-amt s.none{visibility:hidden}
 .price-amt strong.offer{background:var(--yellow);padding:1px 8px;border-radius:6px}
 .price-row.featured{background:var(--yellow-tint);margin:0 -28px;padding-left:28px;padding-right:28px;border-radius:0 0 var(--radius-card) var(--radius-card)}
@@ -472,7 +473,7 @@ textarea.input{min-height:96px;resize:vertical}
             <img class="hero-mark" src="/100-young-founders/assets/hero-mark.svg" width="707" height="150" alt="100 young founders.">
           </h1>
           <p class="promise">Build a startup before you finish school.</p>
-          <p class="stance">Cohort 5 Open | 11–18 Years</p>
+          <p class="stance"><span class="cohort">Cohort 5 Open | 11–18 Years</span></p>
           <div class="hero-actions">
             <button type="button" class="btn btn-yellow" data-apply="hero">Apply to become a young founder <span class="arrow" aria-hidden="true">→</span></button>
           </div>
@@ -500,7 +501,7 @@ textarea.input{min-height:96px;resize:vertical}
   <section class="section" aria-labelledby="proof-title">
     <div class="container proof-grid">
       <div>
-        <h2 class="display h2" id="proof-title">Meet young founders in the programme</h2>
+        <h2 class="display h2" id="proof-title">Startup Ideas from Our Previous Cohorts</h2>
         <p class="lead">See how students turn ideas into action.</p>
         <!-- Same YoungMinds.app-wide figures as /youngpreneur-ai/ (1000+ and 4.9 verified 17 Nov 2026; Google 5.0 checked 17 Nov 2026, config.googleRating). Keep in sync. -->
         <ul class="trust-stats" aria-label="YoungMinds.app in numbers">
