@@ -20,8 +20,8 @@ the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM e
 ## Sections (in order)
 
 1 Hero (identifier, "Cohort 5 Open | Age 11–18 Years", headline, explainer) + four highlight cards (`#benefits`) ·
-2 Startup ideas from previous cohorts (Feva's and Nehan's stories) · 2b "Real Experiences. Real Young Founders."
-(`#testimonials`: their two videos, the only place they appear) · 3 Programme format: the winding-road journey ·
+2 Startup ideas from previous cohorts (`#projects`: one combined card each for Feva and Nehan, video + story) ·
+2b "Real Words. Real Experiences." (`#reviews`: carousel of the previous site's five written reviews, verbatim) · 3 Programme format: the winding-road journey ·
 4 What students gain · 5 Skills · 6 Tools and frameworks · 7 How mentoring works (`#mentoring`) ·
 8 Led by mentors: Mubassir MK (`#mentors`) · 9 Pricing (two cards + WhatsApp help line) · 10 FAQ · 11 Final CTA.
 
@@ -42,8 +42,8 @@ The ₹99 session is no longer offered. No refund, credit or instalment terms ar
   for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap. Its cover is the approved
   video's Investor Pitch Day frame (`assets/explainer/pitch-*.webp`) with a short title overlay.
 - Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`. Covers `assets/covers/*-cover-v2-480/720.webp`
-  are the supplied green "YoungPreneur Student" covers (Dec 2026), resized only. The videos sit in `#testimonials`
-  but app.js still dispatches their events on `#projects`, so analytics is unchanged.
+  are the supplied green "YoungPreneur Student" covers (Dec 2026), resized only. The videos sit inside the
+  `#projects` cards; app.js dispatches their events on `#projects`, so analytics is unchanged.
 - Journey characters: `assets/journey/journey-students.webp`, `journey-founders.webp`.
 
 ## Analytics

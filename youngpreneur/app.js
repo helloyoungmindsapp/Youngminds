@@ -101,12 +101,27 @@
     });
   })();
 
-  /* ---------- 02b Student review videos (Feva, Nehan) ----------
-     The videos sit in #testimonials; events are still dispatched on #projects so
-     analytics.js (video_location "student_voices") stays unchanged. */
+  /* ---------- 02b Written reviews carousel (arrows; no analytics events) ---------- */
+  (function reviewsCarousel() {
+    var track = $("#rv-track"); if (!track) return;
+    var btns = $$(".rv-btn");
+    function step() { var c = $(".rv-card", track); return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth; }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      btns.forEach(function (b) { b.disabled = b.getAttribute("data-rv") === "-1" ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { track.scrollBy({ left: step() * +b.getAttribute("data-rv"), behavior: reduceMotion ? "auto" : "smooth" }); });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+
+  /* ---------- 02 Student project videos (Feva, Nehan) ---------- */
   (function projectVideos() {
-    var sec = $("#projects"), wrap = $("#testimonials"); if (!sec || !wrap) return;
-    $$(".v-play", wrap).forEach(function (btn) {
+    var sec = $("#projects"); if (!sec) return;
+    $$(".v-play", sec).forEach(function (btn) {
       btn.addEventListener("click", function () {
         var img = $("img", btn);
         mountVideo(btn, { src: btn.getAttribute("data-src"), poster: img && img.currentSrc, label: btn.getAttribute("aria-label").replace(/^Play video: /, ""), id: btn.getAttribute("data-video-id"), contentType: "idea_showcase", location: "student_voices", target: sec });
