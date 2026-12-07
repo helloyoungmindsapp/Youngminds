@@ -126,9 +126,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
 .hero .btn-outline-light { background: var(--green); border-color: var(--green); color: var(--white); }
 .hero .btn-outline-light:hover { background: var(--green-dk); border-color: var(--green-dk); color: var(--white); }
 .hero-ctas { display: flex; justify-content: center; }
-.hero-video { margin: 0 auto; width: 100%; max-width: 920px; }
-.hv-cap { margin: 0 0 14px; text-align: center; color: var(--charcoal); font-size: clamp(16px, 1.6vw, 19px); font-weight: 800; line-height: 1.25; }
-.hv-cap small { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.hero-video { margin: 0 auto; width: 100%; max-width: 560px; }
 .hv-frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--black); aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 18px 18px 0 0 var(--yellow); }
 .hv-frame video, .hv-play, .hv-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hv-play { border: 0; padding: 0; cursor: pointer; background: var(--black); }
