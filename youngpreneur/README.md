@@ -19,10 +19,11 @@ the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM e
 
 ## Sections (in order)
 
-1 Hero (identifier, headline, "Cohort 5 Open | Age 11–18 Years", explainer) + four highlight cards (`#benefits`) ·
-2 Startup ideas from previous cohorts (Feva, Nehan: videos and story) · 3 Programme format: the interactive
-winding-road journey · 4 What students gain (six outcomes) · 5 Skills · 6 Tools and frameworks ·
-7 How mentoring works + mentor profile (`#mentors`) · 8 Pricing (two cards) · 9 FAQ · 10 Final CTA.
+1 Hero (identifier, "Cohort 5 Open | Age 11–18 Years", headline, explainer) + four highlight cards (`#benefits`) ·
+2 Startup ideas from previous cohorts (Feva's and Nehan's stories) · 2b "Real Experiences. Real Young Founders."
+(`#testimonials`: their two videos, the only place they appear) · 3 Programme format: the winding-road journey ·
+4 What students gain · 5 Skills · 6 Tools and frameworks · 7 How mentoring works (`#mentoring`) ·
+8 Led by mentors: Mubassir MK (`#mentors`) · 9 Pricing (two cards + WhatsApp help line) · 10 FAQ · 11 Final CTA.
 
 ## Offers and destinations
 
@@ -31,7 +32,7 @@ winding-road journey · 4 What students gain (six outcomes) · 5 Skills · 6 Too
 | General entry | "Build something →" (hero, `data-hero="build_something"`) | `/100-young-founders/`, same tab |
 | Seven-Day Founder Experience, ~~₹2,000~~ ₹999 | "Start your 7-day experience" (`data-trial`) | `/100-young-founders/` (`config.bookingFormUrl`), same tab |
 | Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply …" (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
-| General questions | "WhatsApp us" (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
+| General questions | "WhatsApp us", "Chat with Us on WhatsApp" under pricing (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
 
 The ₹99 session is no longer offered. No refund, credit or instalment terms are shown; add them only once confirmed.
 
@@ -40,8 +41,9 @@ The ₹99 session is no longer offered. No refund, credit or instalment terms ar
 - Explainer: `assets/explainer/youngpreneur-explainer-720p.mp4` (approved final of 4 Dec 2026, re-encoded
   for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap. Its cover is the approved
   video's Investor Pitch Day frame (`assets/explainer/pitch-*.webp`) with a short title overlay.
-- Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`. Covers `assets/covers/*-cover-480/720.webp`
-  are the approved covers cropped just above their burned-in "YoungPreneurAi Student" bar.
+- Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`. Covers `assets/covers/*-cover-v2-480/720.webp`
+  are the supplied green "YoungPreneur Student" covers (Dec 2026), resized only. The videos sit in `#testimonials`
+  but app.js still dispatches their events on `#projects`, so analytics is unchanged.
 - Journey characters: `assets/journey/journey-students.webp`, `journey-founders.webp`.
 
 ## Analytics

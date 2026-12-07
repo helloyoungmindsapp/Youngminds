@@ -101,10 +101,12 @@
     });
   })();
 
-  /* ---------- 02 Student project videos (Feva, Nehan) ---------- */
+  /* ---------- 02b Student review videos (Feva, Nehan) ----------
+     The videos sit in #testimonials; events are still dispatched on #projects so
+     analytics.js (video_location "student_voices") stays unchanged. */
   (function projectVideos() {
-    var sec = $("#projects"); if (!sec) return;
-    $$(".v-play", sec).forEach(function (btn) {
+    var sec = $("#projects"), wrap = $("#testimonials"); if (!sec || !wrap) return;
+    $$(".v-play", wrap).forEach(function (btn) {
       btn.addEventListener("click", function () {
         var img = $("img", btn);
         mountVideo(btn, { src: btn.getAttribute("data-src"), poster: img && img.currentSrc, label: btn.getAttribute("aria-label").replace(/^Play video: /, ""), id: btn.getAttribute("data-video-id"), contentType: "idea_showcase", location: "student_voices", target: sec });
