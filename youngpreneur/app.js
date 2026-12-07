@@ -101,21 +101,75 @@
     });
   })();
 
-  /* ---------- 02b Written reviews carousel (arrows; no analytics events) ---------- */
+  /* ---------- 02b Written reviews: endless right-to-left scroll (no analytics events) ----------
+     The five cards are cloned once (clones are aria-hidden + inert) so the strip loops with no
+     gap: when it has moved one full set, it jumps back by exactly that width, which looks identical.
+     It stays a normal scroll box, so touch/trackpad swiping and the arrows still work.
+     Pauses on hover, keyboard focus, touch and while off-screen; no auto-scroll with reduced motion. */
   (function reviewsCarousel() {
     var track = $("#rv-track"); if (!track) return;
-    var btns = $$(".rv-btn");
-    function step() { var c = $(".rv-card", track); return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth; }
-    function update() {
-      var max = track.scrollWidth - track.clientWidth - 2;
-      btns.forEach(function (b) { b.disabled = b.getAttribute("data-rv") === "-1" ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () { track.scrollBy({ left: step() * +b.getAttribute("data-rv"), behavior: reduceMotion ? "auto" : "smooth" }); });
+    var sec = track.closest("section") || track;
+    var cards = $$(".rv-card", track);
+    if (!cards.length) return;
+    cards.forEach(function (c) {
+      var k = c.cloneNode(true);
+      k.setAttribute("aria-hidden", "true"); k.setAttribute("inert", ""); k.classList.add("is-clone");
+      track.appendChild(k);
     });
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+    var firstClone = $(".is-clone", track);
+    var SPEED = 30; // px per second: slow enough to read, and it pauses on hover
+    var setW = 0, pos = 0, last = 0, hover = false, focus = false, touch = false, inView = true, touchT, holdUntil = 0;
+    function measure() { setW = firstClone.offsetLeft - cards[0].offsetLeft; }
+    function wrap() {
+      if (setW <= 0) return;
+      if (pos >= setW) pos -= setW; else if (pos < 0) pos += setW;
+      track.scrollLeft = pos;
+    }
+    function step() { return cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0); }
+    measure();
+
+    track.addEventListener("scroll", function () {
+      // a swipe or an arrow moved it: follow, and keep inside the first set
+      if (Math.abs(track.scrollLeft - pos) > 2) { pos = track.scrollLeft; if ((pos >= setW || pos < 0) && performance.now() > holdUntil) wrap(); }
+    }, { passive: true });
+
+    $$(".rv-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dir = +b.getAttribute("data-rv"), d = step();
+        holdUntil = performance.now() + 1500; // let the arrow's smooth scroll finish
+        pos = track.scrollLeft;
+        if (dir > 0 && pos + d > setW) { pos -= setW; track.scrollLeft = pos; }
+        if (dir < 0 && pos - d < 0) { pos += setW; track.scrollLeft = pos; }
+        track.scrollBy({ left: d * dir, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+
+    sec.addEventListener("mouseenter", function () { hover = true; });
+    sec.addEventListener("mouseleave", function () { hover = false; });
+    sec.addEventListener("focusin", function () { focus = true; });
+    sec.addEventListener("focusout", function (e) { if (!sec.contains(e.relatedTarget)) focus = false; });
+    function touchOn() { touch = true; clearTimeout(touchT); }
+    function touchOff() { clearTimeout(touchT); touchT = setTimeout(function () { touch = false; pos = track.scrollLeft; }, 2500); }
+    track.addEventListener("touchstart", touchOn, { passive: true });
+    track.addEventListener("touchend", touchOff, { passive: true });
+    track.addEventListener("touchcancel", touchOff, { passive: true });
+    window.addEventListener("resize", function () { measure(); pos = track.scrollLeft; wrap(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(track);
+    }
+
+    if (reduceMotion) return;
+    function tick(t) {
+      var dt = last ? Math.min(t - last, 50) : 0; last = t;
+      if (t <= holdUntil) pos = track.scrollLeft;
+      if (!hover && !focus && !touch && t > holdUntil && inView && !document.hidden && setW > 0) {
+        pos += SPEED * dt / 1000;
+        if (pos >= setW) pos -= setW;
+        track.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   })();
 
   /* ---------- 02 Student project videos (Feva, Nehan) ---------- */

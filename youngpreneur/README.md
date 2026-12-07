@@ -20,8 +20,8 @@ the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM e
 ## Sections (in order)
 
 1 Hero (identifier, "Cohort 5 Open | Age 11–18 Years", headline, explainer) + four highlight cards (`#benefits`) ·
-2 Startup ideas from previous cohorts (`#projects`: one combined card each for Feva and Nehan, video + story) ·
-2b "Real Words. Real Experiences." (`#reviews`: carousel of the previous site's five written reviews, verbatim) · 3 Programme format: the winding-road journey ·
+2 Startup ideas from previous cohorts (`#projects`: Feva, then Nehan below, each a full-width video + story card) ·
+2b "Real Words. Real Experiences." (`#reviews`: the previous site's five written reviews, verbatim, initial circles, endless right-to-left scroll that pauses on hover/focus/touch and stops for reduced motion) · 3 Programme format: the winding-road journey ·
 4 What students gain · 5 Skills · 6 Tools and frameworks · 7 How mentoring works (`#mentoring`) ·
 8 Led by mentors: Mubassir MK (`#mentors`) · 9 Pricing (two cards + WhatsApp help line) · 10 FAQ · 11 Final CTA.
 
