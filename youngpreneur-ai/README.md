@@ -1,140 +1,69 @@
-# YoungPreneurAi landing page — `/youngpreneur-ai/`
+# YoungPreneur product page — `/youngpreneur-ai/`
 
-Static page (HTML + CSS + vanilla JS, no build step), built the same way as `/startup-idea-session/`.
-Nothing outside this folder is changed except one new entry in `/sitemap.xml`.
+The programme was renamed from **YoungPreneurAi** to **YoungPreneur** in December 2026.
+The URL stays `/youngpreneur-ai/` (existing links, SEO, analytics history). The page is separate
+from `/100-young-founders/`, which has its own application flow.
 
-| File | What it is |
-|---|---|
-| `index.html` | 10 sections: hero, positioning, interactive 100-day journey, what students build, Student Voices, reviews, mentorship & parent access, two offers, FAQ, final CTA |
-| `styles.css` | Same design system as `/startup-idea-session/` (Gabarito; blue `#3C52D6`, yellow `#FED700`, ink `#1a1a2e`, cream; ink borders + offset shadows). Buttons, header, FAQ, footer, consent and sticky CTA are copied from that page. |
-| `config.js` | **Everything to configure**: booking links, refund wording, hero media, reviews, student work, GTM ID |
-| `app.js` | Journey map, Student Voices carousel, hero video, booking links, sticky mobile CTA |
-| `analytics.js` | Consent-first GTM loader (same as the ₹99 page) + `yp_*` dataLayer events |
-| `assets/` | YoungMinds logo, mentor photo, Student Voices videos/photos, favicon, 1200×630 share image |
+Files: `index.html` (all copy, prices, FAQ), `styles.css`, `config.js` (links, media, reviews, analytics
+settings, the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM events).
 
-The restored reviews' videos are loaded from `/startup-idea-session/` (no copies). If those files move, update the paths in
-`config.js`.
+## Brand
 
-**Hero:** headline + CTAs on the left, visual on the right. **Temporary hero asset:** an AI-generated (Canva) illustrative image of a young founder presenting their startup, `assets/hero/hero-founder-800/1200.webp`, set in `config.heroImage` (not a real student; no name shown). Previously: a real photo of Feva
-(YoungPreneurAi student) at work, `assets/hero/hero-student-600/1000.webp`, set in `config.heroImage`. When the programme
-explainer video exists, fill `config.explainerVideo` and the photo is replaced by the player (click to play, controls, no
-autoplay, no loop) with no HTML change. A brand statement band ("School builds the employee. We build the
-founder.") follows the hero.
+- Logo: `assets/brand/youngpreneur-logo.svg`, the approved artwork from the brand book, copied unchanged
+  (YoungMinds.app endorsement, arrow in the first "o"). Shown on white only, never narrower than 180 px,
+  never stretched or recoloured.
+- Colours: green `#005438`, yellow `#FDD20C`, white, black. Font: Gabarito.
+- Share image: `assets/og-youngpreneur.png` (1200×630).
 
-## Journey map
+## Sections (in order)
 
-Scroll-driven; it only follows the visitor's own scrolling (never moves by itself). Three modes, chosen per device and
-re-checked on resize, orientation change, font load and layout changes:
-- **pin** (desktop ≥ 861px): the map pins below the header while a runway scrolls past; the road fills and each phase card
-  opens as the road reaches its stop (≈ 0 / 33 / 66 / 90 % of the pinned scroll). On short windows (e.g. 1366×657 laptops)
-  the map is compacted and scaled (never below 720px wide) so it fits. While pinned, the card area keeps one height.
-- **free** (desktop window too short even when compacted, e.g. 600px tall): no pinning; phases advance as the map passes
-  through the viewport.
-- **flow** (< 861px): vertical road, all cards open; the road fills and the reached stop is highlighted.
-Clicking a stop (or arrow keys on desktop) scrolls to that point. Reduced-motion visitors get the same behaviour without
-transitions. Geometry is cached; the scroll handler only reads `scrollY`. `yp_journey_phase_click` fires on clicks only.
+1 Hero + approved explainer video · 2 Student projects (Feva, Nehan) · 3 Programme format ·
+4 100-day journey (tabs) · 5 Outcomes · 6 Skills · 7 Mentorship · 8 Pitch Day & seed fund ·
+9 Team · 10 Student voices + session reviews · 11 Pricing · 12 FAQ · 13 Final CTA.
 
-## Booking
+## Offers and destinations
 
-| Offer | Where buttons go | Status |
-|---|---|---|
-| ₹99 Startup Idea Session (60 min, 1:1) | `https://youngminds-app.wise.live/book/strartup-seed-session` | **Live**. Same URL as the ₹99 page. The spelling `strartup` is correct: `/startup-seed-session` does not open the session page (checked 17 Nov 2026). |
-| ₹999 Seven-Day Live Experience | WhatsApp chat with the official YoungMinds number (+91 94960 40431, the number on youngminds.app, the ₹99 page and the Wise.live booking page), opened in a new tab with an editable pre-filled enquiry (student name, age, parent/guardian name). No on-page form. | **Live**. Message text: `config.trial999.whatsappMessage`. |
+| Offer | Button | Destination |
+| --- | --- | --- |
+| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply …" (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
+| Seven-Day Founder Experience, ~~₹2,000~~ ₹999 | "Start your 7-day experience" (`data-trial`) | Google Form `config.bookingFormUrl` (temporary) |
+| General questions | "WhatsApp us" (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
 
-Refund wording for ₹999 is **pending**, so the page does not mention a refund at all. Paste the confirmed terms
-into `config.trial999.refundTerms` and they appear under the ₹999 button.
+The ₹99 session is no longer offered. No refund, credit or instalment terms are shown; add them only once confirmed.
 
-## Content rules followed
+## Media
 
-- No programme fee is shown anywhere. Ages are 11–18 everywhere. Phases total 25 + 50 + 25 = 100 days.
-- Seed funding is always "up to ₹1 lakh", an opportunity, awarded on evaluation, not guaranteed.
-- Mentorship wording: "A personalised mentor for every student." ("dedicated mentor" is not used).
-- Trust numbers live inside existing sections, not a stats banner: 100 days (hero), 1:1 personalised mentorship
-  (mentorship section), Google rating (next to the Student Voices heading), and "1000+ Families enrolled · 100+ Student built
-  products · 4.9 Parent rating" as a compact row in the positioning section, labelled "Across YoungMinds.app programmes"
-  (confirmed as verified by YoungMinds on 17 Nov 2026; same figures as the homepage). No other statistics are shown.
+- Explainer: `assets/explainer/youngpreneur-explainer-720p.mp4` (approved final of 4 Dec 2026, re-encoded
+  for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap.
+- Explainer stills (`assets/explainer/*-720/1280.webp`) are used as captioned illustrations where no real
+  photo exists yet.
+- Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`; stills in `assets/stills/`.
+  The old `assets/voices/*-cover.webp` (burned-in old name) are not used here but are still referenced by
+  `/100-young-founders/`, so keep them.
 
-## Student Voices (carousel)
+## Content placeholders
 
-One slide = one student: their statement on the left, their own 9:16 video on the right. Content: `config.studentVoices`.
-Each slide carries a visible type label (student idea showcase / YoungPreneurAi review / ₹99 session review) and an
-optional status label, so an idea showcase is never presented as a programme testimonial.
-
-| Slide | Video (source file) | Written content | Consent |
-|---|---|---|---|
-| Nehan · idea showcase | `assets/voices/nehan-idea.mp4` (from `Nehans_ idea .mp4`, re-encoded 540×960, 3.2 MB) | Quote and summary taken from the video's own Malayalam subtitles (translated from Malayalam; no translation label is shown on the page). Idea: a Duolingo-style app to help older people use technology; "early app, improvements in progress" (his words). | Confirmed 17 Nov 2026 |
-| Feva · idea showcase | `assets/voices/feva-idea.mp4` (from `Feva_idea.mp4`, re-encoded 540×960, 5.0 MB) | The video has no speech subtitles, so there is **no quote**: the headline is written by YoungMinds (no quote marks) from the programme background supplied (5 interviews, decision fatigue) and the video caption "Feva presenting her MVP to a real user". Labelled "work in progress". Kept as written by decision on 17 Nov 2026. | Confirmed 17 Nov 2026 |
-
-Grade/age is not shown for either student (not verified). Profile photos: `assets/voices/nehan-photo.webp` (from `nehan_photo.jpeg`) and `assets/voices/feva-photo.webp` (from `feva_photo.JPG`), square crops, no other edits. Videos load only when tapped.
-
-**Consent gate:** slides with `consentConfirmed: false` show only on local previews (no notice is shown on the page). If no slide is
-publishable, Student Voices is hidden on the live site and the Google rating moves to the reviews heading below.
-
-**Google rating:** star rating only, "5.0 ★ Google Rating" (no review count), from the YoungMinds.app Business Profile
-screenshot dated 17 Nov 2026 (`config.googleRating`). Re-check before every publish.
-
-## Reviews ("Hear it from the students")
-
-Restored unchanged from commit 225ac9a (markup, styles, script and the 7 genuine ₹99 session reviews in
-`config.sessionReviews`): 3 videos + written reviews from Roshan, Labeeb, Sahal and Harikrishnan, all labelled "₹99 Session".
-It sits directly below Student Voices.
-
-## Outstanding content
-
-1. (Done 17 Nov 2026) Parent/guardian consent for Nehan's and Feva's slides.
-2. Nehan's and Feva's grade/age, if they should be shown.
-3. YoungPreneurAi programme reviews (`config.programmeReviews`), a genuine hero photo/clip and student work.
-4. Confirmed ₹999 refund conditions (`config.trial999.refundTerms`). The refund is not mentioned until then.
+Elements marked `data-placeholder` say "Content needed: …". They show on local previews
+(localhost / 127.0.0.1) or when `config.showContentPlaceholders` is true, and are hidden on the live site.
+Replace each with real content, then delete the placeholder element.
 
 ## Analytics
 
-`analytics.js` mirrors `/startup-idea-session/analytics.js`: Consent Mode defaults to denied, GTM `GTM-5N65PMRQ`
-loads only after **Accept**, Decline loads nothing, and unknown URL parameters are stripped before GTM loads. The consent
-choice is shared with the ₹99 page (same `localStorage` key, same origin).
+Consent first: GTM `GTM-5N65PMRQ` loads only after Accept; `ad_storage` stays denied.
+Events (all `yp_*`, `page_name=youngpreneur_ai`):
 
-Every event carries `page_name: "youngpreneur_ai"` and `page_path`.
+| Event | When |
+| --- | --- |
+| `yp_page_view` | on load |
+| `yp_hero_cta_click` | any hero button (`cta_name`: `full_programme` / `explore_programme`) |
+| `yp_full_programme_click` | any ₹19,999 "Apply" button (`cta_location`: hero / pricing / final / sticky) |
+| `yp_999_trial_click` | any ₹999 button (`cta_location`: pricing / final) |
+| `yp_whatsapp_click` | any WhatsApp link (`offer_type`: full_programme / general) |
+| `yp_video_play`, `yp_video_50`, `yp_video_complete` | explainer (`hero`), student videos (`student_voices`), review videos (`reviews_slider`) |
+| `yp_journey_phase_click`, `yp_journey_phase_view` | journey tabs |
+| `yp_student_review_interaction` | review slider next / previous / scroll |
+| `yp_section_view` | each section ≥50 % visible for 1 s |
+| `yp_faq_open`, `yp_scroll_depth` | FAQ opened; 25/50/75/90 % |
 
-| Event | When | Key parameters |
-|---|---|---|
-| `yp_page_view` | page load | — |
-| `yp_hero_cta_click` | any hero button | `cta_name`, `offer_type`, `destination` |
-| `yp_99_session_click` | every ₹99 button (→ Wise.live) | `offer_type=99_session`, `cta_location` (header / hero / offers / final / mobile_sticky), `destination` |
-| `yp_999_trial_click` | every ₹999 button (→ WhatsApp) | `offer_type=999_seven_day_experience`, `cta_location` (offers / final), `destination` |
-| `yp_whatsapp_click` | any WhatsApp link | `cta_location`, `offer_type` (999_seven_day_experience / general) |
-| `yp_student_review_interaction` | Student Voices next / previous / dot / swipe; reviews slider next / previous / first scroll | `interaction`, `review_id`, `slide_index`, `content_type`, `section` |
-| `yp_video_play` / `yp_video_complete` | Student Voices or reviews-slider video started / Student Voices video finished (once per video) | `video_id`, `content_type`, `video_location` |
-| `yp_journey_phase_click` | journey stop opened | `phase_name`, `phase_index` |
-| `yp_faq_open` | FAQ opened (once per question) | `faq_id` |
-| `yp_scroll_depth` | 25 / 50 / 75 / 90 % | `scroll_percentage` |
-
-A ₹999 click sends both `yp_999_trial_click` and `yp_whatsapp_click`. A WhatsApp click is not a conversation, and a
-Wise.live click is not a booking.
-A hero ₹99 click sends both `yp_hero_cta_click` and `yp_99_session_click`. Compare offers with
-`yp_99_session_click` vs `yp_999_trial_click` only. A click is interest, not a booking or payment.
-
-### Before any of this reaches GA4 (decisions for YoungMinds)
-
-The live GTM container only fires on `^/startup-idea-session/?$`, so **today `yp_*` events stay in the dataLayer and
-nothing is sent to GA4 from this page.** To switch it on:
-
-1. **Privacy Policy first.** `/privacy-policy/` currently says analytics runs *only* on the Startup Idea Session page.
-   Update it to cover `/youngpreneur-ai/` before step 2. The open DPDP under-18 review (due Feb 2027) applies here too.
-2. In GTM (`GTM-5N65PMRQ`), create a new workspace and:
-   - Change the Google tag's page-view trigger regex to `^/(startup-idea-session|youngpreneur-ai)/?$`.
-   - Add Data Layer Variables: `page_name`, `cta_location`, `cta_name`, `offer_type`, `destination`,
-     `phase_name`, `phase_index`, `interaction`, `review_id`, `slide_index`, `content_type`, `video_id`, `video_location`, `faq_id`, `scroll_percentage`.
-   - Add one trigger: Custom Event, event name `^yp_.*` (regex), fires when Page Path matches `^/youngpreneur-ai/?$`.
-   - Add one GA4 Event tag: event name `{{Event}}`, parameters = the variables above, firing on that trigger.
-   - In GA4, register `offer_type`, `cta_location`, `phase_name`, `interaction`, `content_type`, `video_id` and `faq_id` as
-     event-scoped custom dimensions.
-   - Optionally mark `yp_99_session_click` and `yp_999_trial_click` as key events (label them "clicks", not bookings).
-3. Test in **GTM Preview** with `?ym_debug=1` (console logs every event) and in **GA4 DebugView**, then publish.
-   Keep Meta Pixel paused.
-
-## Local preview
-
-```bash
-python -m http.server 5175 --directory D:/youngminds-website
-```
-
-Then open `http://localhost:5175/youngpreneur-ai/?ym_debug=1`.
+`yp_99_session_click` was retired with the ₹99 offer. Clicks are interest, not applications or payments.
+Debug: add `?ym_debug=1` to the URL.

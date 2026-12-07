@@ -1,5 +1,7 @@
 /* =====================================================================
-   YoungPreneurAi landing page — analytics (no dependencies)
+   YoungPreneur product page — analytics (no dependencies)
+   (renamed from YoungPreneurAi in Dec 2026; URL, PAGE_NAME and yp_* event
+   names are unchanged so GA4 history and the GTM container keep working)
 
    Same architecture as /startup-idea-session/analytics.js:
    - Consent Mode defaults to denied; GTM (GTM-5N65PMRQ) loads ONLY after
@@ -13,9 +15,10 @@
    Events (all carry page_name + page_path):
      yp_page_view                   on load
      yp_hero_cta_click              any hero button (cta_name, offer_type, destination)
-     yp_99_session_click            ₹99 button → Wise.live (offer_type=99_session, cta_location, destination)
-     yp_999_trial_click             ₹999 button → WhatsApp (offer_type=999_seven_day_experience, cta_location, destination)
-     yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: 999_seven_day_experience | general)
+     yp_full_programme_click        ₹19,999 "Apply" button → WhatsApp (offer_type=full_programme, cta_location, destination)
+     yp_999_trial_click             ₹999 button → Google Form (offer_type=999_seven_day_experience, cta_location, destination)
+     yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: full_programme | 999_seven_day_experience | general)
+     (yp_99_session_click was retired with the ₹99 session in the Dec 2026 rebuild.)
      yp_student_review_interaction  Student Voices next / previous / dot / swipe, or reviews-slider next / previous / scroll
                                     (interaction, review_id, slide_index, content_type, section)
      yp_video_play                  first play of a Student Voices or reviews-slider video (video_id, content_type, video_location)
@@ -27,10 +30,10 @@
      yp_faq_open                    FAQ opened, once per question (faq_id)
      yp_scroll_depth                25 / 50 / 75 / 90 %
 
-   A hero ₹99 click sends BOTH yp_hero_cta_click and yp_99_session_click.
-   A ₹999 click sends BOTH yp_999_trial_click and yp_whatsapp_click.
-   Compare offers with yp_99_session_click vs yp_999_trial_click only.
-   Clicks are interest only: a Wise.live booking or a WhatsApp conversation is
+   A hero "Apply" click sends yp_hero_cta_click + yp_full_programme_click + yp_whatsapp_click.
+   A ₹19,999 click elsewhere sends BOTH yp_full_programme_click and yp_whatsapp_click.
+   Compare offers with yp_full_programme_click vs yp_999_trial_click only.
+   Clicks are interest only: a form submission or a WhatsApp conversation is
    NOT confirmed by these events.
    Debug: add ?ym_debug=1 to the URL to log every event in the console.
    ===================================================================== */
@@ -167,15 +170,15 @@
     if (a.closest(".hero")) {
       track("yp_hero_cta_click", { cta_location: "hero", cta_name: offer || a.getAttribute("data-hero") || "other", offer_type: offer || "none", destination: destOf(a) });
     }
-    if (offer === "99_session") {
-      track("yp_99_session_click", { offer_type: "99_session", cta_location: loc, destination: destOf(a) });
+    if (offer === "full_programme") {
+      track("yp_full_programme_click", { offer_type: "full_programme", cta_location: loc, destination: destOf(a) });
     } else if (offer === "999_seven_day_experience") {
       track("yp_999_trial_click", { offer_type: "999_seven_day_experience", cta_location: loc, destination: destOf(a) });
     }
     if (isWa) {
       track("yp_whatsapp_click", {
         cta_location: offer ? loc : (a.getAttribute("data-wa") || "other"),
-        offer_type: offer === "999_seven_day_experience" ? "999_seven_day_experience" : "general",
+        offer_type: offer === "999_seven_day_experience" || offer === "full_programme" ? offer : "general",
         destination: "https://wa.me/",
       });
     }
@@ -240,14 +243,17 @@
   // screen, for tall sections) visible for ~1 s; each section once per page view. "Reached", not "read".
   var SECTIONS = [
     { id: "hero",            name: "Hero",                       sel: "section.hero" },
-    { id: "brand_statement", name: "Brand Statement",            sel: "section.statement" },
-    { id: "positioning",     name: "Positioning",                sel: "section.position" },
+    { id: "projects",        name: "Student Projects",           sel: "#projects" },
+    { id: "format",          name: "Programme Format",           sel: "#format" },
     { id: "journey",         name: "100-Day Journey",            sel: "#journey" },
-    { id: "outcomes",        name: "What Students Build",        sel: "section.build" },
+    { id: "outcomes",        name: "Outcomes",                   sel: "#outcomes" },
+    { id: "skills",          name: "Skills & Frameworks",        sel: "#skills" },
+    { id: "mentorship",      name: "Mentorship & Parent Access", sel: "#mentorship" },
+    { id: "pitch_day",       name: "Pitch Day & Seed Fund",      sel: "#pitch" },
+    { id: "team",            name: "Team & Mentors",             sel: "#team" },
     { id: "student_voices",  name: "Student Voices",             sel: "#voices" },
     { id: "reviews",         name: "Student Reviews",            sel: "#reviews" },
-    { id: "mentorship",      name: "Mentorship & Parent Access", sel: "section.guide" },
-    { id: "experiences",     name: "Experience Options",         sel: "#experiences" },
+    { id: "pricing",         name: "Pricing",                    sel: "#pricing" },
     { id: "faq",             name: "FAQ",                        sel: "#faq" },
     { id: "final_cta",       name: "Final CTA",                  sel: "section.final" },
   ];
