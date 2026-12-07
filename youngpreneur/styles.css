@@ -110,7 +110,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 64px); align-items: center; position: relative; z-index: 1; }
 .hero-id { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin-bottom: 18px; }
 .hero-id::before { content: ""; width: 26px; height: 4px; border-radius: 2px; background: var(--yellow); }
-.hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
 .hero-badges .badge-sep { padding: 0; font-weight: 400; color: rgba(255,255,255,.5); }
 .hero-badges span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .badge-open { background: var(--yellow); color: var(--black); }
@@ -369,7 +369,6 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
 .t-phase { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
 .tool-path h3 { font-size: 1.12rem; font-weight: 800; }
 .tool-path p { font-size: 14.5px; color: var(--muted); }
-.tool-path em { display: block; margin-top: 6px; font-style: normal; font-weight: 700; color: var(--green); }
 @media (max-width: 1000px) { .tool-path { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .tool-path { grid-template-columns: minmax(0, 1fr); gap: 0; border-left: 3px solid var(--green-line); margin-left: 18px; }
@@ -380,8 +379,8 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
   .t-phase { padding-top: 10px; }
 }
 
-/* ---------- 07 how mentoring works (+ mentor profile) ---------- */
-.mt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: clamp(32px, 4vw, 48px); }
+/* ---------- 07 how mentoring works ---------- */
+.mt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .mt-card { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); background: var(--green-tint); border: 1.5px solid transparent; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
 .mt-ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--green); color: var(--yellow); margin-bottom: 6px; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
 .mt-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -482,3 +481,8 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
   .hero-badges .badge-sep { padding: 0; }
 }
 @media (max-width: 359px) { .hero-badges .badge-sep { display: none; } }
+
+/* "How mentoring works" and the mentor profile are separate sections on the same white background */
+.mentoring { padding-bottom: calc(var(--section-y) * .6); }
+.mentoring + .mentors { padding-top: calc(var(--section-y) * .6); }
+.mentoring + .mentors > .container { border-top: 1px solid var(--green-line); padding-top: calc(var(--section-y) * .6); }
