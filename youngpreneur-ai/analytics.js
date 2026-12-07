@@ -19,11 +19,10 @@
      yp_999_trial_click             ₹999 button → Google Form (offer_type=999_seven_day_experience, cta_location, destination)
      yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: full_programme | 999_seven_day_experience | general)
      (yp_99_session_click was retired with the ₹99 session in the Dec 2026 rebuild.)
-     yp_student_review_interaction  Student Voices next / previous / dot / swipe, or reviews-slider next / previous / scroll
-                                    (interaction, review_id, slide_index, content_type, section)
-     yp_video_play                  first play of a Student Voices or reviews-slider video (video_id, content_type, video_location)
+     (yp_student_review_interaction is no longer sent: the reviews slider is not on the rebuilt page.)
+     yp_video_play                  first play of the explainer or a student project video (video_id, content_type, video_location)
      yp_video_complete              video watched to the end (video_id, content_type)
-     yp_journey_phase_click         journey stop clicked/selected manually (phase_name, phase_index)
+     yp_journey_phase_click         journey milestone clicked/selected manually (phase_name, phase_index)
      yp_journey_phase_view          journey reached a phase while on screen, once per phase (phase_name, phase_index, journey_mode)
      yp_section_view                section ≥50% visible for 1 s, once per section (section_id, section_name, section_order)
      yp_video_50                    a video passed 50 %, once per video (video_id, content_type, video_location)
@@ -48,6 +47,10 @@
   var PAGE_PATH = (location.pathname.replace(/\/+$/, "") || "") + "/";
   var DEBUG = !!A.debug || /[?&]ym_debug=1\b/.test(location.search);
   var GTM_ID = /^GTM-[A-Z0-9]+$/.test(A.gtmId || "") && A.gtmId !== "GTM-XXXXXXXX" ? A.gtmId : "";
+  // Local previews (localhost / 127.0.0.1) never load GTM, so test clicks can't reach the live
+  // GA4 property even if Accept was clicked. Add ?ym_gtm=1 to test tags locally on purpose.
+  // The live site (www.youngminds.app) is not affected.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]ym_gtm=1/.test(location.search)) GTM_ID = "";
   var CONSENT_KEY = "ym_consent_v1"; // shared with /startup-idea-session/
 
   /* ---------- dataLayer + Consent Mode defaults ---------- */
@@ -190,27 +193,13 @@
     track("yp_journey_phase_click", { phase_name: e.detail.phase, phase_index: e.detail.index });
   });
 
-  // Student Voices (dispatched by app.js)
-  var voices = $("#voices"), videoSeen = {};
-  if (voices) {
-    voices.addEventListener("yp:voice", function (e) {
-      var d = e.detail || {};
-      track("yp_student_review_interaction", { interaction: d.interaction, review_id: d.review_id, slide_index: d.slide_index, content_type: d.content_type });
-    });
-    voices.addEventListener("yp:video", function (e) {
-      var d = e.detail || {}, key = d.kind + ":" + d.video_id;
-      if (videoSeen[key]) return; videoSeen[key] = true; // once per video per page view
-      track(d.kind === "complete" ? "yp_video_complete" : "yp_video_play", { video_id: d.video_id, content_type: d.content_type, video_location: "student_voices" });
-    });
-  }
-
-  // Restored "Hear it from the students" slider (dispatched by app.js)
-  var slider = $("#slider-track"), sliderSeen = {};
-  if (slider) slider.addEventListener("yp:review", function (e) {
-    var d = e.detail || {}, key = d.interaction + ":" + (d.review_id || "");
-    if (sliderSeen[key]) return; sliderSeen[key] = true;
-    if (d.interaction === "video_play") track("yp_video_play", { video_id: d.review_id || "", content_type: "session_review", video_location: "reviews_slider" });
-    else track("yp_student_review_interaction", { interaction: d.interaction, review_id: d.review_id || "", content_type: "session_review", section: "reviews_slider" });
+  // Student project videos, Feva and Nehan (dispatched by app.js). video_location keeps its
+  // original value "student_voices" so earlier GA4 data stays comparable.
+  var projects = $("#projects"), videoSeen = {};
+  if (projects) projects.addEventListener("yp:video", function (e) {
+    var d = e.detail || {}, key = d.kind + ":" + d.video_id;
+    if (videoSeen[key]) return; videoSeen[key] = true; // once per video per page view
+    track(d.kind === "complete" ? "yp_video_complete" : "yp_video_play", { video_id: d.video_id, content_type: d.content_type, video_location: "student_voices" });
   });
 
   // Hero explainer video (dispatched by app.js) — same events as Student Voices videos
@@ -243,16 +232,13 @@
   // screen, for tall sections) visible for ~1 s; each section once per page view. "Reached", not "read".
   var SECTIONS = [
     { id: "hero",            name: "Hero",                       sel: "section.hero" },
+    { id: "benefits",        name: "Benefit Cards",              sel: "#benefits" },
     { id: "projects",        name: "Student Projects",           sel: "#projects" },
-    { id: "format",          name: "Programme Format",           sel: "#format" },
     { id: "journey",         name: "100-Day Journey",            sel: "#journey" },
     { id: "outcomes",        name: "Outcomes",                   sel: "#outcomes" },
-    { id: "skills",          name: "Skills & Frameworks",        sel: "#skills" },
-    { id: "mentorship",      name: "Mentorship & Parent Access", sel: "#mentorship" },
-    { id: "pitch_day",       name: "Pitch Day & Seed Fund",      sel: "#pitch" },
-    { id: "team",            name: "Team & Mentors",             sel: "#team" },
-    { id: "student_voices",  name: "Student Voices",             sel: "#voices" },
-    { id: "reviews",         name: "Student Reviews",            sel: "#reviews" },
+    { id: "skills",          name: "Skills",                     sel: "#skills" },
+    { id: "tools",           name: "Tools & Frameworks",         sel: "#tools" },
+    { id: "mentors",         name: "Mentors",                    sel: "#mentors" },
     { id: "pricing",         name: "Pricing",                    sel: "#pricing" },
     { id: "faq",             name: "FAQ",                        sel: "#faq" },
     { id: "final_cta",       name: "Final CTA",                  sel: "section.final" },

@@ -1,14 +1,13 @@
 /* =====================================================================
    YoungPreneur product page — behaviour (no dependencies)
    Progressive enhancement: without JavaScript every link works (hrefs are
-   written in index.html), the first journey phase is shown, and the FAQ and
-   skills (native <details>) work. Analytics lives in analytics.js and
+   written in index.html), all journey phases are shown, and the FAQ
+   (native <details>) works. Analytics lives in analytics.js and
    listens for the custom events dispatched here:
      #hero-video   yp:video   { kind: play|complete, video_id, content_type }
-     #voices       yp:video   { kind: play|complete, video_id, content_type }
-     #jmap         yp:phase   { phase, index }           (tab chosen by the visitor)
-     #jmap         yp:phaseview { phase, index, mode }   (phase on screen)
-     #slider-track yp:review  { interaction, review_id }
+     #projects     yp:video   { kind: play|complete, video_id, content_type }
+     #jmap         yp:phase   { phase, index }           (milestone chosen by the visitor)
+     #jmap         yp:phaseview { phase, index, mode }   (phase reached while on screen)
    ===================================================================== */
 (function () {
   "use strict";
@@ -16,7 +15,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function emit(node, name, detail) { if (node) node.dispatchEvent(new CustomEvent(name, { detail: detail })); }
 
   /* ---------- Content placeholders: local previews only ---------- */
@@ -86,9 +84,9 @@
     });
   })();
 
-  /* ---------- 10 Student videos ---------- */
-  (function voices() {
-    var sec = $("#voices"); if (!sec) return;
+  /* ---------- 02 Student project videos (Feva, Nehan) ---------- */
+  (function projectVideos() {
+    var sec = $("#projects"); if (!sec) return;
     $$(".v-play", sec).forEach(function (btn) {
       btn.addEventListener("click", function () {
         var img = $("img", btn);
@@ -97,88 +95,195 @@
     });
   })();
 
-  /* ---------- 04 Journey: tabs with a 100-day progress track ---------- */
+  /* ---------- 03 Journey: the winding road (ported unchanged from the previous page) ----------
+     The journey follows the visitor's own scrolling (it never moves by itself, so it
+     cannot fight manual scrolling; a click-triggered smooth scroll is cancelled by
+     the browser as soon as the visitor scrolls or touches).
+       pin  (desktop): the map pins below the header while a runway scrolls past;
+            the road fills and each stop opens when the road reaches it. On short
+            windows the map is compacted/scaled down so it still fits.
+       free (desktop, window too short even when compacted): no pinning; progress
+            follows the map's position in the viewport.
+       flow (< 861px): vertical road, all stops open; the road fills and the stop
+            you have reached is highlighted.
+     Reduced motion: same behaviour, without transitions (CSS removes them).
+     Geometry is measured once per layout change (resize, orientation, fonts,
+     ResizeObserver) and cached; the scroll handler only reads scrollY.        */
   (function journey() {
-    var map = $("#jmap"); if (!map) return;
-    var tabs = $$(".jtab", map), fill = $(".jfill", map), current = 0;
-    function select(i, opts) {
+    var section = $("#journey"), map = $("#jmap"); if (!map || !section) return;
+    var stops = $$(".stop", map), fill = $(".road-fill", map), stopsList = $(".stops", map);
+    var runway = $(".jmap-runway", section), road = $(".road", map);
+    var desktop = window.matchMedia("(min-width: 861px)");
+    var current = -1, mode = "flow", geo = {}, ticking = false, configuring = false;
+
+    // Where each stop sits along the road (0–1000), found from its x position.
+    var marks = stops.map(function (s) {
+      if (!fill || !fill.getTotalLength) return 0;
+      var vx = parseFloat(s.style.getPropertyValue("--vx")), total = fill.getTotalLength(), lo = 0, hi = total;
+      for (var i = 0; i < 24; i++) { var mid = (lo + hi) / 2; if (fill.getPointAtLength(mid).x < vx) lo = mid; else hi = mid; }
+      return Math.round((lo / total) * 1000);
+    });
+    var first = marks[0] || 0;
+    // Each stop gets a fair share of the scroll; the last stretch holds Pitch Day.
+    var KNOTS = [0, 0.33, 0.66, 0.9];
+
+    function setActive(i) {
+      if (i === current) return;
       current = i;
-      tabs.forEach(function (t, j) {
-        var on = j === i;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(t.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !on;
+
+      stops.forEach(function (s, j) {
+        s.classList.toggle("active", j === i);
+        $(".stop-btn", s).setAttribute("aria-expanded", String(mode === "flow" ? true : j === i));
       });
-      var t = tabs[i];
-      if (fill) { map.style.setProperty("--from", t.getAttribute("data-from")); map.style.setProperty("--to", t.getAttribute("data-to")); }
-      if (opts && opts.focus) t.focus();
-      if (opts && opts.user) emit(map, "yp:phase", { phase: t.getAttribute("data-phase"), index: i + 1 });
-      if (onScreen) announce();
     }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(i, { user: true }); });
-      t.addEventListener("keydown", function (e) {
-        var k = e.key, n = tabs.length, j = null;
-        if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % n;
-        else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + n) % n;
-        else if (k === "Home") j = 0; else if (k === "End") j = n - 1;
-        if (j !== null) { e.preventDefault(); select(j, { focus: true, user: true }); }
+    function setRoad(len) { if (fill) fill.style.setProperty("--fill", String(1000 - len)); }
+    function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function absTop(el) { return el.getBoundingClientRect().top + window.pageYOffset; }
+    function headerOffset() { return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 68) + 16; }
+
+    function fromProgress(p) {
+      var k = 0;
+      for (var i = 0; i < KNOTS.length && i < marks.length; i++) if (p >= KNOTS[i]) k = i;
+      var nextK = Math.min(k + 1, marks.length - 1);
+      var t = nextK === k ? 0 : clamp01((p - KNOTS[k]) / (KNOTS[nextK] - KNOTS[k]));
+      setRoad(marks[k] + t * (marks[nextK] - marks[k])); setActive(k);
+    }
+
+    /* ----- Measuring (layout reads happen only here) ----- */
+    function tallestPanel() { // so the pinned map keeps one height for every stop
+      var max = 0, was = current;
+      stops.forEach(function (s) { s.classList.add("active"); });
+      stops.forEach(function (s) { var p = $(".stop-panel", s); if (p) max = Math.max(max, p.offsetHeight); });
+      stops.forEach(function (s, j) { s.classList.toggle("active", j === was); });
+      return max;
+    }
+    function fitDesktop() {
+      // Returns true when the pinned map fits the window (compacting/scaling if needed).
+      section.classList.remove("is-compact"); map.style.maxWidth = ""; map.style.removeProperty("--panel-h");
+      section.classList.add("is-scrub"); // measure exactly the layout that will be pinned (fixed panel height)
+      var avail = window.innerHeight - geo.top - 12;
+      for (var pass = 0; pass < 4; pass++) {
+        map.style.setProperty("--panel-h", tallestPanel() + "px");
+        var h = map.offsetHeight;
+        if (h <= avail) return true;
+        if (!section.classList.contains("is-compact")) { section.classList.add("is-compact"); continue; }
+        var roadH = road ? road.getBoundingClientRect().height : 0, rest = h - roadH;
+        var target = avail - rest; // height the road may use
+        var w = Math.floor(target / 0.3); // road keeps its 1000:300 shape
+        if (w < 720) return false; // window far too short to pin a readable map
+        map.style.maxWidth = w + "px";
+      }
+      return map.offsetHeight <= avail;
+    }
+    function measure() {
+      geo.vh = window.innerHeight;
+      if (mode === "pin") {
+        geo.mapH = map.offsetHeight; geo.runTop = absTop(runway); geo.runH = runway.offsetHeight || 1;
+      } else if (mode === "free") {
+        geo.mapTop = absTop(map); geo.mapH = map.offsetHeight || 1;
+      } else {
+        geo.stopTops = stops.map(absTop);
+        if (stopsList) { geo.listTop = absTop(stopsList); geo.listH = stopsList.offsetHeight || 1; }
+      }
+    }
+    function configure() {
+      if (configuring) return; configuring = true;
+      geo = { top: headerOffset() };
+      var wantDesktop = desktop.matches;
+      section.classList.remove("is-scrub", "is-free");
+      section.classList.toggle("is-flow", !wantDesktop);
+      if (wantDesktop && runway) {
+        mode = fitDesktop() ? "pin" : "free";
+        if (mode === "free") { section.classList.remove("is-compact"); map.style.maxWidth = ""; map.style.removeProperty("--panel-h"); }
+        section.classList.toggle("is-scrub", mode === "pin");
+        section.classList.toggle("is-free", mode === "free");
+      } else {
+        mode = "flow"; section.classList.remove("is-compact"); map.style.maxWidth = ""; map.style.removeProperty("--panel-h");
+      }
+      measure();
+      current = -1; update();
+      configuring = false;
+    }
+
+    /* ----- Per-scroll work: arithmetic on cached numbers only ----- */
+    // Analytics: announce each phase the first time it is the active phase while the journey is on
+    // screen (yp_journey_phase_view). Only reads layout until every phase has been announced.
+    var announced = {}, announcedCount = 0;
+    function announce() {
+      if (current < 0 || announced[current] || announcedCount >= stops.length || configuring) return;
+      var r = section.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (r.bottom <= vh * 0.2 || r.top >= vh * 0.8) return; // journey not meaningfully on screen
+      announced[current] = true; announcedCount++;
+      map.dispatchEvent(new CustomEvent("yp:phaseview", { detail: { phase: stops[current].getAttribute("data-phase"), index: current + 1, mode: mode } }));
+    }
+    var lastY = -1;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset; lastY = y;
+      if (mode === "pin") fromProgress(clamp01((y + geo.top + geo.mapH - geo.runTop) / geo.runH));
+      else if (mode === "free") fromProgress(clamp01((y + geo.vh * 0.75 - geo.mapTop) / (geo.mapH + geo.vh * 0.45))); // map top at 75% of the screen → map bottom at 30%
+      else {
+        var line = y + geo.vh * 0.55, k = 0;
+        geo.stopTops.forEach(function (t, i) { if (t < line) k = i; });
+        setActive(k);
+        if (stopsList) stopsList.style.setProperty("--vfill", (clamp01((line - geo.listTop) / geo.listH) * 100) + "%");
+      }
+      announce();
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      // rAF keeps it to one update per frame; the timeout is a safety net for browsers
+      // that pause rAF (e.g. background or embedded views) so updates never get stuck.
+      var done = false, run = function () { if (!done) { done = true; update(); } };
+      if (window.requestAnimationFrame) requestAnimationFrame(run);
+      setTimeout(run, 80);
+    }
+
+    /* ----- Manual navigation (click / keyboard) ----- */
+    function scrollToStop(i) {
+      var y;
+      if (mode === "pin") y = geo.runTop - geo.top - geo.mapH + Math.min(1, (KNOTS[i] || 0) + 0.02) * geo.runH;
+      else if (mode === "free") y = geo.mapTop - geo.vh * 0.75 + Math.min(1, (KNOTS[i] || 0) + 0.02) * (geo.mapH + geo.vh * 0.45);
+      if (y !== undefined) window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    stops.forEach(function (s, i) {
+      $(".stop-btn", s).addEventListener("click", function () {
+        map.dispatchEvent(new CustomEvent("yp:phase", { detail: { phase: s.getAttribute("data-phase"), index: i + 1 } }));
+        if (mode === "flow") { s.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); return; }
+        setActive(i); setRoad(marks[i] || first); // instant feedback, then scroll to that point
+        scrollToStop(i);
       });
     });
-    // Phase views: the visible phase while the journey is on screen (once per phase, analytics dedupes).
-    var onScreen = false;
-    function announce() { var t = tabs[current]; emit(map, "yp:phaseview", { phase: t.getAttribute("data-phase"), index: current + 1, mode: "tabs" }); }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) {
-        en.forEach(function (x) { onScreen = x.isIntersecting && x.intersectionRatio >= 0.4; if (onScreen) announce(); });
-      }, { threshold: [0, 0.4, 0.8] }).observe(map);
+    map.addEventListener("keydown", function (e) {
+      if (mode === "flow" || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      var next = Math.max(0, Math.min(stops.length - 1, Math.max(0, current) + (e.key === "ArrowRight" ? 1 : -1)));
+      if (next !== current) { e.preventDefault(); $(".stop-btn", stops[next]).click(); $(".stop-btn", stops[next]).focus(); }
+    });
+
+    /* ----- Wiring ----- */
+    var reconf = null;
+    function scheduleConfigure() { clearTimeout(reconf); reconf = setTimeout(configure, 120); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Safety net: some browsers/situations deliver no scroll event for a scroll (e.g. older iOS
+    // momentum scrolling, throttled windows). A cheap check of scrollY 5×/s catches up; it does
+    // nothing unless the position actually changed.
+    setInterval(function () { if (!ticking && !configuring && window.pageYOffset !== lastY) update(); }, 200);
+    window.addEventListener("resize", scheduleConfigure);
+    window.addEventListener("orientationchange", scheduleConfigure);
+    if (desktop.addEventListener) desktop.addEventListener("change", scheduleConfigure);
+    else if (desktop.addListener) desktop.addListener(scheduleConfigure);
+    window.addEventListener("load", configure); // fonts/images can change heights
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleConfigure);
+    if ("ResizeObserver" in window) { // content above the map changing height moves it
+      var lastH = 0, lastW = 0;
+      new ResizeObserver(function () {
+        var h = document.body.offsetHeight, w = document.documentElement.clientWidth;
+        if (Math.abs(h - lastH) > 2 || w !== lastW) { lastH = h; lastW = w; if (!configuring) scheduleConfigure(); }
+      }).observe(document.body);
     }
-    select(0);
+    setActive(0); setRoad(first);
+    configure();
   })();
 
-  /* ---------- 10 Reviews slider ---------- */
-  (function reviews() {
-    var track = $("#slider-track"), slider = $("#slider"); if (!track || !slider) return;
-    var prog = (C.programmeReviews || []).filter(function (r) { return r && (r.text || r.src); });
-    var sess = (C.sessionReviews || []).filter(function (r) { return r && (r.text || r.src); });
-    var items = prog.map(function (r) { return { r: r, prog: true }; }).concat(sess.map(function (r) { return { r: r, prog: false }; }));
-    var PLAY = '<span class="v-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>';
-    items.forEach(function (it, i) {
-      var r = it.r, li = el("li", "rv");
-      li.setAttribute("data-review-id", (it.prog ? "programme_" : "session_") + (i + 1));
-      if (r.type === "video" && r.src) {
-        li.classList.add("rv-video");
-        var media = el("div", "rv-media"), btn = el("button"); btn.type = "button";
-        btn.setAttribute("aria-label", "Play video: " + (r.alt || "student review"));
-        if (r.poster) { var p = new Image(); p.alt = ""; p.loading = "lazy"; p.decoding = "async"; p.src = r.poster; p.onerror = function () { this.remove(); }; btn.appendChild(p); }
-        btn.insertAdjacentHTML("beforeend", PLAY);
-        btn.addEventListener("click", function () {
-          var v = mountVideo(btn, { src: r.src, poster: r.poster, label: r.alt || "Student review video", target: null });
-          v.setAttribute("data-review-id", li.getAttribute("data-review-id"));
-          emit(track, "yp:review", { interaction: "video_play", review_id: li.getAttribute("data-review-id") });
-        });
-        media.appendChild(btn); li.appendChild(media);
-      } else {
-        var txt = el("p", "rv-text", r.text); li.appendChild(txt);
-        var who = el("p", "rv-who", r.name || "");
-        who.appendChild(el("span", null, [r.age ? "Age " + r.age : "", r.role || ""].filter(Boolean).join(" · ")));
-        li.appendChild(who);
-      }
-      track.appendChild(li);
-    });
-    function step() { var c = $(".rv", track); return c ? c.getBoundingClientRect().width + 16 : 300; }
-    $$(".sbtn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var d = Number(b.getAttribute("data-dir"));
-        slider.scrollBy({ left: d * step(), behavior: reduceMotion ? "auto" : "smooth" });
-        emit(track, "yp:review", { interaction: d < 0 ? "previous" : "next" });
-      });
-    });
-    var startLeft = null, swiped = false;
-    slider.addEventListener("scroll", function () {
-      if (startLeft === null) startLeft = slider.scrollLeft;
-      if (!swiped && Math.abs(slider.scrollLeft - startLeft) > 40) { swiped = true; emit(track, "yp:review", { interaction: "scroll" }); }
-    }, { passive: true });
-  })();
 })();
