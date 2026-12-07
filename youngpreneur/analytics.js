@@ -1,7 +1,9 @@
 /* =====================================================================
    YoungPreneur product page — analytics (no dependencies)
-   (renamed from YoungPreneurAi in Dec 2026; URL, PAGE_NAME and yp_* event
-   names are unchanged so GA4 history and the GTM container keep working)
+   (renamed from YoungPreneurAi in Dec 2026 and moved from /youngpreneur-ai/
+   to /youngpreneur/; PAGE_NAME and the yp_* event names are unchanged so GA4
+   history stays comparable. page_path now reads /youngpreneur/, so any GTM
+   trigger or report filtered on /youngpreneur-ai/ must also match it.)
 
    Same architecture as /startup-idea-session/analytics.js:
    - Consent Mode defaults to denied; GTM (GTM-5N65PMRQ) loads ONLY after
@@ -14,9 +16,9 @@
 
    Events (all carry page_name + page_path):
      yp_page_view                   on load
-     yp_hero_cta_click              any hero button (cta_name, offer_type, destination)
+     yp_hero_cta_click              any hero button (cta_name: build_something | full_programme, offer_type, destination)
      yp_full_programme_click        ₹19,999 "Apply" button → WhatsApp (offer_type=full_programme, cta_location, destination)
-     yp_999_trial_click             ₹999 button → Google Form (offer_type=999_seven_day_experience, cta_location, destination)
+     yp_999_trial_click             ₹999 button → /100-young-founders/ (offer_type=999_seven_day_experience, cta_location, destination)
      yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: full_programme | 999_seven_day_experience | general)
      (yp_99_session_click was retired with the ₹99 session in the Dec 2026 rebuild.)
      (yp_student_review_interaction is no longer sent: the reviews slider is not on the rebuilt page.)

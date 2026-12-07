@@ -1,28 +1,24 @@
 /* =====================================================================
-   YoungPreneur product page (/youngpreneur-ai/) — SINGLE PLACE TO EDIT
-   LINKS, PRICES, MEDIA AND CONTENT THAT IS STILL WAITING FOR CONFIRMATION.
+   YoungPreneur product page (/youngpreneur/) — SINGLE PLACE TO EDIT
+   LINKS, PRICES AND MEDIA.
 
    The programme was renamed from "YoungPreneurAi" to "YoungPreneur"
-   (Dec 2026). The URL stays /youngpreneur-ai/ for existing links, SEO and
-   analytics continuity.
+   (Dec 2026) and moved from /youngpreneur-ai/ to /youngpreneur/; the old
+   address redirects here.
 
    Rule: only switch something on once it is confirmed. Nothing here may
    describe a benefit, guarantee, refund term, instalment plan, credential
    or review that YoungMinds has not confirmed.
    ===================================================================== */
 window.YP_CONFIG = {
-  /* Placeholder slots (mentor profiles, project screenshots, student
-     work photos, named templates) are clearly labelled "Content needed".
-     They show on local previews (localhost / 127.0.0.1) or when this is
-     true, and are hidden on the live site. Keep false on the live site.   */
-  showContentPlaceholders: false,
-
   /* ---------------- SEVEN-DAY FOUNDER EXPERIENCE (₹999, was ₹2,000) ----------------
-     TEMPORARY BOOKING FORM (since 22 Nov 2026): every ₹999 button opens this
-     Google Form. The URL is also written in index.html (no-JS fallback).
-     Click tracking: yp_999_trial_click (a click, not a form submission).
+     Since the Dec 2026 post-build brief every ₹999 button (and the hero
+     "Build something" button) goes to the 100 Young Founders page, in the
+     same tab. It replaced the Google Form (https://forms.gle/kXyv9iSWpZmeNMRKA).
+     The URL is also written in index.html (no-JS fallback).
+     Click tracking: yp_999_trial_click (a click, not an application).
      No refund / credit terms are shown until confirmed.                     */
-  bookingFormUrl: "https://forms.gle/kXyv9iSWpZmeNMRKA",
+  bookingFormUrl: "https://www.youngminds.app/100-young-founders/",
 
   /* ---------------- FULL YOUNGPRENEUR PROGRAMME (₹19,999, was ₹40,000) ----------------
      Every "Apply" button opens a WhatsApp chat with the official number

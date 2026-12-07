@@ -1,0 +1,69 @@
+# YoungPreneur product page — `/youngpreneur/`
+
+The programme was renamed from **YoungPreneurAi** to **YoungPreneur** in December 2026, and the page moved
+from `/youngpreneur-ai/` to `/youngpreneur/`. The old address (`/youngpreneur-ai/index.html`) is an instant
+redirect stub: GitHub Pages cannot send a real 301, so it uses `location.replace` + meta refresh + a canonical
+link. `/youngpreneur-ai/assets/voices/` stays because `/100-young-founders/` still plays those videos.
+This page is separate from `/100-young-founders/`, which has its own application flow.
+
+Files: `index.html` (all copy, prices, FAQ), `styles.css`, `config.js` (links, media, analytics settings,
+the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM events).
+
+## Brand
+
+- Colours (post-build brief, Dec 2026): primary purple `#4B2E83`, yellow accent `#FFD400`, white.
+  Change them in the `--brand` / `--yellow` tokens at the top of `styles.css`. Font: Gabarito.
+- Logo: `assets/brand/youngpreneur-logo.svg`, the approved artwork, unchanged. Shown on white only,
+  never narrower than 180 px, never stretched or recoloured.
+- Share image: `assets/og-youngpreneur.png` (1200×630).
+
+## Sections (in order)
+
+1 Hero (identifier, headline, "Cohort 5 Open | Age 11–18 Years", explainer) + four highlight cards (`#benefits`) ·
+2 Startup ideas from previous cohorts (Feva, Nehan: videos and story) · 3 Programme format: the interactive
+winding-road journey · 4 What students gain (six outcomes) · 5 Skills · 6 Tools and frameworks ·
+7 How mentoring works + mentor profile (`#mentors`) · 8 Pricing (two cards) · 9 FAQ · 10 Final CTA.
+
+## Offers and destinations
+
+| Offer | Button | Destination |
+| --- | --- | --- |
+| General entry | "Build something →" (hero, `data-hero="build_something"`) | `/100-young-founders/`, same tab |
+| Seven-Day Founder Experience, ~~₹2,000~~ ₹999 | "Start your 7-day experience" (`data-trial`) | `/100-young-founders/` (`config.bookingFormUrl`), same tab |
+| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply …" (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
+| General questions | "WhatsApp us" (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
+
+The ₹99 session is no longer offered. No refund, credit or instalment terms are shown; add them only once confirmed.
+
+## Media
+
+- Explainer: `assets/explainer/youngpreneur-explainer-720p.mp4` (approved final of 4 Dec 2026, re-encoded
+  for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap. Its cover is the approved
+  video's Investor Pitch Day frame (`assets/explainer/pitch-*.webp`) with a short title overlay.
+- Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`. Covers `assets/covers/*-cover-480/720.webp`
+  are the approved covers cropped just above their burned-in "YoungPreneurAi Student" bar.
+- Journey characters: `assets/journey/journey-students.webp`, `journey-founders.webp`.
+
+## Analytics
+
+Consent first: GTM `GTM-5N65PMRQ` loads only after Accept; `ad_storage` stays denied.
+Events (all `yp_*`, `page_name=youngpreneur_ai`, kept for continuity; `page_path=/youngpreneur/`):
+
+| Event | When |
+| --- | --- |
+| `yp_page_view` | on load |
+| `yp_hero_cta_click` | any hero button (`cta_name`: `build_something` / `full_programme`) |
+| `yp_full_programme_click` | any ₹19,999 "Apply" button (`cta_location`: hero / pricing / final / sticky) |
+| `yp_999_trial_click` | any ₹999 button (`cta_location`: pricing / final) |
+| `yp_whatsapp_click` | any WhatsApp link (`offer_type`: full_programme / general) |
+| `yp_video_play`, `yp_video_50`, `yp_video_complete` | explainer (`hero`), Feva / Nehan project videos (`student_voices`) |
+| `yp_journey_phase_click`, `yp_journey_phase_view` | journey milestones (click/keyboard; scroll) |
+| `yp_section_view` | each section ≥50 % visible for 1 s |
+| `yp_faq_open`, `yp_scroll_depth` | FAQ opened; 25/50/75/90 % |
+
+**URL dependency:** the GA4 event tag in GTM fires only where the page path matches `/youngpreneur-ai/`.
+It must also match `/youngpreneur/` (e.g. regex `^/youngpreneur(-ai)?/?$`) before or when this page goes live,
+or GA4 receives nothing from it. The same applies to the Looker report filter and the unpublished Meta workspace.
+
+Local previews (localhost / 127.0.0.1) never load GTM, even after Accept; add `?ym_gtm=1` to test tags locally
+on purpose. Clicks are interest, not applications or payments. Debug: add `?ym_debug=1` to the URL.

@@ -17,10 +17,6 @@
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function emit(node, name, detail) { if (node) node.dispatchEvent(new CustomEvent(name, { detail: detail })); }
 
-  /* ---------- Content placeholders: local previews only ---------- */
-  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  if (C.showContentPlaceholders || local) document.documentElement.classList.add("show-placeholders");
-
   /* ---------- CTA destinations (from config.js) ---------- */
   function waLink(msg) {
     var n = (C.contact && C.contact.whatsappNumber) || "919496040431";
@@ -28,7 +24,28 @@
   }
   var fp = C.fullProgramme || {};
   $$("a[data-full-wa]").forEach(function (a) { a.href = waLink(fp.whatsappMessage); a.target = "_blank"; a.rel = "noopener"; });
-  if (C.bookingFormUrl) $$("a[data-trial]").forEach(function (a) { a.href = C.bookingFormUrl; a.target = "_blank"; a.rel = "noopener"; });
+  if (C.bookingFormUrl) {
+    // youngminds.app pages open in the same tab; anything else in a new tab
+    var sameSite = /^https:\/\/(www\.)?youngminds\.app\//.test(C.bookingFormUrl);
+    $$("a[data-trial]").forEach(function (a) { a.href = C.bookingFormUrl; a.target = sameSite ? "" : "_blank"; a.rel = sameSite ? "" : "noopener"; });
+  }
+
+  /* ---------- Highlight cards: tap to highlight on touch (hover on desktop is CSS) ---------- */
+  (function factCards() {
+    var cards = $$(".fact");
+    cards.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var on = !c.classList.contains("is-active");
+        cards.forEach(function (x) { x.classList.remove("is-active"); });
+        if (!on) return;
+        c.classList.add("is-active");
+        $$(".acc", c).forEach(function (el) { el.style.animation = "none"; void el.getBoundingClientRect(); el.style.animation = ""; });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".fact")) cards.forEach(function (x) { x.classList.remove("is-active"); });
+    });
+  })();
   $$("a[data-wa]").forEach(function (a) { a.href = waLink(C.contact && C.contact.whatsappMessage); });
 
   /* ---------- Header shadow + mobile sticky CTA ---------- */
