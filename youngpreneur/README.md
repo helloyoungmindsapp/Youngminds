@@ -11,8 +11,8 @@ the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM e
 
 ## Brand
 
-- Colours (post-build brief, Dec 2026): primary purple `#4B2E83`, yellow accent `#FFD400`, white.
-  Change them in the `--brand` / `--yellow` tokens at the top of `styles.css`. Font: Gabarito.
+- Colours: green `#005438`, yellow `#FDD20C`, white, black: the original YoungPreneur palette.
+  The 100 Young Founders purple is not used on this page. Font: Gabarito.
 - Logo: `assets/brand/youngpreneur-logo.svg`, the approved artwork, unchanged. Shown on white only,
   never narrower than 180 px, never stretched or recoloured.
 - Share image: `assets/og-youngpreneur.png` (1200×630).
