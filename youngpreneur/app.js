@@ -71,7 +71,7 @@
   /* ---------- Video helper: swap a poster button for a <video> on tap ---------- */
   function mountVideo(btn, opts) {
     var v = document.createElement("video");
-    v.src = opts.src; v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+    v.src = opts.src; v.controls = true; v.setAttribute("controlsList", "nodownload"); v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
     if (opts.poster) v.poster = opts.poster;
     v.setAttribute("aria-label", opts.label || "Video");
     if (opts.id) v.setAttribute("data-video-id", opts.id);

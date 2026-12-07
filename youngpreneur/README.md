@@ -31,7 +31,8 @@ the single place to edit), `app.js` (behaviour), `analytics.js` (consent + GTM e
 | --- | --- | --- |
 | General entry | "Build something →" (hero, `data-hero="build_something"`) | `/100-young-founders/`, same tab |
 | Seven-Day Founder Experience, ~~₹2,000~~ ₹999 | "Start your 7-day experience" (`data-trial`) | `/100-young-founders/` (`config.bookingFormUrl`), same tab |
-| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply …" (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
+| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply for the full programme" in pricing (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
+| Full YoungPreneur Programme | "Apply for YoungPreneur" (final section + mobile sticky bar) | `/100-young-founders/`, same tab (still `data-offer="full_programme"`, so `yp_full_programme_click` fires) |
 | General questions | "WhatsApp us", "Chat with Us on WhatsApp" under pricing (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
 
 The ₹99 session is no longer offered. No refund, credit or instalment terms are shown; add them only once confirmed.
