@@ -40,8 +40,9 @@ The ₹99 session is no longer offered. No refund, credit or instalment terms ar
 ## Media
 
 - Explainer: `assets/explainer/youngpreneur-explainer-720p.mp4` (approved final of 4 Dec 2026, re-encoded
-  for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap. Its cover is the approved
-  video's Investor Pitch Day frame (`assets/explainer/pitch-*.webp`) with a short title overlay.
+  for the web) + `youngpreneur-explainer-en.vtt` captions. Loads only on tap. Its cover is the
+  approved thumbnail of 8 Dec 2026 (`assets/explainer/thumbnail-*.webp`, resized from
+  `YoungPreneur-thumbnail-1920x1080.png`).
 - Student videos: `assets/voices/feva-idea.mp4`, `nehan-idea.mp4`. Covers `assets/covers/*-cover-v2-480/720.webp`
   are the supplied green "YoungPreneur Student" covers (Dec 2026), resized only. The videos sit inside the
   `#projects` cards; app.js dispatches their events on `#projects`, so analytics is unchanged.
