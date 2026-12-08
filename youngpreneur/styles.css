@@ -406,14 +406,16 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.0
 }
 
 /* ---------- 07 how mentoring works ---------- */
-.mt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .mt-card { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: var(--radius-lg); background: var(--white); border: 1.5px solid var(--line); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
 .mt-ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--green); color: var(--yellow); margin-bottom: 6px; transition: background-color .22s ease, color .22s ease, transform .22s ease; }
 .mt-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .mt-card h3 { font-size: 1.2rem; font-weight: 800; }
 .mt-card p { color: var(--muted); font-size: 15.5px; }
-@media (max-width: 1000px) { .mt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .mt-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } .mt-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 18px; } .mt-ic { margin: 0; width: 44px; height: 44px; } .mt-card h3 { flex: 1; } .mt-card p { flex-basis: 100%; } }
+/* Five cards: one row on desktop; 3 + 2 centred on tablets; 2 + 2 + 1 centred on small tablets; stacked on phones */
+@media (max-width: 1100px) { .mt-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mt-card { grid-column: span 2; } .mt-card:nth-child(4) { grid-column: 2 / span 2; } }
+@media (max-width: 760px) { .mt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mt-card:nth-child(4) { grid-column: span 2; } .mt-card:nth-child(5) { grid-column: 2 / span 2; } }
+@media (max-width: 560px) { .mt-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } .mt-grid .mt-card { grid-column: auto; } .mt-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 18px; } .mt-ic { margin: 0; width: 44px; height: 44px; } .mt-card h3 { flex: 1; } .mt-card p { flex-basis: 100%; } }
 
 .person-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border: 2px solid var(--black); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); box-shadow: 12px 12px 0 0 var(--green); }
 .person-lead figure { background: var(--offwhite); }
