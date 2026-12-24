@@ -59,8 +59,8 @@ Brand statement band, positioning block, grade explorer ("What They Build"), the
 4. **1:1 mentoring**: the current Grade 8 curriculum is 1:1, 60 minutes a week; the earlier proposal described cohorts of 10–15. The page shows 1:1 only. Confirm for all grades.
 5. **Programme length and split**: the page avoids week numbers. The Grade 8 plan is 16 Tinkering + 8 Innovation weekly sessions, with InnoFest in Week 24 (and notes a 30-week backbone with flex weeks). Confirm per grade before adding durations.
 6. **Domains & tools**: shown as examples from the Grade 8 plan (electronics, sensors, robotics, 3D design, block coding + Python, web/apps, IoT, AI/computer vision). Animation, digital design and data science (from the handwritten list) are **not** shown because they're not in the current plan. Confirm the domains for other grades.
-7. **Hardware kit**: hotspots list the Grade 8 kit (curriculum hardware table / invoice). Confirm the kits for Grades 3–7 and 9, and any delivery charges.
-8. **Fees**: ₹21,500 (Grades 3–5) and ₹23,000 (Grades 6–9) "per programme", with instalments. Confirm they still apply with 1:1 mentoring.
+7. **Hardware kit**: hotspots list the Grade 8 kit (curriculum hardware table / invoice). Confirm the kits for Grades 3–7 and 9–12, and any delivery charges.
+8. **Fees**: ₹21,500 (Grades 3–5) and ₹23,000 (Grades 6–9) "per programme", with instalments. Confirm they still apply with 1:1 mentoring. The page says Grades 3–12 on purpose: Grades 10–12 will be served by crash courses planned under Innovation School, so no fee is shown for them until those launch (decided 24 Dec 2026).
 9. **Language**: Malayalam (from the proposal).
 10. **Between-session "Field Missions"**: mentioned in the FAQ ("a short hands-on mission between sessions"), from the curriculum. Confirm expected time.
 11. **Competitions shown**: ATL Marathon, Young Innovators Programme, School Youth Ideathon, Codeavour. Verify eligibility for each.
@@ -95,7 +95,7 @@ A click is interest, not a booking.
 The live GTM container only fires on `/startup-idea-session/` and `/youngpreneur-ai/`. On `/innovation-school/`, GTM
 loads after **Accept**, but **no tag fires, so nothing reaches GA4** (checked on the live site, 1 Dec 2026).
 
-1. **Legal check first.** This page is for Grades 3–9 (about ages 8–15), younger than the other pages. The open DPDP
+1. **Legal check first.** This page is for Grades 3–12 (about ages 8–18), younger than the other pages. The open DPDP
    under-18 review (due Feb 2027) applies, and a cookie-banner "Accept" is not verifiable parental consent. Get a
    lawyer's OK before step 3.
 2. **Privacy policy.** Branch `feature/innovation-school-analytics` updates `/privacy-policy/` to cover this page.
@@ -135,8 +135,8 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 
 ## Post-build updates (25 Nov 2026)
 
-1. **Hero**: copy and hierarchy from the proposal's red hero. "Your child on an international stage." (bold white), "This is possible." (yellow highlight), "Not someday. Before they turn 16." (bold white). The hero is now YoungMinds blue so the white type reads; the programme description is unchanged.
-2. **Eyebrow**: GRADES 3–9 · 24 WEEKS · 1:1 PERSONALIZED MENTORING (yellow on blue, coral dot).
+1. **Hero**: copy and hierarchy from the proposal's red hero. "Your child on an international stage." (bold white), "This is possible." (yellow highlight), "Not someday. Before they turn 18." (bold white). The hero is now YoungMinds blue so the white type reads; the programme description is unchanged.
+2. **Eyebrow**: GRADES 3–12 · 24 WEEKS · 1:1 PERSONALIZED MENTORING (yellow on blue, coral dot).
 3. **Highlights**: the ₹199 badge is removed (the ₹199 CTA is unchanged); four cards remain.
 4. **Roadmap**: two rows, 3 + 3 milestones. Tinkering: Explore technologies · Build different projects · Become a confident maker. Innovation: Discover a real problem · Build a solution · Test and improve. Plus Welcome and InnoFest. Titles only; the board is about half its previous height.
 5. **"Version 1, in code" card**: removed completely.
@@ -149,7 +149,7 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 12. **Footer**: the same markup and CSS values as `/youngpreneur-ai/` (brand + links row, then copyright + cookie settings, `#f7faf8` background). YoungPreneurAi's footer has no social icons, so none are shown. The Terms link appears once `config.legal.termsUrl` is set.
 
 ### Added to "Content requiring confirmation"
-- **Hero claims**: "Your child on an international stage. This is possible. Not someday. Before they turn 16." is aspirational copy from the proposal. Confirm you're comfortable with it (participation and selection are never guaranteed; the competitions section says so).
+- **Hero claims**: "Your child on an international stage. This is possible. Not someday. Before they turn 18." is aspirational copy from the proposal. Confirm you're comfortable with it (participation and selection are never guaranteed; the competitions section says so).
 - **"24 weeks"** in the eyebrow: confirm for all grades.
 - **Skill India competitions**: confirm which competition(s) are meant (e.g. IndiaSkills) and eligibility for school students.
 - **NASA Space Apps Challenge**: confirm local event participation and age rules.
@@ -220,7 +220,7 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Page order:** hero + video + highlights → trust strip → example project → photos → journey → skills → domains with the tools strip → Design Thinking → opportunities → philosophy → mentoring + learning platform + kit → leadership → fees → demo → FAQ → final contact → footer.
 - **Trust strip:** YoungMinds.app-wide figures, the same as the proof strip in `/youngpreneur/index.html`. Change both together. Never present them as Innovation School figures.
 - **Tools and opportunities:** the 12 opportunity cards are informational, not partnerships.
-- **Header:** "Skills" shows only in the collapsed menu, because eight links do not fit the bar.
+- **Header:** five links on every screen size: What They Learn (`#skills`; stays highlighted through `#domains` and `#learn`), Opportunities, Mentoring & Kit, Fees, FAQs. The project and journey sections keep their ids but have no header link.
 - **Analytics:** new `section_id` values `trust_indicators`, `skills`, `tools` and `learning_platform` on the existing `is_section_view` event. Existing IDs and names are unchanged, but `section_order` is the page position, so its values change from this release. Report by `section_name`. No GTM or GA4 change is needed.
 - **Skills accordion:** illustration on the left, four categories on the right. Thinking is open on load; one opens at a time and the illustration follows it. Every category opens to the same height, so the page never moves. Event: `is_skill_card_open` (once per category, only when the visitor opens it).
 - **Tools strip:** six original logos inside `#domains`, not interactive. It keeps `id="tools"`, so old links and the `tools` section view still work.

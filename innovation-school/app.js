@@ -49,12 +49,14 @@
   }
   if ("IntersectionObserver" in window && nav) {
     var navLinks = $$("a", nav), vis = {};
+    // a link can cover more than one section: data-also lists the extra ids, separated by spaces
+    function ids(a) { return [a.hash.slice(1)].concat((a.getAttribute("data-also") || "").split(" ")).filter(Boolean); }
     var nio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
-      var on = null; navLinks.forEach(function (a) { if (!on && (vis[a.hash.slice(1)] || vis[a.getAttribute("data-also")])) on = a; });
+      var on = null; navLinks.forEach(function (a) { if (!on && ids(a).some(function (id) { return vis[id]; })) on = a; });
       navLinks.forEach(function (a) { a.classList.toggle("on", a === on); if (a === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    navLinks.forEach(function (a) { [a.hash.slice(1), a.getAttribute("data-also")].forEach(function (id) { var t = id && document.getElementById(id); if (t) nio.observe(t); }); });
+    navLinks.forEach(function (a) { ids(a).forEach(function (id) { var t = document.getElementById(id); if (t) nio.observe(t); }); });
   }
 
   /* ---------- Highlight badges: tap / click toggles, hover previews on mouse devices, Esc closes ---------- */

@@ -738,15 +738,13 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   .statement-box .st-a { font-size: .78em; }
 }
 
-/* Header links: seven fit the bar; "Skills" is added in the collapsed menu */
+/* Header links: five, centred between the logo and the demo button */
 @media (min-width: 1001px) {
-  .header-nav .nav-more { display: none; }
-  .header-nav a { padding-inline: 9px; }
+  .header-nav { margin-inline: auto; gap: 10px; }
 }
 @media (min-width: 1001px) and (max-width: 1240px) {
   .header-inner { gap: 8px; }
-  .header-nav { gap: 0; }
-  .header-nav a { padding-inline: 6px; font-size: 13.5px; }
+  .header-nav a { padding-inline: 9px; font-size: 13.5px; }
   .header-cta { margin-left: 4px; padding-inline: 11px; font-size: 13px; }
 }
 @media (min-width: 1001px) and (max-width: 1120px) { .header-logo img { height: 26px; } }
