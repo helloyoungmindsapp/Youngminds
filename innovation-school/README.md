@@ -222,4 +222,4 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Tools and opportunities:** the 12 opportunity cards are informational, not partnerships.
 - **Header:** "Skills" shows only in the collapsed menu, because eight links do not fit the bar.
 - **Analytics:** new `section_id` values `trust_indicators`, `skills`, `tools` and `learning_platform` on the existing `is_section_view` event. Existing IDs and names are unchanged, but `section_order` is the page position, so its values change from this release. Report by `section_name`. No GTM or GA4 change is needed.
-- **Skills and tools cards:** hover previews an example; click, tap or Enter pins it; one card opens at a time and Esc closes it. Both faces share one grid cell, so card size never changes. Events: `is_skill_card_open`, `is_tool_card_open` (once per card, never on hover).
+- **Skills cards:** hover previews an example; click, tap or Enter pins it; one card opens at a time and Esc closes it. Both faces share one grid cell, so card size never changes. Event: `is_skill_card_open` (once per card, never on hover). The tools cards are static: logo, name where needed, and a light hover effect.

@@ -238,28 +238,26 @@
     io.observe(w);
   })();
 
-  /* ---------- Skills and tools cards: same pattern as the badges (hover previews, click / tap / Enter pins, Esc closes) ---------- */
+  /* ---------- Skills cards: same pattern as the badges (hover previews, click / tap / Enter pins, Esc closes) ---------- */
   (function exampleCards() {
     var all = $$(".xc"); if (!all.length) return;
     var hoverable = mq("(hover: hover) and (pointer: fine)").matches, seen = {}, pointer = "";
     function set(li, open) { li.classList.add("live"); li.classList.toggle("open", open); $(".xc-btn", li).setAttribute("aria-expanded", String(open)); }
     function closeOthers(keep) { all.forEach(function (o) { if (o !== keep && o.classList.contains("open")) { o._pinned = false; o._hover = false; set(o, false); } }); }
-    [".skill-grid", ".tool-grid"].forEach(function (sel) {
-      $$(sel + " > .xc").forEach(function (li, i) {
-        var btn = $(".xc-btn", li), skill = li.getAttribute("data-skill"), name = skill || li.getAttribute("data-tool");
-        btn.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
-        btn.addEventListener("click", function (e) {
-          var open = !li.classList.contains("open") || !!li._hover; li._pinned = open; li._hover = false;
-          closeOthers(li); set(li, open);
-          if (!open || seen[sel + name]) return; // once per card; hover previews are never reported
-          seen[sel + name] = true;
-          emit(li, "is:examplecard", { kind: skill ? "skill" : "tool", name: name, position: i + 1, interaction: e.detail === 0 ? "keyboard" : pointer === "touch" ? "tap" : "click" });
-        });
-        if (hoverable) {
-          li.addEventListener("mouseenter", function () { if (!li.classList.contains("open")) { closeOthers(li); li._hover = true; set(li, true); } });
-          li.addEventListener("mouseleave", function () { if (li._hover && !li._pinned) set(li, false); li._hover = false; });
-        }
+    all.forEach(function (li, i) {
+      var btn = $(".xc-btn", li), name = li.getAttribute("data-skill");
+      btn.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
+      btn.addEventListener("click", function (e) {
+        var open = !li.classList.contains("open") || !!li._hover; li._pinned = open; li._hover = false;
+        closeOthers(li); set(li, open);
+        if (!open || seen[name]) return; // once per card; hover previews are never reported
+        seen[name] = true;
+        emit(li, "is:examplecard", { name: name, position: i + 1, interaction: e.detail === 0 ? "keyboard" : pointer === "touch" ? "tap" : "click" });
       });
+      if (hoverable) {
+        li.addEventListener("mouseenter", function () { if (!li.classList.contains("open")) { closeOthers(li); li._hover = true; set(li, true); } });
+        li.addEventListener("mouseleave", function () { if (li._hover && !li._pinned) set(li, false); li._hover = false; });
+      }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeOthers(null); });
     document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".xc"))) closeOthers(null); });

@@ -30,7 +30,6 @@
      is_design_thinking_stage_click  stage chosen by the visitor; automatic steps are never sent (stage_name, stage_order, interaction)
      is_faq_open                     FAQ opened, once per question (faq_question, faq_id)
      is_skill_card_open              skills card opened by click, tap or keyboard, once per card (skill_name, interaction_type, card_position)
-     is_tool_card_open               tools card, same rules (tool_name, interaction_type, card_position)
      also: is_journey_start / is_journey_complete, is_world_stage_view, is_domain_view, is_highlight_open,
            is_video_play / is_video_50 / is_video_complete (only if a video is configured)
    Debug: add ?ym_debug=1 to the URL to log every event in the console.
@@ -56,7 +55,7 @@
   var PARAM_KEYS = ["cta_location", "cta_text", "destination_url", "section_id", "section_name", "section_order", "scroll_percentage",
     "journey_phase", "phase_order", "milestone_name", "journey_mode", "stage_name", "stage_order", "interaction",
     "domain", "highlight", "video_id", "video_location", "faq_question", "faq_id",
-    "skill_name", "tool_name", "interaction_type", "card_position"];
+    "skill_name", "interaction_type", "card_position"];
   function track(event, params) {
     var data = { event: event, page_name: PAGE_NAME, page_path: PAGE_PATH };
     for (var r = 0; r < PARAM_KEYS.length; r++) data[PARAM_KEYS[r]] = undefined; // never leak values between events
@@ -161,10 +160,9 @@
   on("is:worldstage", function () { track("is_world_stage_view", {}); });
   on("is:domain", function (d) { track("is_domain_view", { domain: d.domain }); });
   on("is:highlight", function (d) { track("is_highlight_open", { highlight: d.highlight, interaction: d.interaction }); });
-  // skills / tools example cards: deliberate opens only, once per card (hover previews are never emitted)
+  // skills cards: deliberate opens only, once per card (hover previews are never emitted)
   on("is:examplecard", function (d) {
-    var p = { interaction_type: d.interaction, interaction: d.interaction, card_position: d.position }; p[d.kind === "skill" ? "skill_name" : "tool_name"] = d.name;
-    track(d.kind === "skill" ? "is_skill_card_open" : "is_tool_card_open", p);
+    track("is_skill_card_open", { skill_name: d.name, interaction_type: d.interaction, interaction: d.interaction, card_position: d.position });
   });
   // only visitor clicks / key presses reach here; the automatic wheel animation never emits is:dtstage with an interaction
   on("is:dtstage", function (d) { if (!d.interaction) return; track("is_design_thinking_stage_click", { stage_name: d.stage, stage_order: d.index, interaction: d.interaction }); });
