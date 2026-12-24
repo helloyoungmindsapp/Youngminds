@@ -135,6 +135,10 @@
     });
     var geo = {}, mode = "board", current = -1, lastX = null, ticking = false, lastY = -1, bobT = null;
     var seenPhase = {}, started = false, completed = false;
+    /* The student trails the scroll slightly. "earned" is how far the visitor has scrolled with the journey on screen,
+       so a brisk scroller still counts when she catches up; jumping past it with a page link does not. */
+    var earned = 0, hop = 0;
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) hop = Date.now() + 1500; });
 
     function onScreen() { var r = section.getBoundingClientRect(), vh = window.innerHeight || 800; return r.bottom > vh * 0.25 && r.top < vh * 0.75; }
     function setActive(i) {
@@ -144,7 +148,7 @@
       boardEl.classList.toggle("done", i === stops.length - 1); // at the final stop the finale illustration takes over
       var ph = i >= 0 ? stops[i].getAttribute("data-phase") : "start";
       section.setAttribute("data-now", ph);
-      if (i < 0 || !onScreen()) return;
+      if (i < 0 || !(onScreen() || cur <= earned)) return;
       if (!started) { started = true; emit(boardEl, "is:journeystart", { mode: mode }); }
       if (!seenPhase[ph]) { seenPhase[ph] = true; emit(boardEl, "is:phaseview", { phase: ph, mode: mode }); }
       if (i === stops.length - 1 && !completed) { completed = true; emit(boardEl, "is:journeycomplete", { mode: mode }); }
@@ -200,6 +204,7 @@
       ticking = false;
       if (reduceMotion) { setActive(stops.length - 1); return; }
       goal = target();
+      if (onScreen() && Date.now() > hop) earned = Math.max(earned, goal);
       if (cur === null || !window.requestAnimationFrame) { cur = goal; render(cur); return; }
       if (!easing) { easing = true; nextFrame(step); }
     }
@@ -230,37 +235,42 @@
     measure();
   })();
 
-  /* ---------- World-stage ladder (after the road) ---------- */
-  (function world() {
-    var w = $("#world"); if (!w) return;
-    if (reduceMotion || !("IntersectionObserver" in window)) { w.classList.add("go"); return; }
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { w.classList.add("go"); io.disconnect(); emit(w, "is:worldstage", {}); } }, { threshold: .4 });
-    io.observe(w);
-  })();
-
-  /* ---------- Skills cards: same pattern as the badges (hover previews, click / tap / Enter pins, Esc closes) ---------- */
-  (function exampleCards() {
-    var all = $$(".xc"); if (!all.length) return;
-    var hoverable = mq("(hover: hover) and (pointer: fine)").matches, seen = {}, pointer = "";
-    function set(li, open) { li.classList.add("live"); li.classList.toggle("open", open); $(".xc-btn", li).setAttribute("aria-expanded", String(open)); }
-    function closeOthers(keep) { all.forEach(function (o) { if (o !== keep && o.classList.contains("open")) { o._pinned = false; o._hover = false; set(o, false); } }); }
-    all.forEach(function (li, i) {
-      var btn = $(".xc-btn", li), name = li.getAttribute("data-skill");
+  /* ---------- Skills accordion: one category open at a time; the illustration follows it ----------
+     Thinking is open in the HTML, so loading the page never emits an event. The list keeps the height
+     of one open category, so switching (or closing) never moves the sections below. */
+  (function skills() {
+    var box = $("#skill-set"); if (!box) return;
+    var items = $$(".sk-item", box), btns = $$(".sk-btn", box), art = $$(".sk-art img", box), list = $(".sk-list", box), seen = {}, pointer = "";
+    function show(i) {
+      items.forEach(function (it, n) { it.classList.toggle("open", n === i); btns[n].setAttribute("aria-expanded", String(n === i)); });
+      if (i < 0) return; // closing keeps the last illustration
+      art.forEach(function (im, n) { im.classList.toggle("on", n === i); if (n === i) im.removeAttribute("aria-hidden"); else im.setAttribute("aria-hidden", "true"); });
+    }
+    function fit() { // every category opens to the same height (that of the longest one)
+      var h = 0;
+      $$(".sk-body", box).forEach(function (b) { b.style.minHeight = "0"; h = Math.max(h, b.offsetHeight); b.style.minHeight = ""; });
+      box.style.setProperty("--sk-h", h + "px");
+      list.style.minHeight = btns.reduce(function (s, b) { return s + b.offsetHeight + 3; }, h + (items.length - 1) * (parseFloat(getComputedStyle(list).rowGap) || 0)) + "px"; // 3 = item borders
+    }
+    btns.forEach(function (btn, i) {
       btn.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
       btn.addEventListener("click", function (e) {
-        var open = !li.classList.contains("open") || !!li._hover; li._pinned = open; li._hover = false;
-        closeOthers(li); set(li, open);
-        if (!open || seen[name]) return; // once per card; hover previews are never reported
+        var open = !items[i].classList.contains("open"), name = items[i].getAttribute("data-skill");
+        show(open ? i : -1);
+        if (!open || seen[name]) return; // once per category, deliberate opens only
         seen[name] = true;
-        emit(li, "is:examplecard", { name: name, position: i + 1, interaction: e.detail === 0 ? "keyboard" : pointer === "touch" ? "tap" : "click" });
+        emit(items[i], "is:examplecard", { name: name, position: i + 1, interaction: e.detail === 0 ? "keyboard" : pointer === "touch" ? "tap" : "click" });
       });
-      if (hoverable) {
-        li.addEventListener("mouseenter", function () { if (!li.classList.contains("open")) { closeOthers(li); li._hover = true; set(li, true); } });
-        li.addEventListener("mouseleave", function () { if (li._hover && !li._pinned) set(li, false); li._hover = false; });
-      }
+      btn.addEventListener("keydown", function (e) {
+        var to = { ArrowDown: (i + 1) % btns.length, ArrowUp: (i + btns.length - 1) % btns.length, Home: 0, End: btns.length - 1 }[e.key];
+        if (to === undefined) return; e.preventDefault(); btns[to].focus();
+      });
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeOthers(null); });
-    document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".xc"))) closeOthers(null); });
+    var w = 0; // re-measure whenever the list itself gets wider or narrower (never on height changes)
+    function refit() { if (list.offsetWidth !== w) { w = list.offsetWidth; fit(); } }
+    if ("ResizeObserver" in window) new ResizeObserver(refit).observe(list); else window.addEventListener("resize", refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
   })();
 
   /* ---------- Domains and tools ---------- */
@@ -339,7 +349,7 @@
 
   /* ---------- Scroll reveal (content stays visible if anything fails) ---------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var rv = $$(".section-head, .bd, .dom, .scat, .tool, .story li, .dtw, .comp, .comp-more, .world, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
+    var rv = $$(".section-head, .bd, .dom, .sk, .tool-strip, .story li, .dtw, .comp, .comp-more, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (n, i) { if (n.getBoundingClientRect().top < window.innerHeight) return; n.classList.add("rv"); n.style.transitionDelay = (i % 4) * 70 + "ms"; rio.observe(n); });
     window.addEventListener("scroll", function () { rv.forEach(function (n) { if (!n.classList.contains("in") && n.getBoundingClientRect().top < window.innerHeight * 1.1) n.classList.add("in"); }); }, { passive: true });

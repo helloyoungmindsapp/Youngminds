@@ -29,8 +29,8 @@
      is_journey_phase_click          a journey stop tapped (journey_phase, phase_order, milestone_name)
      is_design_thinking_stage_click  stage chosen by the visitor; automatic steps are never sent (stage_name, stage_order, interaction)
      is_faq_open                     FAQ opened, once per question (faq_question, faq_id)
-     is_skill_card_open              skills card opened by click, tap or keyboard, once per card (skill_name, interaction_type, card_position)
-     also: is_journey_start / is_journey_complete, is_world_stage_view, is_domain_view, is_highlight_open,
+     is_skill_card_open              skills category opened by click, tap or keyboard, once per category; never for the one open on load (skill_name, interaction_type, card_position)
+     also: is_journey_start / is_journey_complete, is_domain_view, is_highlight_open,
            is_video_play / is_video_50 / is_video_complete (only if a video is configured)
    Debug: add ?ym_debug=1 to the URL to log every event in the console.
    ===================================================================== */
@@ -157,10 +157,9 @@
   on("is:milestone", function (d) { track("is_journey_phase_click", { journey_phase: d.phase, phase_order: PHASE_ORDER[d.phase] || 0, milestone_name: d.milestone }); });
   on("is:phaseview", function (d) { track("is_journey_phase_view", { journey_phase: d.phase, phase_order: PHASE_ORDER[d.phase] || 0, journey_mode: d.mode }); });
   on("is:journeycomplete", function (d) { track("is_journey_complete", { journey_mode: d.mode }); });
-  on("is:worldstage", function () { track("is_world_stage_view", {}); });
   on("is:domain", function (d) { track("is_domain_view", { domain: d.domain }); });
   on("is:highlight", function (d) { track("is_highlight_open", { highlight: d.highlight, interaction: d.interaction }); });
-  // skills cards: deliberate opens only, once per card (hover previews are never emitted)
+  // skills accordion: deliberate opens only, once per category
   on("is:examplecard", function (d) {
     track("is_skill_card_open", { skill_name: d.name, interaction_type: d.interaction, interaction: d.interaction, card_position: d.position });
   });
@@ -187,7 +186,7 @@
     { id: "real_learning", name: "Real Learning", sel: "#proof" },
     { id: "journey", name: "Journey", sel: "#journey" },
     { id: "skills", name: "Skills", sel: "#skills" },
-    { id: "tools", name: "Tools", sel: "#tools" },
+    { id: "tools", name: "Tools", sel: "#tools" }, // the logo strip inside #domains
     { id: "design_thinking", name: "Design Thinking", sel: "#learn" },
     { id: "beyond_programme", name: "Beyond Programme", sel: "#competitions" },
     { id: "mentorship", name: "Mentorship", sel: "#mentoring .mk-mentor" },

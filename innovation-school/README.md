@@ -82,7 +82,7 @@ Same consent banner, consent key and GTM container (`GTM-5N65PMRQ`) as the other
 | `is_journey_phase_view` / `is_journey_phase_click` | phase reached on screen (once per phase) / journey stop tapped | `journey_phase` (start / tinkering / innovation / showcase), `phase_order`, `milestone_name` (click) |
 | `is_design_thinking_stage_click` | stage clicked or chosen by keyboard; automatic wheel steps are never sent | `stage_name`, `stage_order`, `interaction` |
 | `is_faq_open` | FAQ opened, once per question | `faq_question`, `faq_id` |
-| also | `is_journey_start` / `_complete`, `is_world_stage_view`, `is_domain_view`, `is_highlight_open`, `is_video_*` (only if a video is set) | |
+| also | `is_journey_start` / `_complete`, `is_domain_view`, `is_highlight_open`, `is_video_*` (only if a video is set) | |
 | **not sent** | `is_demo_form_submit` (booking happens in WhatsApp, so a submission can't be verified), `is_pricing_card_interaction` (fee cards are static), `is_opportunity_card_click` (cards aren't links) | |
 
 `destination_url` never includes the query string, so the pre-filled WhatsApp message is not sent. No names, phone numbers or form inputs are sent.
@@ -217,9 +217,11 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Removed**: `v13-innofest.svg`, `v14-world.svg`.
 
 ## Funnel restructure (24 Dec 2026)
-- **Page order:** hero + video + highlights → trust strip → example project → photos → journey + stage → skills → domains → tools → Design Thinking → opportunities → philosophy → mentoring + learning platform + kit → leadership → fees → demo → FAQ → final contact → footer.
+- **Page order:** hero + video + highlights → trust strip → example project → photos → journey → skills → domains with the tools strip → Design Thinking → opportunities → philosophy → mentoring + learning platform + kit → leadership → fees → demo → FAQ → final contact → footer.
 - **Trust strip:** YoungMinds.app-wide figures, the same as the proof strip in `/youngpreneur/index.html`. Change both together. Never present them as Innovation School figures.
 - **Tools and opportunities:** the 12 opportunity cards are informational, not partnerships.
 - **Header:** "Skills" shows only in the collapsed menu, because eight links do not fit the bar.
 - **Analytics:** new `section_id` values `trust_indicators`, `skills`, `tools` and `learning_platform` on the existing `is_section_view` event. Existing IDs and names are unchanged, but `section_order` is the page position, so its values change from this release. Report by `section_name`. No GTM or GA4 change is needed.
-- **Skills cards:** hover previews an example; click, tap or Enter pins it; one card opens at a time and Esc closes it. Both faces share one grid cell, so card size never changes. Event: `is_skill_card_open` (once per card, never on hover). The tools cards are static: logo, name where needed, and a light hover effect.
+- **Skills accordion:** illustration on the left, four categories on the right. Thinking is open on load; one opens at a time and the illustration follows it. Every category opens to the same height, so the page never moves. Event: `is_skill_card_open` (once per category, only when the visitor opens it).
+- **Tools strip:** six original logos inside `#domains`, not interactive. It keeps `id="tools"`, so old links and the `tools` section view still work.
+- **Removed:** the "Innovations over demonstrations" stage block and its `is_world_stage_view` event. Its artwork (`v14-innovation-stage.svg`) is kept but not used.
