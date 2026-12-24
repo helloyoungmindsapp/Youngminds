@@ -50,9 +50,11 @@
         <img src="assets/brand/innovation-school-logo-web.svg" alt="Innovation School by YoungMinds.app" width="644" height="100" />
       </a>
       <nav class="header-nav" id="site-nav" aria-label="Page sections">
-        <a href="#journey">Journey</a>
-        <a href="#domains">Domains</a>
         <a href="#beacon">A Real Project</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills" class="nav-more">Skills</a>
+        <a href="#domains" data-also="tools">Domains &amp; Tools</a>
+        <a href="#competitions">Opportunities</a>
         <a href="#mentoring">Mentoring &amp; Kit</a>
         <a href="#fees">Fees</a>
         <a href="#faq">FAQs</a>
@@ -111,14 +113,67 @@
       </div>
     </section>
 
-    <!-- ============ 4. INTERACTIVE TWO-PHASE JOURNEY (illustrated board, one character) ============ -->
+    <!-- ============ 4. TRUST INDICATORS — YoungMinds.app-wide figures, NOT Innovation School statistics ============
+         Source of truth: the proof strip in /youngpreneur/index.html (also shown on /100-young-founders/). The pages share no
+         component, so if a figure changes there, change it here too. Google rating: 5.0 as recorded on 17 Nov 2026. -->
+    <section class="trust" id="trust" aria-label="YoungMinds.app in numbers">
+      <div class="container">
+        <ul class="trust-strip">
+          <li><b>1000+</b> <span>families trusted</span></li>
+          <li><b>100+</b> <span>student-built products</span></li>
+          <li><b>4.9</b> <span>parent rating</span></li>
+          <li class="g-review"><span class="g-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><b>5.0</b><span class="g-stars" aria-hidden="true">★★★★★</span><span class="g-label">Google rating</span></li>
+        </ul>
+        <p class="trust-note">Across YoungMinds.app programmes</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. QUIET STATUS BEACON — HOW IT GETS THERE ============ -->
+    <section class="section beacon" id="beacon" aria-labelledby="beacon-title">
+      <div class="container">
+        <header class="section-head beacon-head">
+          <div>
+            <p class="eyebrow">What your child could build</p>
+            <h2 id="beacon-title">From a small annoyance to a <span class="hl-coral">working invention.</span></h2>
+            <p>Example project: <b>the Quiet Status Beacon</b> — a light that tells the family when someone is studying, so nobody has to knock.</p>
+          </div>
+        </header>
+        <ol class="story" id="story">
+          <li><img src="assets/journey2/v07-problem.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">1</span><b>Notice a problem</b><small>Studying keeps getting interrupted.</small></li>
+          <li><img src="assets/journey2/v08-people.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">2</span><b>Understand the situation</b><small>Ask the family when and why.</small></li>
+          <li><img src="assets/journey2/v09-ideas.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">3</span><b>Imagine solutions</b><small>Sign, buzzer, app… or a light?</small></li>
+          <li><img src="assets/journey2/v11-build.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">4</span><b>Build a prototype</b><small>A board, a button and a light.</small></li>
+          <li><img src="assets/journey2/v12-test.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">5</span><b>Test it</b><small>Can people see it from the door?</small></li>
+          <li><img src="assets/beacon/b6-improve.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">6</span><b>Improve it</b><small>Softer, with three colours.</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. STUDENT AND PARENT PROOF ============ -->
+    <section class="section proof" id="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Real learning, real people</p>
+          <h2 id="proof-title">See it happening.</h2>
+        </header>
+        <div class="collage">
+          <figure class="ph ph-a"><img src="assets/photos/hands-on-robotics-640.webp" srcset="assets/photos/hands-on-robotics-640.webp 640w, assets/photos/hands-on-robotics-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A YoungMinds mentor guiding a student as he builds with a robotics kit" /></figure>
+          <figure class="ph ph-b"><img src="assets/photos/classroom-ideas-640.webp" srcset="assets/photos/classroom-ideas-640.webp 640w, assets/photos/classroom-ideas-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="Students sketching ideas on sticky notes and laptops during a workshop" /></figure>
+          <figure class="ph ph-c"><img src="assets/photos/mentor-materials-640.webp" srcset="assets/photos/mentor-materials-640.webp 640w, assets/photos/mentor-materials-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A mentor handing out activity materials to students at a TinkerCamp" /></figure>
+          <figure class="ph ph-d"><img src="assets/photos/tinkercamp-group-640.webp" srcset="assets/photos/tinkercamp-group-640.webp 640w, assets/photos/tinkercamp-group-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A group of students and mentors giving a thumbs-up at a YoungMinds TinkerCamp" /></figure>
+        </div>
+        <p class="collage-cap">Mentoring sessions in classrooms, labs and workshops across Kerala.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. INTERACTIVE TWO-PHASE JOURNEY (illustrated board, one character) ============ -->
     <section class="section journey" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <header class="section-head centered">
           <p class="eyebrow">The learning journey</p>
           <h2 id="journey-title">A journey from <span class="hl-blue">exploring</span> to <span class="hl-coral">innovating.</span></h2>
           <p>Scroll to walk with her, or tap any stop.</p>
-          <a class="skip-journey" href="#domains">Skip the journey</a>
+          <a class="skip-journey" href="#skills">Skip the journey</a>
         </header>
 
         <div class="board" id="board">
@@ -198,7 +253,56 @@
       </div>
     </section>
 
-    <!-- ============ 5. DOMAINS AND TOOLS ============ -->
+    <!-- ============ 8. SKILLS FOR TOMORROW ============ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Skills for tomorrow</p>
+          <h2 id="skills-title">Skills that go <span class="hl-blue">beyond the classroom.</span></h2>
+          <p>From asking better questions to building and presenting their own solutions, children develop these skills through hands-on projects.</p>
+        </header>
+        <ul class="skill-grid">
+          <li class="scat xc" data-tone="yellow" data-skill="Thinking">
+            <span class="scat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.2A3 3 0 0 0 6.4 6.6 3.2 3.2 0 0 0 4.6 11a3.3 3.3 0 0 0 1.2 5.2A3 3 0 0 0 12 17.6zM12 5.2a3 3 0 0 1 5.6 1.4 3.2 3.2 0 0 1 1.8 4.4 3.3 3.3 0 0 1-1.2 5.2A3 3 0 0 1 12 17.6zM12 5.2v14M8.6 9.6c.2 1.2 1 1.9 2 2M15.4 13c-.2-1.2-1-1.9-2-2"/></svg></span>
+            <h3>Thinking</h3>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="skill-thinking" aria-label="Thinking: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+            <div class="xc-stack">
+              <ul><li>Creative Thinking</li><li>Critical Thinking</li><li>Problem-Solving</li><li>Logical Reasoning</li></ul>
+              <div class="xc-more" id="skill-thinking"><p>Identify everyday problems, explore different possibilities and decide which solution to build.</p></div>
+            </div>
+          </li>
+          <li class="scat xc" data-tone="coral" data-skill="Making">
+            <span class="scat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16.5 16.5 4 20 7.5 7.5 20zM7.2 13.3l1.7 1.7M10 10.5l1.7 1.7M12.8 7.7l1.7 1.7"/></svg></span>
+            <h3>Making</h3>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="skill-making" aria-label="Making: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+            <div class="xc-stack">
+              <ul><li>Design Thinking</li><li>Prototyping</li><li>Experimentation</li><li>Testing &amp; Improvement</li></ul>
+              <div class="xc-more" id="skill-making"><p>Build a prototype, test how it works and improve it based on feedback.</p></div>
+            </div>
+          </li>
+          <li class="scat xc" data-tone="blue" data-skill="Technology">
+            <span class="scat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 6.5v-3M14.5 6.5v-3M9.5 20.5v-3M14.5 20.5v-3M6.5 9.5h-3M6.5 14.5h-3M20.5 9.5h-3M20.5 14.5h-3"/></svg></span>
+            <h3>Technology</h3>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="skill-technology" aria-label="Technology: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+            <div class="xc-stack">
+              <ul><li>Coding Fundamentals</li><li>Computational Thinking</li><li>Electronics &amp; Circuit Building</li><li>Technology Exploration</li></ul>
+              <div class="xc-more" id="skill-technology"><p>Connect sensors, write code and bring ideas to life using real components.</p></div>
+            </div>
+          </li>
+          <li class="scat xc" data-tone="mint" data-skill="Communication">
+            <span class="scat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></span>
+            <h3>Communication</h3>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="skill-communication" aria-label="Communication: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+            <div class="xc-stack">
+              <ul><li>Explaining Ideas</li><li>Presentation Skills</li><li>Storytelling</li><li>Giving &amp; Receiving Feedback</li></ul>
+              <div class="xc-more" id="skill-communication"><p>Explain an idea, demonstrate a working prototype and confidently present it to others.</p></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 9. DOMAINS AND TOOLS ============ -->
     <section class="section domains" id="domains" aria-labelledby="domains-title">
       <div class="container">
         <header class="section-head">
@@ -210,28 +314,88 @@
       </div>
     </section>
 
-    <!-- ============ 6. QUIET STATUS BEACON — HOW IT GETS THERE ============ -->
-    <section class="section beacon" id="beacon" aria-labelledby="beacon-title">
+    <!-- ============ 10. TOOLS AND TECHNOLOGIES ============
+         Arduino and Python logos are the official files. The others are text with neutral icons. -->
+    <section class="section tools" id="tools" aria-labelledby="tools-title">
       <div class="container">
-        <header class="section-head beacon-head">
-          <div>
-            <p class="eyebrow">How it gets there</p>
-            <h2 id="beacon-title">From a small annoyance to a <span class="hl-coral">working invention.</span></h2>
-            <p>Example project: <b>the Quiet Status Beacon</b> — a light that tells the family when someone is studying, so nobody has to knock.</p>
-          </div>
+        <header class="section-head">
+          <p class="eyebrow">Tools &amp; Technologies</p>
+          <h2 id="tools-title">Tools your child <span class="hl-blue">will use.</span></h2>
+          <p>From building circuits to creating apps, children explore real tools through hands-on projects.</p>
         </header>
-        <ol class="story" id="story">
-          <li><img src="assets/journey2/v07-problem.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">1</span><b>Notice a problem</b><small>Studying keeps getting interrupted.</small></li>
-          <li><img src="assets/journey2/v08-people.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">2</span><b>Understand the situation</b><small>Ask the family when and why.</small></li>
-          <li><img src="assets/journey2/v09-ideas.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">3</span><b>Imagine solutions</b><small>Sign, buzzer, app… or a light?</small></li>
-          <li><img src="assets/journey2/v11-build.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">4</span><b>Build a prototype</b><small>A board, a button and a light.</small></li>
-          <li><img src="assets/journey2/v12-test.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">5</span><b>Test it</b><small>Can people see it from the door?</small></li>
-          <li><img src="assets/beacon/b6-improve.svg" width="200" height="150" loading="lazy" alt="" /><span class="sn">6</span><b>Improve it</b><small>Softer, with three colours.</small></li>
-        </ol>
+        <ul class="tool-grid">
+          <li class="tool xc" data-tone="mint" data-tool="Arduino">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><img src="assets/tools/arduino.svg" width="66" height="47" style="--lh:54px" loading="lazy" decoding="async" alt="Arduino" /></h3><p>Build a light that reacts to motion.</p></div>
+              <div class="xc-more" id="tool-arduino">
+                <p class="xc-label"><img src="assets/tools/arduino.svg" width="66" height="47" loading="lazy" decoding="async" alt="" />What they could build</p>
+                <p class="xc-title">Smart Night Light</p>
+                <p>A light that automatically switches on when the surroundings become dark.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-arduino" aria-label="Arduino: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+          <li class="tool xc" data-tone="blue" data-tool="Python">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><img src="assets/tools/python.webp" width="476" height="136" style="--lh:50px" loading="lazy" decoding="async" alt="Python" /></h3><p>Code a simple quiz game.</p></div>
+              <div class="xc-more" id="tool-python">
+                <p class="xc-label"><img src="assets/tools/python.webp" width="476" height="136" loading="lazy" decoding="async" alt="" />What they could build</p>
+                <p class="xc-title">Interactive Quiz Game</p>
+                <p>A game that asks questions, checks answers and calculates scores.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-python" aria-label="Python: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+          <li class="tool xc" data-tone="yellow" data-tool="Scratch">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><i class="type-ic" data-tone="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="11" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 10.5v3"/></svg></i><span>Scratch</span></h3><p>Animate an interactive story.</p></div>
+              <div class="xc-more" id="tool-scratch">
+                <p class="xc-label"><i class="type-ic" data-tone="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="11" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 10.5v3"/></svg></i>What they could build</p>
+                <p class="xc-title">Animated Story</p>
+                <p>An interactive story with characters, movement and sound.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-scratch" aria-label="Scratch: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+          <li class="tool xc" data-tone="coral" data-tool="Tinkercad">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><i class="type-ic" data-tone="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></i><span>Tinkercad</span></h3><p>Design a 3D model.</p></div>
+              <div class="xc-more" id="tool-tinkercad">
+                <p class="xc-label"><i class="type-ic" data-tone="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></i>What they could build</p>
+                <p class="xc-title">3D Product Model</p>
+                <p>Design a customised pencil holder or a useful everyday object.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-tinkercad" aria-label="Tinkercad: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+          <li class="tool xc" data-tone="yellow" data-tool="App Building">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><i class="type-ic" data-tone="coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i><span>App Building</span></h3><p>Create a mobile app.</p></div>
+              <div class="xc-more" id="tool-app-building">
+                <p class="xc-label"><i class="type-ic" data-tone="coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i>What they could build</p>
+                <p class="xc-title">Study Planner App</p>
+                <p>Create a mobile app to organise homework and daily tasks.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-app-building" aria-label="App Building: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+          <li class="tool xc" data-tone="blue" data-tool="AI &amp; Block Coding">
+            <div class="xc-stack">
+              <div class="xc-front"><h3 class="tool-logo"><i class="type-ic" data-tone="mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg></i><span>AI &amp; Block Coding</span></h3><p>Explore AI and gesture-based coding.</p></div>
+              <div class="xc-more" id="tool-ai-block-coding">
+                <p class="xc-label"><i class="type-ic" data-tone="mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg></i>What they could build</p>
+                <p class="xc-title">Gesture-Controlled Game</p>
+                <p>Control a game using hand movements detected through a camera.</p>
+              </div>
+            </div>
+            <button type="button" class="xc-btn" aria-expanded="false" aria-controls="tool-ai-block-coding" aria-label="AI &amp; Block Coding: see an example"><span class="bd-chev" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+        <p class="fine">Project examples are illustrative. Tools and projects vary according to the student's grade, learning level and project requirements.</p>
       </div>
     </section>
 
-    <!-- ============ 7. DESIGN THINKING — circular cycle (Empathise → Define → Ideate → Prototype → Test → Empathise, clockwise, automatic) ============ -->
+    <!-- ============ 11. DESIGN THINKING — circular cycle (Empathise → Define → Ideate → Prototype → Test → Empathise, clockwise, automatic) ============ -->
     <section class="section dt" id="learn" aria-labelledby="dt-title">
       <div class="container">
         <header class="section-head centered">
@@ -242,7 +406,7 @@
           <svg class="dtw-svg" viewBox="0 0 500 500" role="tablist" aria-label="Design Thinking stages">
             <circle class="dtw-orbit" cx="250" cy="250" r="232" aria-hidden="true"/>
             <circle class="dtw-orbit-on" id="dtw-orbit-on" cx="250" cy="250" r="232" pathLength="360" aria-hidden="true"/>
-            <g class="dtw-seg" id="dtw-empathise" role="tab" tabindex="0" aria-selected="true" data-stage="empathise" data-sentence="Understand the people experiencing the problem." style="--seg:#FED700;--txt:#171717;--tx:-5.9px;--ty:-8.1px">
+            <g class="dtw-seg" id="dtw-empathise" role="tab" tabindex="0" aria-selected="true" data-stage="empathise" data-sentence="Observe, ask and understand the people experiencing the problem." style="--seg:#FED700;--txt:#171717;--tx:-5.9px;--ty:-8.1px">
               <path class="dtw-shape" d="M55.2 182.9 A206 206 0 0 1 246.4 44.0 L269.9 88.2 L247.9 130.0 A120 120 0 0 0 136.5 210.9 L104.8 176.0 Z"/>
               <g class="dtw-ic" transform="translate(146.2 86.3) scale(1.25)" aria-hidden="true"><path class="i-heart" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></g>
               <text class="dtw-label" x="161.2" y="135.3">Empathise</text>
@@ -271,31 +435,43 @@
             <text class="dtw-core-t" x="250" y="244" aria-hidden="true">DESIGN</text>
             <text class="dtw-core-t" x="250" y="274" aria-hidden="true">THINKING</text>
           </svg>
-          <p class="dtw-caption" id="dtw-caption"><b>Empathise</b> Understand the people experiencing the problem.</p>
+          <p class="dtw-caption" id="dtw-caption"><b>Empathise</b> Observe, ask and understand the people experiencing the problem.</p>
         </div>
         <noscript><p>Empathise → Define → Ideate → Prototype → Test, then around again.</p></noscript>
       </div>
     </section>
 
-    <!-- ============ 8. BEYOND THE PROGRAMME: COMPETITIONS (compact) ============ -->
+    <!-- ============ 12. BEYOND THE PROGRAMME: COMPETITIONS (compact) ============ -->
     <section class="section comps" id="competitions" aria-labelledby="comps-title">
       <div class="container">
         <div class="comps-head">
           <p class="eyebrow">Beyond the programme</p>
           <h2 id="comps-title">Take their ideas <span class="hl-coral">beyond the classroom.</span></h2>
         </div>
-        <ul class="comp-chips">
-          <li data-l="kerala"><span><b>Young Innovators Programme (YIP)</b><small>Kerala · K-DISC · Government of Kerala</small></span></li>
-          <li data-l="international"><span><b>NASA Space Apps Challenge</b><small>International</small></span></li>
-          <li data-l="international"><span><b>Codeavour</b><small>International · AI &amp; Coding</small></span></li>
-          <li data-l="national"><span><b>Skill India Competitions</b><small>National</small></span></li>
-          <li data-l="national"><span><b>ATL Marathon</b><small>National · AIM, NITI Aayog</small></span></li>
-          <li data-l="national"><span><b>School Youth Ideathon</b><small>National</small></span></li>
+        <!-- Possible opportunities, not partnerships. Logos are decorative (alt=""): the name is in the card text. -->
+        <ul class="comp-grid">
+          <li class="comp" data-l="kerala"><div class="comp-logo" data-bg="navy"><span class="comp-type" aria-hidden="true"><i data-tone="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i><span>Young Innovators</span></span></div><div class="comp-text"><h3>Young Innovators Programme (YIP)</h3><p>Kerala · K-DISC · Government of Kerala</p></div></li>
+          <li class="comp" data-l="national"><div class="comp-logo" data-bg="navy"><span class="comp-type" aria-hidden="true"><i data-tone="white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v4h6v4M18 10v2h-6"/></svg></i><span>e-Yantra</span></span></div><div class="comp-text"><h3>e-Yantra</h3><p>Robotics · IIT Bombay</p></div></li>
+          <li class="comp" data-l="national"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg></i><span>CBSE Science Exhibition</span></span></div><div class="comp-text"><h3>CBSE National Science Exhibition</h3><p>National · Classes 6–11 · Through <span style="white-space:nowrap">CBSE-affiliated</span> schools</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></i><span>World Robot Olympiad</span></span></div><div class="comp-text"><h3>World Robot Olympiad</h3><p>Robotics</p></div></li>
+          <li class="comp" data-l="national"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></i><span>ATL Marathon</span></span></div><div class="comp-text"><h3>ATL Marathon</h3><p>National · AIM, NITI Aayog</p></div></li>
+          <li class="comp" data-l="national"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></i><span>INSPIRE</span></span></div><div class="comp-text"><h3>INSPIRE</h3><p>Science &amp; innovation</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo" data-bg="blue"><span class="comp-type" aria-hidden="true"><i data-tone="white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></i><span>Codeavour</span></span></div><div class="comp-text"><h3>Codeavour</h3><p>International · AI &amp; Coding</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-1.3l-2.8 2.8 2 2 2.8-2.8a4 4 0 0 1-5.5 4.8L9 19.3a2 2 0 0 1-2.9-2.9L13.4 9a4 4 0 0 1 1.1-2.5z"/></svg></i><span>WSRO</span></span></div><div class="comp-text"><h3>WSRO</h3><p>World STEM &amp; Robotics Olympiad</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V4.5M9.5 15.5h5"/><circle cx="12" cy="3.5" r="1"/><path d="M9 12h.01M15 12h.01M2 12v3M22 12v3"/></svg></i><span>Team Robotics</span></span></div><div class="comp-text"><h3>Team Robotics Leagues</h3><p>International · Robotics</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo"><span class="comp-type" aria-hidden="true"><i data-tone="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></i><span>Robot Design</span></span></div><div class="comp-text"><h3>Robot Design Challenges</h3><p>International · Robotics</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo" data-bg="navy2"><span class="comp-type" aria-hidden="true"><i data-tone="white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 2.2 4.5 5.4 4.5 9l-1.5 4H9l-1.5-4c0-3.6 1.5-6.8 4.5-9z"/><circle cx="12" cy="10" r="1.7"/><path d="M7.6 12.5 5 16v3l4-3M16.4 12.5 19 16v3l-4-3M12 18.5V21"/></svg></i><span>NASA Space Apps</span></span></div><div class="comp-text"><h3>NASA Space Apps Challenge</h3><p>International</p></div></li>
+          <li class="comp" data-l="international"><div class="comp-logo"><span class="inno"><span class="tg"><img src="assets/competitions/tinkergram-mark.webp" width="114" height="128" loading="lazy" decoding="async" alt="" /><span><b>TinkerGram</b><small>Community</small></span></span><span class="inno-word" aria-hidden="true">Innofest</span></span></div><div class="comp-text"><h3>Innofest</h3><p>International</p></div></li>
         </ul>
+        <div class="comp-more">
+          <p class="cm-main">And <span class="hl-blue">many more opportunities</span> to take their ideas further.</p>
+          <p class="cm-sub">We help students discover and prepare for competitions, innovation challenges and showcases that match their interests, age and project.</p>
+          <p class="cm-note">Participation depends on individual event eligibility and selection criteria.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 8b. BRAND STATEMENT (text only) ============ -->
+    <!-- ============ 13. BRAND STATEMENT (text only) ============ -->
     <section class="statement" aria-label="Our philosophy">
       <div class="container">
         <p class="statement-box">
@@ -305,7 +481,7 @@
       </div>
     </section>
 
-    <!-- ============ 9. MENTORSHIP AND HARDWARE KIT ============ -->
+    <!-- ============ 14. MENTORSHIP AND HARDWARE KIT ============ -->
     <section class="section mk" id="mentoring" aria-label="Mentorship and hardware kit">
       <div class="container">
         <div class="mk-grid">
@@ -318,6 +494,7 @@
               <li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Weekly live sessions</b></li>
               <li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span><b>Project feedback</b></li>
               <li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.7.5 1.1 1.3 1.1 2.1h4.4c0-.8.4-1.6 1.1-2.1A5.5 5.5 0 0 0 12 3.5z"/><path d="M9.8 18.3h4.4M10.6 21h2.8"/></svg></span><b>Independent thinking</b></li>
+              <li class="mp-wide" id="learning-platform"><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19M10.5 8.6v3.8l3.2-1.9z"/></svg></span><span><b>Dedicated Learning Platform</b><small>Access weekly learning videos, practical assignments and programme resources through a dedicated learning platform.</small></span></li>
             </ul>
           </article>
           <article class="mk-card mk-kit" aria-labelledby="kit-title">
@@ -333,7 +510,7 @@
       </div>
     </section>
 
-    <!-- ============ 9b. THE PERSON BEHIND INNOVATION SCHOOL (programme leadership, not a student's mentor) ============ -->
+    <!-- ============ 15. THE PERSON BEHIND INNOVATION SCHOOL (programme leadership, not a student's mentor) ============ -->
     <section class="section leader" aria-labelledby="leader-title">
       <div class="container">
         <article class="leader-card">
@@ -351,44 +528,7 @@
       </div>
     </section>
 
-    <!-- ============ 10. STUDENT AND PARENT PROOF ============ -->
-    <section class="section proof" id="proof" aria-labelledby="proof-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Real learning, real people</p>
-          <h2 id="proof-title">See it happening.</h2>
-        </header>
-        <div class="collage">
-          <figure class="ph ph-a"><img src="assets/photos/hands-on-robotics-640.webp" srcset="assets/photos/hands-on-robotics-640.webp 640w, assets/photos/hands-on-robotics-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A YoungMinds mentor guiding a student as he builds with a robotics kit" /></figure>
-          <figure class="ph ph-b"><img src="assets/photos/classroom-ideas-640.webp" srcset="assets/photos/classroom-ideas-640.webp 640w, assets/photos/classroom-ideas-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="Students sketching ideas on sticky notes and laptops during a workshop" /></figure>
-          <figure class="ph ph-c"><img src="assets/photos/mentor-materials-640.webp" srcset="assets/photos/mentor-materials-640.webp 640w, assets/photos/mentor-materials-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A mentor handing out activity materials to students at a TinkerCamp" /></figure>
-          <figure class="ph ph-d"><img src="assets/photos/tinkercamp-group-640.webp" srcset="assets/photos/tinkercamp-group-640.webp 640w, assets/photos/tinkercamp-group-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" alt="A group of students and mentors giving a thumbs-up at a YoungMinds TinkerCamp" /></figure>
-        </div>
-        <p class="collage-cap">Mentoring sessions in classrooms, labs and workshops across Kerala.</p>
-      </div>
-    </section>
-
-    <!-- ============ 11. ₹199 DEMO BOOKING ============ -->
-    <section class="section demo" id="demo" aria-labelledby="demo-title">
-      <div class="container">
-        <div class="demo-panel">
-          <div class="demo-copy">
-            <p class="eyebrow">Try it first</p>
-            <h2 id="demo-title">One live session. <span class="hl-coral">One real build.</span></h2>
-            <p>Meet a mentor, take on a small challenge and build something — before you decide.</p>
-            <a class="btn btn-primary btn-lg" href="https://wa.me/919496040431" data-book data-cta="demo_section" target="_blank" rel="noopener">Book a <span data-demo-price>₹199</span> demo <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <dl class="demo-facts">
-            <div><dt>Price</dt><dd data-demo-price>₹199</dd></div>
-            <div><dt>Duration</dt><dd>60 minutes</dd></div>
-            <div><dt>Format</dt><dd>Live online</dd></div>
-            <div><dt>Language</dt><dd>Malayalam</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 12. FEES ============ -->
+    <!-- ============ 16. FEES ============ -->
     <section class="section fees" id="fees" aria-labelledby="fees-title">
       <div class="container">
         <header class="section-head centered">
@@ -426,7 +566,27 @@
       </div>
     </section>
 
-    <!-- ============ 13. FAQ (YoungMinds FAQ component) ============ -->
+    <!-- ============ 17. ₹199 DEMO BOOKING ============ -->
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="demo-panel">
+          <div class="demo-copy">
+            <p class="eyebrow">Try it first</p>
+            <h2 id="demo-title">One live session. <span class="hl-coral">One real build.</span></h2>
+            <p>Meet a mentor, take on a small challenge and build something — before you decide.</p>
+            <a class="btn btn-primary btn-lg" href="https://wa.me/919496040431" data-book data-cta="demo_section" target="_blank" rel="noopener">Book a <span data-demo-price>₹199</span> demo <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <dl class="demo-facts">
+            <div><dt>Price</dt><dd data-demo-price>₹199</dd></div>
+            <div><dt>Duration</dt><dd>60 minutes</dd></div>
+            <div><dt>Format</dt><dd>Live online</dd></div>
+            <div><dt>Language</dt><dd>Malayalam</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 18. FAQ (YoungMinds FAQ component) ============ -->
     <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="faq">
@@ -455,7 +615,7 @@
       </div>
     </section>
 
-    <!-- ============ 14. FINAL CONTACT (two paths) ============ -->
+    <!-- ============ 19. FINAL CONTACT (two paths) ============ -->
     <section class="section final" aria-labelledby="final-title">
       <div class="container">
         <div class="final-panel">
@@ -474,7 +634,7 @@
     </section>
   </main>
 
-  <!-- ============ 15. FOOTER (same structure and styles as /youngpreneur-ai/) ============ -->
+  <!-- ============ 20. FOOTER (same structure and styles as /youngpreneur-ai/) ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -493,6 +653,7 @@
       <p>© <span id="year">2026</span> YM Innovations Pvt Ltd. All rights reserved.</p>
       <button type="button" class="link-btn" id="cookie-settings" hidden>Cookie settings</button>
     </div>
+    <p class="container footer-legal">Third-party trademarks belong to their respective owners. References to competitions and learning tools do not imply affiliation, sponsorship or endorsement. Arduino® is a trademark of Arduino S.r.l.</p>
   </footer>
 
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true">

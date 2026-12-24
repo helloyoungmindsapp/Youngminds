@@ -23,12 +23,14 @@
        is_pricing_card_interaction   the Junior / Senior cards are static (no interaction to measure)
        is_opportunity_card_click     the Beyond-the-programme cards are not links
      ENGAGEMENT:
-     is_section_view                 9 sections, once each (section_id, section_name, section_order)
+     is_section_view                 13 sections, once each (section_id, section_name, section_order)
      is_scroll_depth                 25 / 50 / 75 / 90 % (scroll_percentage)
      is_journey_phase_view           journey reaches a phase on screen, once per phase (journey_phase, phase_order)
      is_journey_phase_click          a journey stop tapped (journey_phase, phase_order, milestone_name)
      is_design_thinking_stage_click  stage chosen by the visitor; automatic steps are never sent (stage_name, stage_order, interaction)
      is_faq_open                     FAQ opened, once per question (faq_question, faq_id)
+     is_skill_card_open              skills card opened by click, tap or keyboard, once per card (skill_name, interaction_type, card_position)
+     is_tool_card_open               tools card, same rules (tool_name, interaction_type, card_position)
      also: is_journey_start / is_journey_complete, is_world_stage_view, is_domain_view, is_highlight_open,
            is_video_play / is_video_50 / is_video_complete (only if a video is configured)
    Debug: add ?ym_debug=1 to the URL to log every event in the console.
@@ -53,7 +55,8 @@
   var consentState = null, queue = [];
   var PARAM_KEYS = ["cta_location", "cta_text", "destination_url", "section_id", "section_name", "section_order", "scroll_percentage",
     "journey_phase", "phase_order", "milestone_name", "journey_mode", "stage_name", "stage_order", "interaction",
-    "domain", "highlight", "video_id", "video_location", "faq_question", "faq_id"];
+    "domain", "highlight", "video_id", "video_location", "faq_question", "faq_id",
+    "skill_name", "tool_name", "interaction_type", "card_position"];
   function track(event, params) {
     var data = { event: event, page_name: PAGE_NAME, page_path: PAGE_PATH };
     for (var r = 0; r < PARAM_KEYS.length; r++) data[PARAM_KEYS[r]] = undefined; // never leak values between events
@@ -158,6 +161,11 @@
   on("is:worldstage", function () { track("is_world_stage_view", {}); });
   on("is:domain", function (d) { track("is_domain_view", { domain: d.domain }); });
   on("is:highlight", function (d) { track("is_highlight_open", { highlight: d.highlight, interaction: d.interaction }); });
+  // skills / tools example cards: deliberate opens only, once per card (hover previews are never emitted)
+  on("is:examplecard", function (d) {
+    var p = { interaction_type: d.interaction, interaction: d.interaction, card_position: d.position }; p[d.kind === "skill" ? "skill_name" : "tool_name"] = d.name;
+    track(d.kind === "skill" ? "is_skill_card_open" : "is_tool_card_open", p);
+  });
   // only visitor clicks / key presses reach here; the automatic wheel animation never emits is:dtstage with an interaction
   on("is:dtstage", function (d) { if (!d.interaction) return; track("is_design_thinking_stage_click", { stage_name: d.stage, stage_order: d.index, interaction: d.interaction }); });
   var vSeen = {};
@@ -173,14 +181,20 @@
   }, true);
 
   // Section views (≥50% of the section, or of the screen for tall ones, for 1 s; once each)
+  // Page order. section_id / section_name are the stable reporting keys: never rename them.
+  // section_order is the position on the page, so it changed with the Dec 2026 reorder.
   var SECTIONS = [
     { id: "hero", name: "Hero", sel: "section.hero" },
+    { id: "trust_indicators", name: "Trust Indicators", sel: "#trust" },
+    { id: "real_learning", name: "Real Learning", sel: "#proof" },
     { id: "journey", name: "Journey", sel: "#journey" },
+    { id: "skills", name: "Skills", sel: "#skills" },
+    { id: "tools", name: "Tools", sel: "#tools" },
     { id: "design_thinking", name: "Design Thinking", sel: "#learn" },
     { id: "beyond_programme", name: "Beyond Programme", sel: "#competitions" },
     { id: "mentorship", name: "Mentorship", sel: "#mentoring .mk-mentor" },
+    { id: "learning_platform", name: "Learning Platform", sel: "#learning-platform" },
     { id: "hardware_kit", name: "Hardware Kit", sel: "#mentoring .mk-kit" },
-    { id: "real_learning", name: "Real Learning", sel: "#proof" },
     { id: "pricing", name: "Pricing", sel: "#fees" },
     { id: "faq", name: "FAQ", sel: "#faq" },
   ];

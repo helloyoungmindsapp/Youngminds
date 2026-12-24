@@ -51,10 +51,10 @@
     var navLinks = $$("a", nav), vis = {};
     var nio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
-      var on = null; navLinks.forEach(function (a) { if (!on && vis[a.hash.slice(1)]) on = a; });
+      var on = null; navLinks.forEach(function (a) { if (!on && (vis[a.hash.slice(1)] || vis[a.getAttribute("data-also")])) on = a; });
       navLinks.forEach(function (a) { a.classList.toggle("on", a === on); if (a === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    navLinks.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t) nio.observe(t); });
+    navLinks.forEach(function (a) { [a.hash.slice(1), a.getAttribute("data-also")].forEach(function (id) { var t = id && document.getElementById(id); if (t) nio.observe(t); }); });
   }
 
   /* ---------- Highlight badges: tap / click toggles, hover previews on mouse devices, Esc closes ---------- */
@@ -238,6 +238,33 @@
     io.observe(w);
   })();
 
+  /* ---------- Skills and tools cards: same pattern as the badges (hover previews, click / tap / Enter pins, Esc closes) ---------- */
+  (function exampleCards() {
+    var all = $$(".xc"); if (!all.length) return;
+    var hoverable = mq("(hover: hover) and (pointer: fine)").matches, seen = {}, pointer = "";
+    function set(li, open) { li.classList.add("live"); li.classList.toggle("open", open); $(".xc-btn", li).setAttribute("aria-expanded", String(open)); }
+    function closeOthers(keep) { all.forEach(function (o) { if (o !== keep && o.classList.contains("open")) { o._pinned = false; o._hover = false; set(o, false); } }); }
+    [".skill-grid", ".tool-grid"].forEach(function (sel) {
+      $$(sel + " > .xc").forEach(function (li, i) {
+        var btn = $(".xc-btn", li), skill = li.getAttribute("data-skill"), name = skill || li.getAttribute("data-tool");
+        btn.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
+        btn.addEventListener("click", function (e) {
+          var open = !li.classList.contains("open") || !!li._hover; li._pinned = open; li._hover = false;
+          closeOthers(li); set(li, open);
+          if (!open || seen[sel + name]) return; // once per card; hover previews are never reported
+          seen[sel + name] = true;
+          emit(li, "is:examplecard", { kind: skill ? "skill" : "tool", name: name, position: i + 1, interaction: e.detail === 0 ? "keyboard" : pointer === "touch" ? "tap" : "click" });
+        });
+        if (hoverable) {
+          li.addEventListener("mouseenter", function () { if (!li.classList.contains("open")) { closeOthers(li); li._hover = true; set(li, true); } });
+          li.addEventListener("mouseleave", function () { if (li._hover && !li._pinned) set(li, false); li._hover = false; });
+        }
+      });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeOthers(null); });
+    document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".xc"))) closeOthers(null); });
+  })();
+
   /* ---------- Domains and tools ---------- */
   (function domains() {
     var grid = $("#dom-grid"); if (!grid) return;
@@ -314,7 +341,7 @@
 
   /* ---------- Scroll reveal (content stays visible if anything fails) ---------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var rv = $$(".section-head, .bd, .dom, .story li, .dtw, .comp-chips li, .world, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
+    var rv = $$(".section-head, .bd, .dom, .scat, .tool, .story li, .dtw, .comp, .comp-more, .world, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (n, i) { if (n.getBoundingClientRect().top < window.innerHeight) return; n.classList.add("rv"); n.style.transitionDelay = (i % 4) * 70 + "ms"; rio.observe(n); });
     window.addEventListener("scroll", function () { rv.forEach(function (n) { if (!n.classList.contains("in") && n.getBoundingClientRect().top < window.innerHeight * 1.1) n.classList.add("in"); }); }, { passive: true });

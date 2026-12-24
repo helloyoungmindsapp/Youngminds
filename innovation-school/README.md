@@ -215,3 +215,11 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
   - White text on `#ef3a5d` is 3.86:1, below WCAG AA (4.5:1) for normal-size text.
   - The original logo file (`innovation-school-logo.svg`, not used on the page) is untouched.
 - **Removed**: `v13-innofest.svg`, `v14-world.svg`.
+
+## Funnel restructure (24 Dec 2026)
+- **Page order:** hero + video + highlights → trust strip → example project → photos → journey + stage → skills → domains → tools → Design Thinking → opportunities → philosophy → mentoring + learning platform + kit → leadership → fees → demo → FAQ → final contact → footer.
+- **Trust strip:** YoungMinds.app-wide figures, the same as the proof strip in `/youngpreneur/index.html`. Change both together. Never present them as Innovation School figures.
+- **Tools and opportunities:** the 12 opportunity cards are informational, not partnerships.
+- **Header:** "Skills" shows only in the collapsed menu, because eight links do not fit the bar.
+- **Analytics:** new `section_id` values `trust_indicators`, `skills`, `tools` and `learning_platform` on the existing `is_section_view` event. Existing IDs and names are unchanged, but `section_order` is the page position, so its values change from this release. Report by `section_name`. No GTM or GA4 change is needed.
+- **Skills and tools cards:** hover previews an example; click, tap or Enter pins it; one card opens at a time and Esc closes it. Both faces share one grid cell, so card size never changes. Events: `is_skill_card_open`, `is_tool_card_open` (once per card, never on hover).
