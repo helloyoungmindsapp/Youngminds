@@ -11,7 +11,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var mq = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
   var reduceMotion = mq("(prefers-reduced-motion: reduce)").matches;
-  var preview = !!C.showContentPlaceholders || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function emit(target, name, detail) { (target || document).dispatchEvent(new CustomEvent(name, { detail: detail || {}, bubbles: true })); }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -89,7 +88,7 @@
     var fig = $("#hero-video"); if (!fig) return;
     var frame = $(".hv-frame", fig), ev = C.explainerVideo || {}, cap = $("#hv-cap");
     if (ev.title && cap) cap.textContent = ev.title;
-    if (!ev.src) { if (preview) $(".hv-ph", fig).hidden = false; return; }
+    if (!ev.src) return; // poster illustration only
     var poster = $(".hv-poster", fig);
     if (ev.poster) poster.src = ev.poster;
     var btn = el("button", "hv-play"); btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + (ev.title || "How Innovation School works"));
@@ -138,9 +137,10 @@
     var geo = {}, mode = "board", current = -1, lastX = null, ticking = false, lastY = -1, bobT = null;
     var seenPhase = {}, started = false, completed = false;
     /* The student trails the scroll slightly. "earned" is how far the visitor has scrolled with the journey on screen,
-       so a brisk scroller still counts when she catches up; jumping past it with a page link does not. */
-    var earned = 0, hop = 0;
-    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) hop = Date.now() + 1500; });
+       so a brisk scroller still counts when she catches up; jumping past it with a page link does not.
+       "walked" is true once an earlier milestone has been reached by scrolling (reset by a page link). */
+    var earned = 0, hop = 0, walked = false, last = stops.length - 1;
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) { hop = Date.now() + 1500; walked = false; } });
 
     function onScreen() { var r = section.getBoundingClientRect(), vh = window.innerHeight || 800; return r.bottom > vh * 0.25 && r.top < vh * 0.75; }
     function setActive(i) {
@@ -150,30 +150,70 @@
       boardEl.classList.toggle("done", i === stops.length - 1); // at the final stop the finale illustration takes over
       var ph = i >= 0 ? stops[i].getAttribute("data-phase") : "start";
       section.setAttribute("data-now", ph);
+      if (i === last) { finish(); return; }
       if (i < 0 || !(onScreen() || cur <= earned)) return;
+      if (Date.now() > hop) walked = true;
       if (!started) { started = true; emit(boardEl, "is:journeystart", { mode: mode }); }
       if (!seenPhase[ph]) { seenPhase[ph] = true; emit(boardEl, "is:phaseview", { phase: ph, mode: mode }); }
-      if (i === stops.length - 1 && !completed) { completed = true; emit(boardEl, "is:journeycomplete", { mode: mode }); }
+    }
+    /* Completion counts only when the visitor walked here and the final milestone is really in view below the header */
+    function finish() {
+      if (completed || current !== last || !walked || Date.now() < hop || !geo.box) return;
+      var b = geo.box[last], y = window.pageYOffset, seen = Math.min(b.bottom, y + geo.low) - Math.max(b.top, y + geo.head);
+      if (seen < Math.min(b.bottom - b.top, geo.low - geo.head) * 0.8) return;
+      completed = true;
+      if (!seenPhase.showcase) { seenPhase.showcase = true; emit(boardEl, "is:phaseview", { phase: "showcase", mode: mode }); }
+      emit(boardEl, "is:journeycomplete", { mode: mode });
     }
     function bob() { if (reduceMotion || !walker) return; walker.classList.add("bob"); clearTimeout(bobT); bobT = setTimeout(function () { walker.classList.remove("bob"); }, 260); }
 
+    /* Where a milestone (picture, label and dot) sits on the page, without its scale effect */
+    function boxOf(s) {
+      var btn = $(".st-btn", s), vig = $(".st-vig", s), y = absTop(s), a = [[vig.offsetTop, vig.offsetHeight]];
+      [".st-label", ".st-dot"].forEach(function (q) { var n = $(q, btn); a.push([btn.offsetTop + n.offsetTop, n.offsetHeight]); });
+      return { top: y + Math.min.apply(null, a.map(function (r) { return r[0]; })), bottom: y + Math.max.apply(null, a.map(function (r) { return r[0] + r[1]; })) };
+    }
+    /* Pace: a list of [scroll position, progress] points, worked out from where the milestones really are.
+       Each one is reached while it is in view between the sticky header and the phone booking bar. The final one is reached as close to the middle
+       of the visible screen as possible, and before the next section's heading comes into view.
+       Nothing here depends on what follows the journey except that heading's position.                              */
+    var keys = [], TRAIL = 110, TRAIL_UP = 40; // (less on short screens) the student is never more than this many pixels of scrolling behind (down / up)
+    function plan() {
+      var next = section.nextElementSibling, nextText = next ? absTop(next) + (parseFloat(getComputedStyle(next).paddingTop) || 0) : Infinity;
+      var fin = geo.box[last], mid = (geo.head + geo.low) / 2;
+      var end = Math.min((fin.top + fin.bottom) / 2 - mid, nextText - geo.low - TRAIL - 10);
+      keys = [];
+      if (mode === "board") {
+        var low = 0; while (low < last && stops[low].style.getPropertyValue("--y") === stops[0].style.getPropertyValue("--y")) low++; // first stop of the lower row
+        var a = geo.box[0].bottom + 8 - geo.low, b = Math.max(geo.box[low].bottom + 8 - geo.low, a + 140);
+        keys.push([a - 60, 0], [a, stopLen[0] / total], [b, stopLen[low] / total], [Math.max(end, b + 120), 1]);
+      } else {
+        var v = geo.stopMid.map(function (m) { return (m - geo.listTop) / geo.listH; });
+        var f0 = 0.55, f1 = Math.max(f0 - 0.1, (geo.stopMid[last] - end) / geo.vh); // the reading line slides from 55% of the screen to where the final stop is met
+        geo.stopMid.forEach(function (m, i) { keys.push([m - (f0 + (f1 - f0) * i / last) * geo.vh, v[i]]); });
+        keys.unshift([keys[0][0] - v[0] * geo.listH, 0]);
+        keys.push([keys[keys.length - 1][0] + (1 - v[last]) * geo.listH, 1]);
+      }
+    }
+    function between(n, from, to) { // read the points in either direction: scroll -> progress (0, 1) or progress -> scroll (1, 0)
+      if (n <= keys[0][from]) return keys[0][to];
+      for (var i = 1; i < keys.length; i++) if (n <= keys[i][from]) { var p = keys[i - 1], q = keys[i]; return p[to] + (q[to] - p[to]) * (n - p[from]) / ((q[from] - p[from]) || 1); }
+      return keys[keys.length - 1][to];
+    }
     function measure() {
       mode = desktop.matches ? "board" : "path";
-      geo.vh = window.innerHeight; geo.top = absTop(boardEl); geo.h = boardEl.offsetHeight || 1;
+      geo.vh = window.innerHeight; geo.head = header ? header.offsetHeight : 0; geo.low = geo.vh - ($("#sticky-cta") ? $("#sticky-cta").offsetHeight : 0); geo.top = absTop(boardEl); geo.h = boardEl.offsetHeight || 1;
       if (mode === "path") {
         geo.listTop = absTop(list); geo.listH = list.offsetHeight || 1;
         geo.stopMid = stops.map(function (s) { return absTop(s) + s.offsetHeight / 2; });
       }
-      current = -1; cur = null; update();
+      TRAIL = Math.min(110, geo.vh * 0.12); TRAIL_UP = Math.min(40, geo.vh * 0.05);
+      geo.box = stops.map(boxOf); plan();
+      current = -2; cur = null; update(); // -2: always redraw, even when no milestone is reached yet
     }
-    /* Pace: the walk spans the board's height plus ~45% of a screen (medium speed), and the student
-       follows the scroll with easing (no jumps); she never moves unless the visitor scrolls.        */
-    var SPAN = 0.45, START = 0.85, cur = null, goal = 0, easing = false;
-    function target() {
-      var y = window.pageYOffset; lastY = y;
-      if (mode === "board") return clamp01((y + geo.vh * START - geo.top) / (geo.h + geo.vh * SPAN));
-      return clamp01((y + geo.vh * 0.55 - geo.listTop) / geo.listH);
-    }
+    /* The student follows the scroll with easing (no jumps); she never moves unless the visitor scrolls. */
+    var cur = null, goal = 0, easing = false, lastT = 0;
+    function target(y) { return clamp01(between(y, 0, 1)); }
     function render(v) {
       if (mode === "board") {
         var len = v * total, pt = road.getPointAtLength(len);
@@ -185,7 +225,7 @@
         setActive(k);
       } else {
         var line = geo.listTop + v * geo.listH, k2 = -1;
-        geo.stopMid.forEach(function (m, j) { if (m <= line) k2 = j; });
+        geo.stopMid.forEach(function (m, j) { if (m <= line + 1) k2 = j; });
         setActive(k2);
         list.style.setProperty("--vfill", (v * 100) + "%");
         walker.style.top = (geo.listTop - geo.top + v * geo.listH) + "px";
@@ -197,18 +237,23 @@
       setTimeout(run, 34);
     }
     function step() {
-      var d = goal - cur;
-      if (Math.abs(d) < 0.0006) { cur = goal; render(cur); easing = false; return; }
-      cur += d * 0.11; render(cur); bob();
+      var now = Date.now(), k = Math.min(6, Math.max(0.5, (now - lastT) / 16.7)), d = goal - cur; lastT = now;
+      var move = Math.max(Math.abs(d) * (1 - Math.pow(0.89, k)), 0.004 * k); // a steady minimum pace, so the last steps are not slow
+      if (Math.abs(d) <= move) { cur = goal; render(cur); finish(); easing = false; return; }
+      cur += d > 0 ? move : -move; render(cur); finish(); bob();
       nextFrame(step);
     }
     function update() {
       ticking = false;
-      if (reduceMotion) { setActive(stops.length - 1); return; }
-      goal = target();
+      var y = lastY = window.pageYOffset;
+      if (reduceMotion) { setActive(last); return; }
+      goal = target(y);
       if (onScreen() && Date.now() > hop) earned = Math.max(earned, goal);
       if (cur === null || !window.requestAnimationFrame) { cur = goal; render(cur); return; }
-      if (!easing) { easing = true; nextFrame(step); }
+      var kept = Math.min(Math.max(cur, target(y - TRAIL)), target(y + TRAIL_UP)); // fast scrolling: keep her close
+      if (kept !== cur && Date.now() > hop) { cur = kept; render(cur); } // not while a page link is jumping past
+      finish();
+      if (!easing) { easing = true; lastT = Date.now(); nextFrame(step); }
     }
     function onScroll() {
       if (ticking) return; ticking = true;
@@ -220,9 +265,7 @@
     stops.forEach(function (s, i) {
       $(".st-btn", s).addEventListener("click", function () {
         emit(boardEl, "is:milestone", { milestone: $(".st-label b", s).textContent, phase: s.getAttribute("data-phase"), index: i + 1 });
-        var to;
-        if (mode === "board") to = (stopLen[i] / total) * (geo.h + geo.vh * SPAN) - geo.vh * START + geo.top + 2;
-        else to = geo.stopMid[i] - geo.vh * 0.55 + 2;
+        var to = between(mode === "board" ? stopLen[i] / total : (geo.stopMid[i] - geo.listTop) / geo.listH, 1, 0) + 2;
         window.scrollTo({ top: Math.max(0, to), behavior: reduceMotion ? "auto" : "smooth" });
       });
     });

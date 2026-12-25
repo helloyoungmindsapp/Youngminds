@@ -7,10 +7,6 @@
    YoungMinds has not confirmed. "CONFIRM" items are listed in README.md.
    ===================================================================== */
 window.IS_CONFIG = {
-  /* true = show clearly labelled "content needed" slots on the LIVE site.
-     Local previews (localhost / 127.0.0.1) always show them. Keep false.   */
-  showContentPlaceholders: false,
-
   /* ---------------- DEMO PRICE (one place, used everywhere) ----------------
      Every element with data-demo-price on the page shows this value, and the
      WhatsApp booking message uses it. The same text is written in index.html
@@ -53,7 +49,7 @@ window.IS_CONFIG = {
 
   /* ---------------- HERO: EXPLAINER VIDEO ----------------
      ASSET REQUIRED. Until src is set, the hero shows the poster illustration
-     (labelled "Explainer video placeholder" on local previews only).
+     on its own (no play button, no placeholder text).
        src      "assets/hero/innovation-school-explainer.mp4" (H.264, ≤ 20 MB, 1–3 min)
        poster   "assets/hero/innovation-school-explainer.webp" (16:9 frame)
        captions optional .vtt subtitles

@@ -43,7 +43,7 @@ Brand statement band, positioning block, grade explorer ("What They Build"), the
 
 | Slot | Now | Needed |
 |---|---|---|
-| Explainer video (`config.explainerVideo`) | Poster illustration; "placeholder" label on local previews only | Real programme explainer (MP4, 16:9, 1–3 min, + poster, optional captions) |
+| Explainer video (`config.explainerVideo`) | Poster illustration only | Real programme explainer (MP4, 16:9, 1–3 min, + poster, optional captions) |
 | Journey / beacon / DT illustrations | Original SVGs (replaceable by file name) | Optional approved artwork, or real photos of the Quiet Status Beacon build |
 | Hardware kit (`config.kit.photo`) | Illustration of the Grade 8 kit | Real top-down kit photo (4:3), then adjust hotspot x / y |
 | Competition logos | Typographic badges | Official logos, only with each organiser's permission |
@@ -220,8 +220,16 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Page order:** hero + video + highlights → trust strip → example project → photos → journey → skills → domains with the tools strip → Design Thinking → opportunities → philosophy → mentoring + learning platform + kit → leadership → fees → demo → FAQ → final contact → footer.
 - **Trust strip:** YoungMinds.app-wide figures, the same as the proof strip in `/youngpreneur/index.html`. Change both together. Never present them as Innovation School figures.
 - **Tools and opportunities:** the 12 opportunity cards are informational, not partnerships.
+- **Journey pace (replaces the earlier pace notes):** `plan()` in `app.js` works out the scroll points from the milestones' real positions, the sticky header and the phone booking bar, so the final stage is reached in view before the Skills heading. `is_journey_complete` fires only when the visitor scrolled or tapped there and the final stage is at least 80 % visible.
 - **Header:** five links on every screen size: What They Learn (`#skills`; stays highlighted through `#domains` and `#learn`), Opportunities, Mentoring & Kit, Fees, FAQs. The project and journey sections keep their ids but have no header link.
 - **Analytics:** new `section_id` values `trust_indicators`, `skills`, `tools` and `learning_platform` on the existing `is_section_view` event. Existing IDs and names are unchanged, but `section_order` is the page position, so its values change from this release. Report by `section_name`. No GTM or GA4 change is needed.
 - **Skills accordion:** illustration on the left, four categories on the right. Thinking is open on load; one opens at a time and the illustration follows it. Every category opens to the same height, so the page never moves. Event: `is_skill_card_open` (once per category, only when the visitor opens it).
 - **Tools strip:** six original logos inside `#domains`, not interactive. It keeps `id="tools"`, so old links and the `tools` section view still work.
 - **Removed:** the "Innovations over demonstrations" stage block and its `is_world_stage_view` event. Its artwork (`v14-innovation-stage.svg`) is kept but not used.
+
+## White header and hero (25 December 2026)
+
+- **Header and hero are white**; the sections below keep their colours. Hero order: eyebrow, grade and duration tags, headline, support line, video, caption, buttons, highlights. A pale coral ring sits behind the top-right corner (CSS only). This replaces the earlier blue two-column hero notes above.
+- **Logo:** the header uses `assets/brand/innovation-school-logo-light-bg.svg` (black, coral, yellow). The original logo files are unchanged.
+- **Explainer video:** set `explainerVideo.src` in `config.js`; the player appears in the same frame with no layout change. Until then only the illustration shows, and the "placeholder" label (and its `showContentPlaceholders` switch) no longer exists.
+- **Navigation:** hover and active links show a coral bar under dark text, because coral text that small is hard to read on white.
