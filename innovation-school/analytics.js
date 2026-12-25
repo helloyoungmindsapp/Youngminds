@@ -16,7 +16,7 @@
    Events (all carry page_name="innovation_school" + page_path; GTM sends every is_* event except
    is_page_view to GA4, only on /innovation-school/):
      CONVERSION INTENT (a click is interest, never a booking):
-     is_demo_cta_click               any ₹199 demo button (cta_location, cta_text, destination_url)
+     is_demo_cta_click               any demo booking button (cta_location, cta_text, destination_url)
      is_whatsapp_enrolment_click     any WhatsApp contact / enrolment link (cta_location, cta_text, destination_url)
      NOT SENT (cannot be verified from this page):
        is_demo_form_submit           booking happens in WhatsApp / an external page; send it from the booking system

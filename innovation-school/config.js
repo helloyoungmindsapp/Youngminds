@@ -7,27 +7,21 @@
    YoungMinds has not confirmed. "CONFIRM" items are listed in README.md.
    ===================================================================== */
 window.IS_CONFIG = {
-  /* ---------------- DEMO PRICE (one place, used everywhere) ----------------
-     Every element with data-demo-price on the page shows this value, and the
-     WhatsApp booking message uses it. The same text is written in index.html
-     so the page reads correctly without JavaScript; if the price changes,
-     update it here AND search index.html for the old value (meta description,
-     Open Graph text) — see README.md → "Changing the demo price".           */
+  /* ---------------- DEMO SESSION ----------------
+     The page does not show a demo price. These facts match the demo section in index.html. */
   demo: {
-    price: "₹199",
     durationMinutes: 60,
     format: "Live online",
-    language: "Malayalam",
   },
 
-  /* ---------------- PATH 1: ₹199 DEMO BOOKING (primary CTA) ----------------
+  /* ---------------- PATH 1: DEMO BOOKING (primary CTA) ----------------
      bookingUrl: paste the final booking page (Wise.live, payment page, form)
      here and EVERY [data-book] button switches to it. Empty = WhatsApp chat
      with the booking message below. Never use the YoungPreneurAi booking link.  */
   bookingUrl: "",
   bookingOpensInNewTab: true,
   bookingWhatsappMessage:
-    "Hi YoungMinds! I'd like to book the {price} Innovation School demo session.\n\n" +
+    "Hi YoungMinds! I'd like to book the Innovation School demo session.\n\n" +
     "Child's grade:\n" +
     "Preferred day/time:",
 

@@ -17,16 +17,12 @@
   function absTop(n) { return n.getBoundingClientRect().top + window.pageYOffset; }
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
 
-  /* ---------- One demo price, everywhere ---------- */
-  var price = (C.demo && C.demo.price) || "₹199";
-  $$("[data-demo-price]").forEach(function (n) { n.textContent = price; });
-
   /* ---------- Two conversion paths ----------
-     [data-book] → the ₹199 demo booking destination (config.bookingUrl, else WhatsApp with the booking message)
+     [data-book] → the demo booking destination (config.bookingUrl, else WhatsApp with the booking message)
      [data-wa]   → WhatsApp contact with the general enquiry message (never the booking form)          */
   var contact = C.contact || {};
   function waLink(msg) { return "https://wa.me/" + (contact.whatsappNumber || "919496040431") + (msg ? "?text=" + encodeURIComponent(msg) : ""); }
-  var bookUrl = C.bookingUrl || waLink((C.bookingWhatsappMessage || "").replace("{price}", price));
+  var bookUrl = C.bookingUrl || waLink(C.bookingWhatsappMessage || "");
   var newTab = !C.bookingUrl || C.bookingOpensInNewTab !== false;
   $$("a[data-book]").forEach(function (a) { a.href = bookUrl; if (newTab) { a.target = "_blank"; a.rel = "noopener"; } else a.removeAttribute("target"); });
   $$("a[data-wa]").forEach(function (a) {

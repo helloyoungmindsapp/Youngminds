@@ -5,9 +5,9 @@ Nothing outside this folder is changed except one entry in `/sitemap.xml`.
 
 | File | What it is |
 |---|---|
-| `index.html` | 15 parts: header, hero (explainer video), highlight badges, illustrated journey, domains & tools, Quiet Status Beacon story, Design Thinking wheel, competitions + InnoFest, mentoring + hardware kit, proof, ₹199 demo, fees, FAQ, final contact, footer |
+| `index.html` | 15 parts: header, hero (explainer video), highlight badges, illustrated journey, domains & tools, Quiet Status Beacon story, Design Thinking wheel, competitions + InnoFest, mentoring + hardware kit, proof, demo, fees, FAQ, final contact, footer |
 | `styles.css` | YoungMinds foundations (Gabarito, 1200px container, ink borders + offset shadows, shared FAQ / consent / sticky CTA) with the Innovation School identity: blue `#3C52D6` foundation, yellow `#FED700` accent, coral `#F93F51` identity (`#D3283A` for white-text buttons, `#C21B2E` coral text), off-white `#FAFAF7`, charcoal `#171717`, soft yellow / blue / coral / mint backgrounds |
-| `config.js` | **Everything to configure**: demo price, booking URL, WhatsApp messages, explainer video, domains, Design Thinking copy, kit inventory + hotspots, proof content, Terms URL, GTM |
+| `config.js` | **Everything to configure**: booking URL, WhatsApp messages, explainer video, domains, Design Thinking copy, kit inventory + hotspots, proof content, Terms URL, GTM |
 | `app.js` | Price + CTA wiring, journey board, domains, Design Thinking wheel, kit hotspots, proof cards, menu, sticky CTA, reveals |
 | `analytics.js` | Consent-first GTM loader (same as the other pages) + events |
 | `assets/brand/` | `innovation-school-logo.svg` (original, untouched) and `innovation-school-logo-web.svg` (transparent copy: the two full-canvas background paths removed, viewBox trimmed to the wordmark; glyphs and colours unchanged) |
@@ -20,13 +20,13 @@ Nothing outside this folder is changed except one entry in `/sitemap.xml`.
 
 | Path | Buttons | Destination now | Event |
 |---|---|---|---|
-| **Book a ₹199 demo** (primary) | header, hero, demo section, final section, mobile sticky bar (`data-book`) | WhatsApp +91 94960 40431 with *"Hi YoungMinds! I'd like to book the ₹199 Innovation School demo session. Child's grade: … Preferred day/time: …"* — or `config.bookingUrl` once a booking page exists | `demo_cta_clicked` |
+| **Book a demo** (primary) | header, hero, demo section, final section, mobile sticky bar (`data-book`) | WhatsApp +91 94960 40431 with *"Hi YoungMinds! I'd like to book the Innovation School demo session. Child's grade: … Preferred day/time: …"* — or `config.bookingUrl` once a booking page exists | `demo_cta_clicked` |
 | **Contact us on WhatsApp** (secondary) | final section, footer (`data-wa`) | WhatsApp +91 94960 40431 with *"Hi YoungMinds! I would like to know more about the Innovation School programme for my child."* — never the booking form | `whatsapp_contact_clicked` |
 
 Both are WhatsApp today because no separate Innovation School booking page exists; they open different pre-filled messages and are tracked separately. The YoungPreneurAi Google Form is not used.
 
-### Changing the demo price
-`config.demo.price` updates every `data-demo-price` element, the booking WhatsApp message and the analytics `demo_price` parameter. Also edit the static text in `index.html`'s `<meta name="description">` and `og:description` (crawlers don't run JavaScript), and regenerate the share image (`assets/art-src/build_og.py`).
+### Demo price
+The page does not show a demo price, and must not describe the demo as free. The booking and payment process is unchanged.
 
 ## The journey (signature section)
 
@@ -54,10 +54,10 @@ Brand statement band, positioning block, grade explorer ("What They Build"), the
 ## Content requiring confirmation
 
 1. **WhatsApp number**: the page uses the verified company number 94960 40431; the old proposal PDF printed 94978 40431.
-2. **₹199 demo**: confirm the booking flow charges ₹199. The ₹99 Startup Idea Session is a separate product.
+2. **Demo price**: not shown on the page. The team shares it with parents when they book.
 3. **"10+ projects"**: as instructed; earlier materials said "15+ builds". Confirm per grade.
 4. **1:1 mentoring**: the current Grade 8 curriculum is 1:1, 60 minutes a week; the earlier proposal described cohorts of 10–15. The page shows 1:1 only. Confirm for all grades.
-5. **Programme length and split**: the page avoids week numbers. The Grade 8 plan is 16 Tinkering + 8 Innovation weekly sessions, with InnoFest in Week 24 (and notes a 30-week backbone with flex weeks). Confirm per grade before adding durations.
+5. **Programme length and split**: the page says **1 year (~30 weeks)** and shows no phase lengths. The Grade 8 plan is 16 Tinkering + 8 Innovation weekly sessions with InnoFest in Week 24, plus a 30-week backbone with flex weeks. Confirm per grade how the remaining weeks are used before publishing phase lengths.
 6. **Domains & tools**: shown as examples from the Grade 8 plan (electronics, sensors, robotics, 3D design, block coding + Python, web/apps, IoT, AI/computer vision). Animation, digital design and data science (from the handwritten list) are **not** shown because they're not in the current plan. Confirm the domains for other grades.
 7. **Hardware kit**: hotspots list the Grade 8 kit (curriculum hardware table / invoice). Confirm the kits for Grades 3–7 and 9–12, and any delivery charges.
 8. **Fees**: ₹21,500 (Grades 3–5) and ₹23,000 (Grades 6–9) "per programme", with instalments. Confirm they still apply with 1:1 mentoring. The page says Grades 3–12 on purpose: Grades 10–12 will be served by crash courses planned under Innovation School, so no fee is shown for them until those launch (decided 24 Dec 2026).
@@ -75,7 +75,7 @@ Same consent banner, consent key and GTM container (`GTM-5N65PMRQ`) as the other
 
 | Event | When | Parameters |
 |---|---|---|
-| `is_demo_cta_click` | any ₹199 demo button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `cta_text`, `destination_url` |
+| `is_demo_cta_click` | any demo booking button | `cta_location` (header / hero / demo_section / final / mobile_sticky), `cta_text`, `destination_url` |
 | `is_whatsapp_enrolment_click` | any WhatsApp contact / enrolment link | `cta_location` (fees_enrolment / final_contact / footer), `cta_text`, `destination_url` |
 | `is_section_view` | Hero, Journey, Design Thinking, Beyond Programme, Mentorship, Hardware Kit, Real Learning, Pricing, FAQ (≥ 50 % visible for 1 s, once each) | `section_id`, `section_name`, `section_order` |
 | `is_scroll_depth` | 25 / 50 / 75 / 90 % | `scroll_percentage` |
@@ -150,7 +150,7 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 
 ### Added to "Content requiring confirmation"
 - **Hero claims**: "Your child on an international stage. This is possible. Not someday. Before they turn 18." is aspirational copy from the proposal. Confirm you're comfortable with it (participation and selection are never guaranteed; the competitions section says so).
-- **"24 weeks"** in the eyebrow: confirm for all grades.
+- **Duration** in the hero is now "1 year (~30 weeks)" (see the last section).
 - **Skill India competitions**: confirm which competition(s) are meant (e.g. IndiaSkills) and eligibility for school students.
 - **NASA Space Apps Challenge**: confirm local event participation and age rules.
 - **Competition logos**: add official logos only with the organisers' permission (typographic badges until then).
@@ -233,3 +233,9 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Logo:** the header uses `assets/brand/innovation-school-logo-light-bg.svg` (black, coral, yellow). The original logo files are unchanged.
 - **Explainer video:** set `explainerVideo.src` in `config.js`; the player appears in the same frame with no layout change. Until then only the illustration shows, and the "placeholder" label (and its `showContentPlaceholders` switch) no longer exists.
 - **Navigation:** hover and active links show a coral bar under dark text, because coral text that small is hard to read on white.
+
+## Duration and demo price (25 December 2026)
+
+- **Duration:** the hero badge says "1 year (~30 weeks)". It replaces the 24-week figure in the dated notes above.
+- **Demo price removed** from every button, the demo section, FAQ, WhatsApp message, search and share descriptions, and the share image. `data-demo-price` and `config.demo.price` no longer exist.
+- **Analytics:** event names and IDs are unchanged. The `cta_text` and `faq_question` values follow the visible wording, so report by `cta_location` and `faq_id`.
