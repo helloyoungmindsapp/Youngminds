@@ -83,7 +83,7 @@ window.IS_CONFIG = {
   ],
 
   /* ---------------- HARDWARE KIT ----------------
-     One picture only (parents need one message: the kit is included).
+     One picture only (parents need one message: what a kit looks like).
      photo: ASSET REQUIRED — a real, attractive kit photo (4:3). Until then the
      illustration assets/kit/kit-grade8.svg is shown, captioned as an illustration.  */
   kit: {

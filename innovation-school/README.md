@@ -257,3 +257,10 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 ## File versions (29 December 2026)
 
 - `index.html` loads `styles.css`, `config.js`, `app.js` and `analytics.js` with `?v=…`. **Change the value whenever that file changes**, so returning visitors never get the new page with an old saved stylesheet or script. The value is the first 8 characters of the file's SHA-256.
+
+## Three programmes and kit option (29 December 2026)
+
+- **Fees:** ₹17,500 programme fee for every level, shown with ₹20,000 crossed out. This replaces the fees in the dated notes above.
+- **Kit option:** a checkbox on each card, ticked at first, updates the total. Junior (Grades 3–5) ₹4,500, Senior (Grades 6–8) ₹6,000, Pro a customised kit with its price on request. Prices are in `index.html` (`data-fee`, `data-kit`, the visible text and the FAQ answer).
+- **Wording:** "Hardware kit included" is gone from the kit section, FAQ and search description, because the kit is now optional.
+- **Founder card:** "Founder & CEO, YoungMinds.app".

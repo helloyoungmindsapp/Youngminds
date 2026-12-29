@@ -86,6 +86,18 @@
     v.addEventListener("ended", function () { if (!ended) { ended = true; emit(target, "is:video", { kind: "complete", video_id: id, video_location: loc }); } });
   }
 
+  /* ---------- Fees: kit option updates the total ---------- */
+  $$(".fee").forEach(function (card) {
+    var box = $(".fee-opt input", card); if (!box) return;
+    var fee = +card.getAttribute("data-fee"), kit = +box.getAttribute("data-kit") || 0;
+    var rs = function (n) { return "₹" + n.toLocaleString("en-IN"); };
+    function sync() {
+      $(".ft-label", card).textContent = box.checked ? "Total with kit" : "Total without kit";
+      $(".ft-sum", card).textContent = !box.checked ? rs(fee) : kit ? rs(fee + kit) : rs(fee) + " + kit";
+    }
+    box.addEventListener("change", sync); sync();
+  });
+
   /* ---------- Journey board: the student walks the road with the visitor's scroll ----------
      Desktop (≥ 861px): an illustrated board (1200 × 1130 units). Scrolling moves the walking
        character along the road; the road fills behind her; each milestone's illustration comes

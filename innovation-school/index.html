@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Innovation School | Your Child on an International Stage · Grades 3–12 · YoungMinds.app</title>
-  <meta name="description" content="A hands-on innovation programme where children explore technology, experiment with ideas, build projects and solve real-world problems with 1:1 mentoring. Hardware kit included. Book a demo session." />
+  <meta name="description" content="A hands-on innovation programme where children explore technology, experiment with ideas, build projects and solve real-world problems with 1:1 mentoring. Hardware kit available. Book a demo session." />
   <link rel="canonical" href="https://www.youngminds.app/innovation-school/" />
   <meta name="theme-color" content="#FFFFFF" />
 
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=b40f932f" />
+  <link rel="stylesheet" href="styles.css?v=48e6e199" />
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -400,9 +400,9 @@
             </ul>
           </article>
           <article class="mk-card mk-kit" aria-labelledby="kit-title">
-            <p class="mk-tag">Hardware kit included</p>
+            <p class="mk-tag">Hardware kit</p>
             <h2 id="kit-title">Everything they need to <span class="hl-blue">start building.</span></h2>
-            <p>A hands-on hardware kit is included in the programme — real components to experiment, build and explore.</p>
+            <p>Add a hands-on hardware kit to the programme — real components to experiment, build and explore.</p>
             <figure class="kit-img">
               <img id="kit-img" src="assets/kit/kit-simple.svg" width="560" height="300" loading="lazy" alt="Illustration of an open hardware kit box with a microcontroller board, breadboard, LEDs, a sensor, a motor and a small robot chassis" />
               <figcaption id="kit-cap">Illustration · matched to each grade</figcaption>
@@ -422,7 +422,7 @@
           <div class="leader-copy">
             <p class="leader-eyebrow">The person behind Innovation School</p>
             <h2 id="leader-title">Mubassir MK</h2>
-            <p class="leader-roles"><span>Co-founder, YoungMinds.app</span><span>Certified Regional Mentor of Change, AIM · NITI Aayog</span></p>
+            <p class="leader-roles"><span>Founder &amp; CEO, YoungMinds.app</span><span>Certified Regional Mentor of Change, AIM · NITI Aayog</span></p>
             <blockquote class="leader-quote">“Ten years inside real schools and government innovation programs. I kept seeing the same thing — curious children with nowhere to put that curiosity. YoungMinds is what I kept wishing existed.”</blockquote>
             <p class="leader-note">Leads the vision and programme design of Innovation School.</p>
           </div>
@@ -436,29 +436,42 @@
         <header class="section-head centered">
           <p class="eyebrow">Programme fees</p>
           <h2 id="fees-title">One fee for the full programme.</h2>
-          <p>Grades 3–12 · 1 year (~30 weeks). Instalments available.</p>
+          <p>Grades 3–12 · 1 year (~30 weeks). EMI / instalments available.</p>
         </header>
+        <!-- Kit option: app.js updates the total. Kit prices are in data-kit; Pro has no fixed kit price. -->
         <div class="fee-grid">
-          <article class="fee fee-jr">
+          <article class="fee fee-jr" data-fee="17500">
             <div class="fee-body">
               <span class="fee-tag">Grades 3–5</span>
-              <span class="fee-name">Innovation School Junior</span>
-              <span class="fee-kit"><span class="fk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9h12v10H6zM9 9V6h6v3M9 13h2M13 13h2M9 16h6"/></svg></span>Hardware kit included</span>
-              <span class="fee-price">₹21,500</span>
-              <span class="fee-sub">per programme</span>
+              <h3 class="fee-name">Innovation School Junior</h3>
+              <p class="fee-label">Programme fee</p>
+              <p class="fee-price"><span class="sr-only">Was </span><s>₹20,000</s><span class="sr-only">, now </span> <b>₹17,500</b></p>
+              <label class="fee-opt"><input type="checkbox" autocomplete="off" checked data-kit="4500" /><span class="fo-box" aria-hidden="true"></span><span class="fo-name">Hardware kit</span><span class="fo-price">+ ₹4,500</span></label>
+              <p class="fee-total"><span class="ft-label">Total with kit</span><output class="ft-sum">₹22,000</output></p>
             </div>
           </article>
-          <article class="fee fee-sr">
+          <article class="fee fee-sr" data-fee="17500">
             <div class="fee-body">
-              <span class="fee-tag">Grades 6–9</span>
-              <span class="fee-name">Innovation School Senior</span>
-              <span class="fee-kit"><span class="fk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9h12v10H6zM9 9V6h6v3M9 13h2M13 13h2M9 16h6"/></svg></span>Hardware kit included</span>
-              <span class="fee-price">₹23,000</span>
-              <span class="fee-sub">per programme</span>
+              <span class="fee-tag">Grades 6–8</span>
+              <h3 class="fee-name">Innovation School Senior</h3>
+              <p class="fee-label">Programme fee</p>
+              <p class="fee-price"><span class="sr-only">Was </span><s>₹20,000</s><span class="sr-only">, now </span> <b>₹17,500</b></p>
+              <label class="fee-opt"><input type="checkbox" autocomplete="off" checked data-kit="6000" /><span class="fo-box" aria-hidden="true"></span><span class="fo-name">Hardware kit</span><span class="fo-price">+ ₹6,000</span></label>
+              <p class="fee-total"><span class="ft-label">Total with kit</span><output class="ft-sum">₹23,500</output></p>
             </div>
           </article>
-          <ul class="fee-incl" aria-label="Included in both">
-            <li>Weekly 1:1 live mentoring</li><li>Hardware kit</li><li>Tinkering + Innovation phases</li><li>Project portfolio</li><li>Competition guidance</li><li>Innovation showcase</li>
+          <article class="fee fee-pro" data-fee="17500">
+            <div class="fee-body">
+              <span class="fee-tag">Grades 9–12</span>
+              <h3 class="fee-name">Innovation School Pro</h3>
+              <p class="fee-label">Programme fee</p>
+              <p class="fee-price"><span class="sr-only">Was </span><s>₹20,000</s><span class="sr-only">, now </span> <b>₹17,500</b></p>
+              <label class="fee-opt"><input type="checkbox" autocomplete="off" checked /><span class="fo-box" aria-hidden="true"></span><span class="fo-name">Customised kit</span><span class="fo-price">Price on request</span></label>
+              <p class="fee-total"><span class="ft-label">Total with kit</span><output class="ft-sum">₹17,500 + kit</output></p>
+            </div>
+          </article>
+          <ul class="fee-incl" aria-label="Included in every programme">
+            <li>Weekly 1:1 live mentoring</li><li>Tinkering + Innovation phases</li><li>Project portfolio</li><li>Competition guidance</li><li>Innovation showcase</li>
           </ul>
         </div>
         <div class="fee-help">
@@ -498,7 +511,7 @@
           <details class="faq-item" data-faq="school_studies"><summary>Will this affect school studies?</summary>
             <div class="faq-body"><p>It runs alongside school: one weekly session plus a short hands-on mission between sessions. Ask us during the demo how much time suits your child's grade.</p></div></details>
           <details class="faq-item" data-faq="hardware_included"><summary>Is the hardware kit included?</summary>
-            <div class="faq-body"><p>Yes. The kit your child needs for their projects is included in the programme fee, and it is matched to their grade.</p></div></details>
+            <div class="faq-body"><p>The kit is priced separately, so you can add it or leave it out: ₹4,500 for Junior and ₹6,000 for Senior. Pro has a customised kit; ask us for its price.</p></div></details>
           <details class="faq-item" data-faq="screen_time"><summary>Is this more screen time?</summary>
             <div class="faq-body"><p>It's making, not scrolling. Much of the work is with physical components, and the Innovation phase includes talking to real people and testing in real places.</p></div></details>
           <details class="faq-item" data-faq="no_interests_yet"><summary>What if my child doesn't know what they're interested in?</summary>
@@ -510,7 +523,7 @@
           <details class="faq-item" data-faq="demo_session"><summary>What happens in the demo?</summary>
             <div class="faq-body"><p>A live 60-minute session with a mentor, in Malayalam. Your child takes on a small challenge and builds something, so you can see the approach before deciding. No sales pressure.</p></div></details>
           <details class="faq-item" data-faq="instalments"><summary>Are instalments available?</summary>
-            <div class="faq-body"><p>Yes. Ask us about instalment options when you book the demo or message us on WhatsApp.</p></div></details>
+            <div class="faq-body"><p>Yes. Ask us about EMI and instalment options when you book the demo or message us on WhatsApp.</p></div></details>
         </div>
       </div>
     </section>
@@ -568,8 +581,8 @@
     </div>
   </div>
 
-  <script src="config.js?v=3c7cb8e8"></script>
-  <script src="app.js?v=a2661d27" defer></script>
+  <script src="config.js?v=e59c65bf"></script>
+  <script src="app.js?v=24c6af24" defer></script>
   <script src="analytics.js?v=23558374" defer></script>
 </body>
 </html>
