@@ -54,31 +54,6 @@
     navLinks.forEach(function (a) { ids(a).forEach(function (id) { var t = document.getElementById(id); if (t) nio.observe(t); }); });
   }
 
-  /* ---------- Highlight badges: tap / click toggles, hover previews on mouse devices, Esc closes ---------- */
-  (function badges() {
-    var list = $("#badges"); if (!list) return;
-    var items = $$(".bd", list), hoverable = mq("(hover: hover) and (pointer: fine)").matches, seen = {};
-    function set(li, open, how) {
-      li.classList.toggle("open", open);
-      $(".bd-btn", li).setAttribute("aria-expanded", String(open));
-      if (open && how && !seen[li.getAttribute("data-highlight")]) { seen[li.getAttribute("data-highlight")] = true; emit(list, "is:highlight", { highlight: li.getAttribute("data-highlight"), interaction: how }); }
-    }
-    items.forEach(function (li) {
-      var btn = $(".bd-btn", li);
-      btn.addEventListener("click", function () {
-        var open = !li.classList.contains("open") || li._hover; li._pinned = open; li._hover = false;
-        items.forEach(function (o) { if (o !== li) { o._pinned = false; set(o, false); } });
-        set(li, open, "tap");
-      });
-      if (hoverable) {
-        li.addEventListener("mouseenter", function () { if (!li.classList.contains("open")) { li._hover = true; set(li, true, "hover"); } });
-        li.addEventListener("mouseleave", function () { if (li._hover && !li._pinned) set(li, false); li._hover = false; });
-      }
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") items.forEach(function (o) { o._pinned = false; set(o, false); }); });
-    document.addEventListener("click", function (e) { if (!list.contains(e.target)) items.forEach(function (o) { o._pinned = false; set(o, false); }); });
-  })();
-
   /* ---------- Hero: explainer video (click to play, controls, no autoplay) ---------- */
   (function hero() {
     var fig = $("#hero-video"); if (!fig) return;
@@ -95,9 +70,9 @@
       v.src = ev.src; v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
       v.setAttribute("data-video-id", "explainer"); v.setAttribute("data-video-location", "hero");
       if (ev.poster) v.poster = ev.poster;
-      if (ev.captions) { var tr = document.createElement("track"); tr.kind = "captions"; tr.src = ev.captions; tr.srclang = "en"; tr.label = "English"; v.appendChild(tr); }
+      (ev.tracks || []).forEach(function (t) { var tr = document.createElement("track"); tr.kind = t.kind; tr.src = t.src; tr.srclang = "en-GB"; tr.label = t.label; v.appendChild(tr); });
       bindVideo(v, fig, "explainer", "hero");
-      poster.remove(); btn.replaceWith(v); v.play().catch(function () {});
+      poster.remove(); btn.replaceWith(v); v.focus({ preventScroll: true }); v.play().catch(function () {});
     });
   })();
 
@@ -390,7 +365,7 @@
 
   /* ---------- Scroll reveal (content stays visible if anything fails) ---------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var rv = $$(".section-head, .bd, .dom, .sk, .tool-strip, .story li, .dtw, .comp, .comp-more, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
+    var rv = $$(".section-head, .oc, .dom, .sk, .tool-strip, .story li, .dtw, .comp, .comp-more, .mk-card, .field, .demo-panel, .fee, .fee-incl, .faq-item, .final-panel");
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (n, i) { if (n.getBoundingClientRect().top < window.innerHeight) return; n.classList.add("rv"); n.style.transitionDelay = (i % 4) * 70 + "ms"; rio.observe(n); });
     window.addEventListener("scroll", function () { rv.forEach(function (n) { if (!n.classList.contains("in") && n.getBoundingClientRect().top < window.innerHeight * 1.1) n.classList.add("in"); }); }, { passive: true });

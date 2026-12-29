@@ -43,7 +43,6 @@ Brand statement band, positioning block, grade explorer ("What They Build"), the
 
 | Slot | Now | Needed |
 |---|---|---|
-| Explainer video (`config.explainerVideo`) | Poster illustration only | Real programme explainer (MP4, 16:9, 1–3 min, + poster, optional captions) |
 | Journey / beacon / DT illustrations | Original SVGs (replaceable by file name) | Optional approved artwork, or real photos of the Quiet Status Beacon build |
 | Hardware kit (`config.kit.photo`) | Illustration of the Grade 8 kit | Real top-down kit photo (4:3), then adjust hotspot x / y |
 | Competition logos | Typographic badges | Official logos, only with each organiser's permission |
@@ -239,3 +238,17 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Duration:** the hero badge says "1 year (~30 weeks)". It replaces the 24-week figure in the dated notes above.
 - **Demo price removed** from every button, the demo section, FAQ, WhatsApp message, search and share descriptions, and the share image. `data-demo-price` and `config.demo.price` no longer exist.
 - **Analytics:** event names and IDs are unchanged. The `cta_text` and `faq_question` values follow the visible wording, so report by `cta_location` and `faq_id`.
+
+## Outcome cards and philosophy (28 December 2026)
+
+- **Hero:** no eyebrow, grade or duration badges. "international stage" has a yellow half-height marker. Grades and duration are now in the Fees introduction.
+- **Four outcome cards** (`#outcomes`) replace the highlight badges. Text only: no links or buttons. `is_highlight_open` no longer fires, because the badges are gone.
+- **Order:** hero and cards, trust strip, philosophy statement (no heading), then the rest of the page as before.
+- **Journey:** "Ideate It." and "Prototype It." added to the phase labels.
+
+## Explainer film (29 December 2026)
+
+- **Film:** the approved final film (93.5 s), website version, 1080p, in `assets/explainer/`. It is an exact copy of `InnovationSchool-Website-1080p-SMALLER.mp4` from delivery package V1. It loads only after a tap on play.
+- **Cover:** the frame at 1:25. It replaces `assets/hero/hero-poster.svg`, which is kept but not used.
+- **Subtitles and captions with sounds** can be switched on in the player (`explainerVideo.tracks` in `config.js`). Both are off by default.
+- **Analytics:** the existing `is_video_play`, `is_video_50` and `is_video_complete` events now fire, with `video_id` "explainer".

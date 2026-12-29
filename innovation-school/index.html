@@ -63,22 +63,16 @@
 
   <main id="main">
 
-    <!-- ============ 2. HERO (centred, white) + 3. HIGHLIGHT BADGES ============ -->
+    <!-- ============ 2. HERO (centred, white) + 3. OUTCOME CARDS ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-stack">
-        <p class="hero-eyebrow"><span>Innovation Coaching Program</span> <span>for School Students</span></p>
-        <ul class="hero-tags" aria-label="Programme at a glance">
-          <li class="tag-grades"><span class="dot" aria-hidden="true"></span>Grades 3–12</li>
-          <li class="tag-weeks">1 year (~30 weeks)</li>
-        </ul>
-        <h1 id="hero-title"><span>Your child on an</span> <span class="h1-coral">international stage.</span></h1>
+        <h1 id="hero-title"><span>Your child on an</span> <span class="h1-coral"><span class="h1-mark">international stage</span>.</span></h1>
         <p class="hero-support"><span>This is possible. Not someday.</span> <span>Before they turn 18.</span></p>
 
-        <!-- EXPLAINER VIDEO (config.explainerVideo). Until the video exists, only the poster illustration is shown.
-             With a src it becomes click-to-play with controls. -->
+        <!-- EXPLAINER VIDEO (config.explainerVideo): click to play, with controls. The film loads only after a tap. -->
         <figure class="hero-video" id="hero-video">
           <div class="hv-frame">
-            <img class="hv-poster" src="assets/hero/hero-poster.svg" width="640" height="360" fetchpriority="high" alt="Illustration: an Innovation School student at her desk building a Quiet Status Beacon" />
+            <img class="hv-poster" src="assets/explainer/innovation-school-explainer-cover.webp" width="1280" height="720" fetchpriority="high" alt="Scene from the explainer film: a student stands on a stage beside the device he built" />
           </div>
           <figcaption class="hv-cap" id="hv-cap">How Innovation School works</figcaption>
         </figure>
@@ -89,23 +83,27 @@
       </div>
 
       <div class="container">
-        <!-- Programme highlights: tap / hover / keyboard to reveal a short explanation -->
-        <ul class="badges" id="badges" aria-label="Programme highlights">
-          <li class="bd" data-highlight="projects">
-            <button type="button" class="bd-btn" aria-expanded="false" aria-controls="bd-1"><span class="bd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V5h8v2M9 12h6"/></svg></span><b>10+ projects</b><span class="bd-chev" aria-hidden="true"></span></button>
-            <p class="bd-more" id="bd-1">Circuits, robots, apps and more — each one built by your child, step by step.</p>
+        <!-- Four customer motivations (text only, no links) -->
+        <ul class="ocs" id="outcomes" aria-label="What your child can achieve">
+          <li class="oc">
+            <p class="oc-cat"><span class="oc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.7.5 1.1 1.3 1.1 2.1h4.4c0-.8.4-1.6 1.1-2.1A5.5 5.5 0 0 0 12 3.5z"/><path d="M9.8 18.3h4.4M10.6 21h2.8"/></svg></span>Curious minds</p>
+            <h2>Turn Curiosity Into Your First Invention.</h2>
+            <p class="oc-d">Discover your interests and turn creative ideas into your first invention.</p>
           </li>
-          <li class="bd" data-highlight="hardware_kit">
-            <button type="button" class="bd-btn" aria-expanded="false" aria-controls="bd-2"><span class="bd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9h12v10H6zM9 9V6h6v3M9 13h2M13 13h2M9 16h6"/></svg></span><b>Hardware kit</b><span class="bd-chev" aria-hidden="true"></span></button>
-            <p class="bd-more" id="bd-2">Included in the programme: real components to build with at home.</p>
+          <li class="oc">
+            <p class="oc-cat"><span class="oc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 5.5H4.5c0 3 1 4.8 3.4 5.2M16.5 5.5h3c0 3-1 4.8-3.4 5.2M12 14v3.5M8.5 20.5h7M9.8 20.5c0-1.8.8-3 2.2-3s2.2 1.2 2.2 3"/></svg></span>Competition aspirants</p>
+            <h2>Prepare Your Project for International Competitions.</h2>
+            <p class="oc-d">Develop, test and refine your innovation for national and international competitions.</p>
           </li>
-          <li class="bd" data-highlight="mentoring">
-            <button type="button" class="bd-btn" aria-expanded="false" aria-controls="bd-3"><span class="bd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c0-3 2-5 5-5s5 2 5 5M11 19c0-3 2-5 5-5s5 2 5 5"/></svg></span><b>1:1 mentoring</b><span class="bd-chev" aria-hidden="true"></span></button>
-            <p class="bd-more" id="bd-3">A dedicated mentor guides your child live, one-to-one, every week.</p>
+          <li class="oc">
+            <p class="oc-cat"><span class="oc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>Young project builders</p>
+            <h2>Bring Your Dream Project to Life.</h2>
+            <p class="oc-d">Build a working prototype or complete an unfinished idea with mentor guidance.</p>
           </li>
-          <li class="bd" data-highlight="hands_on">
-            <button type="button" class="bd-btn" aria-expanded="false" aria-controls="bd-4"><span class="bd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V5a1.5 1.5 0 013 0v5M13 10V6a1.5 1.5 0 013 0v6c0 4-2 7-6 7-3 0-5-2-6-5l-1-3a1.5 1.5 0 012.6-1.4L7 11"/></svg></span><b>Hands-on projects</b><span class="bd-chev" aria-hidden="true"></span></button>
-            <p class="bd-more" id="bd-4">Children learn by building, testing and improving — not by watching.</p>
+          <li class="oc">
+            <p class="oc-cat"><span class="oc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5.3 18a1.8 1.8 0 0 0 1.6 2.7h10.2a1.8 1.8 0 0 0 1.6-2.7l-5.2-8.5v-6M8 14.5h8"/></svg></span>Innovation explorers</p>
+            <h2>Explore Innovation &amp; Design Thinking.</h2>
+            <p class="oc-d">Discover real-world problems, generate ideas and explore creative solutions through <span class="nb">hands-on</span> activities.</p>
           </li>
         </ul>
       </div>
@@ -123,6 +121,16 @@
           <li class="g-review"><span class="g-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><b>5.0</b><span class="g-stars" aria-hidden="true">★★★★★</span><span class="g-label">Google rating</span></li>
         </ul>
         <p class="trust-note">Across YoungMinds.app programmes</p>
+      </div>
+    </section>
+
+    <!-- ============ PHILOSOPHY STATEMENT (text only) ============ -->
+    <section class="statement" aria-label="Our philosophy">
+      <div class="container">
+        <p class="statement-box">
+          <span class="st-a">We don't prepare children <span class="sb">just to <s class="strike">demonstrate</s>.</span></span>
+          <span class="st-b">We prepare them to <span class="hl-coral">create real innovations.</span></span>
+        </p>
       </div>
     </section>
 
@@ -187,8 +195,8 @@
             <path class="road-lane" d="M40 190 H1040 A125 125 0 0 1 1040 440 H110" />
           </svg>
 
-          <p class="zone zone-t" aria-hidden="true"><b>Phase 01 · Tinkering</b>Explore what is possible</p>
-          <p class="zone zone-i" aria-hidden="true"><b>Phase 02 · Innovation</b>Create something meaningful</p>
+          <p class="zone zone-t" aria-hidden="true"><b>Phase 01 · Tinkering</b><b class="zone-do">Ideate It.</b>Explore what is possible</p>
+          <p class="zone zone-i" aria-hidden="true"><b>Phase 02 · Innovation</b><b class="zone-do">Prototype It.</b>Create something meaningful</p>
 
           <ol class="stops" id="stops" aria-label="Journey milestones">
             <li class="st st-start" data-phase="start" data-side="t" style="--x:110;--y:190">
@@ -375,16 +383,6 @@
       </div>
     </section>
 
-    <!-- ============ 13. BRAND STATEMENT (text only) ============ -->
-    <section class="statement" aria-label="Our philosophy">
-      <div class="container">
-        <p class="statement-box">
-          <span class="st-a">We don't prepare children <span class="sb">just to <s class="strike">demonstrate</s>.</span></span>
-          <span class="st-b">We prepare them to <span class="hl-coral">create real innovations.</span></span>
-        </p>
-      </div>
-    </section>
-
     <!-- ============ 14. MENTORSHIP AND HARDWARE KIT ============ -->
     <section class="section mk" id="mentoring" aria-label="Mentorship and hardware kit">
       <div class="container">
@@ -438,7 +436,7 @@
         <header class="section-head centered">
           <p class="eyebrow">Programme fees</p>
           <h2 id="fees-title">One fee for the full programme.</h2>
-          <p>Instalments available.</p>
+          <p>Grades 3–12 · 1 year (~30 weeks). Instalments available.</p>
         </header>
         <div class="fee-grid">
           <article class="fee fee-jr">
