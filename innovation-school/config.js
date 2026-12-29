@@ -43,13 +43,13 @@ window.IS_CONFIG = {
 
   /* ---------------- HERO: EXPLAINER VIDEO ----------------
      Approved final film (delivery package V1, 29 December 2026), website
-     version without burned-in subtitles. Cover: a frame from the film (1:25),
-     also set in index.html. Click to play, with controls, sound on, no
+     version without burned-in subtitles. Cover: designed from the film's own
+     artwork and closing line, also set in index.html. Click to play, with controls, sound on, no
      autoplay; the film loads only after the visitor taps play. Subtitles and
      captions are off until the viewer chooses them in the player.           */
   explainerVideo: {
     src: "assets/explainer/innovation-school-explainer-1080p.mp4",
-    poster: "assets/explainer/innovation-school-explainer-cover.webp",
+    poster: "assets/explainer/innovation-school-explainer-thumbnail.webp",
     title: "How Innovation School works",
     duration: "1:33",
     tracks: [

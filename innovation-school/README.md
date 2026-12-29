@@ -249,6 +249,11 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 ## Explainer film (29 December 2026)
 
 - **Film:** the approved final film (93.5 s), website version, 1080p, in `assets/explainer/`. It is an exact copy of `InnovationSchool-Website-1080p-SMALLER.mp4` from delivery package V1. It loads only after a tap on play.
-- **Cover:** the frame at 1:25. It replaces `assets/hero/hero-poster.svg`, which is kept but not used.
+- **Cover:** `innovation-school-explainer-thumbnail.webp`, designed from the film's own stage artwork (1:25) with its closing line in the film's lettering (Kalam). The earlier covers (`innovation-school-explainer-cover.webp`, `assets/hero/hero-poster.svg`) are kept but not used.
 - **Subtitles and captions with sounds** can be switched on in the player (`explainerVideo.tracks` in `config.js`). Both are off by default.
+- **No download option:** the player hides the download button and the right-click menu. This discourages saving; it cannot fully prevent it.
 - **Analytics:** the existing `is_video_play`, `is_video_50` and `is_video_complete` events now fire, with `video_id` "explainer".
+
+## File versions (29 December 2026)
+
+- `index.html` loads `styles.css`, `config.js`, `app.js` and `analytics.js` with `?v=…`. **Change the value whenever that file changes**, so returning visitors never get the new page with an old saved stylesheet or script. The value is the first 8 characters of the file's SHA-256.

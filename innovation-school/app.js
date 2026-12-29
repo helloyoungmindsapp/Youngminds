@@ -68,6 +68,7 @@
     btn.addEventListener("click", function () {
       var v = document.createElement("video");
       v.src = ev.src; v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+      v.setAttribute("controlslist", "nodownload"); v.addEventListener("contextmenu", function (e) { e.preventDefault(); }); // no download button or "Save video as"
       v.setAttribute("data-video-id", "explainer"); v.setAttribute("data-video-location", "hero");
       if (ev.poster) v.poster = ev.poster;
       (ev.tracks || []).forEach(function (t) { var tr = document.createElement("track"); tr.kind = t.kind; tr.src = t.src; tr.srclang = "en-GB"; tr.label = t.label; v.appendChild(tr); });
