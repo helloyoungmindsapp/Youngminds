@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 870 320" fill="none" aria-hidden="true"><path d="M60 170A130 130 0 0 1 320 170" stroke="#C9D1FF" stroke-width="8"></path>
+<path d="M320 170A130 130 0 0 0 580 170" stroke="#FFC9CF" stroke-width="8"></path>
+<path d="M580 170A130 130 0 0 1 840 170" stroke="#B4EAD5" stroke-width="8"></path>
+<path d="M60 170A130 130 0 0 0 320 170" stroke="#3C52D6" stroke-width="30"></path>
+<path d="M320 170A130 130 0 0 1 580 170" stroke="#F0385C" stroke-width="30"></path>
+<path d="M580 170A130 130 0 0 0 840 170" stroke="#05A772" stroke-width="30"></path>
+<path d="M286 170L354 170L320 128Z" fill="#3C52D6" stroke="none"></path>
+<path d="M546 170L614 170L580 212Z" fill="#F0385C" stroke="none"></path>
+<path d="M806 170L874 170L840 128Z" fill="#05A772" stroke="none"></path>
+<circle cx="190" cy="170" r="84" fill="#3C52D6" stroke="none"></circle><g transform="translate(144.4 124.4) scale(1.9)" stroke="#FED700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M29 8a10 10 0 0 0-9 14L7 35a4 4 0 0 0 6 6l13-13a10 10 0 0 0 13-13l-6 6-6-1-1-6 6-6a10 10 0 0 0-3 0Z"></path></g>
+<circle cx="450" cy="170" r="84" fill="#F0385C" stroke="none"></circle><g transform="translate(404.4 124.4) scale(1.9)" stroke="#FED700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 35h12M19 41h10M18 30c0-4-6-7-6-14a12 12 0 0 1 24 0c0 7-6 10-6 14Z"></path></g>
+<circle cx="710" cy="170" r="84" fill="#05A772" stroke="none"></circle><g transform="translate(664.4 124.4) scale(1.9)" stroke="#FED700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2)" stroke-width="1.55"><path d="M4.500 16.500c-1.500 1.260-2 5-2 5s3.740-.5 5-2c.710-.840.700-2.130-.090-2.910a2.180 2.180 0 0 0-2.910-.090Z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.950A12.880 12.880 0 0 1 22 2c0 2.720-.780 7.500-6 11a22.350 22.350 0 0 1-4 2Z"></path><path d="M9 12H4s.550-3.030 2-4c1.620-1.080 5 0 5 0"></path><path d="M12 15v5s3.030-.550 4-2c1.080-1.620 0-5 0-5"></path></g></g></svg>

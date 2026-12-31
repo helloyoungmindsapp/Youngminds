@@ -1,2416 +1,486 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>
-    YoungMinds.app — School builds the employee. We build the founder.
-  </title>
-  <link rel="icon" type="image/png" href="./images/fav.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/fav.png" />
-  <!-- <link rel="icon" type="image/png" href="./images/logo.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/logo.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./images/logo.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./images/logo.png" /> -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <!-- Age badge font: only the glyphs it uses are downloaded -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chewy&text=FORCHILDRENAGES818%E2%80%93%20&display=swap"
-    rel="stylesheet" />
-  <style>
-    :root {
-      --blue: #3C52D6;
-      --yellow: #FED700;
-      --yellow-deep: #ffcf33;
-      --navy: #1b1b3a;
-      --navy-soft: #2a2a52;
-      --cream: #fdf2e1;
-      --teal: #22c3b6;
-      --coral: #f14c6e;
-      --green: #1aae6f;
-      --ink: #1a1a2e;
-      --gray: #6b6b7c;
-      --line: #edebe4;
-      --white: #ffffff;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --shadow-soft: 0 10px 30px rgba(27, 27, 58, 0.08);
-      --line-dashed: #d8dae2;
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Gabarito", sans-serif;
-      color: var(--ink);
-      background: var(--white);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-family: "Gabarito", sans-serif;
-      margin: 0;
-      line-height: 1.15;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: 14px;
-    }
-
-    mark {
-      background: var(--yellow);
-      color: var(--ink);
-      padding: 2px 10px;
-      border-radius: 8px;
-      font-style: normal;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 15px;
-      border: 2px solid var(--ink);
-      cursor: pointer;
-      background: var(--white);
-      color: var(--ink);
-      transition:
-        transform 0.15s ease,
-        background 0.15s ease,
-        color 0.15s ease;
-      font-family: "Gabarito", sans-serif;
-      box-shadow: 4px 4px 0px 0px #0c0d19, 0 2px 20px rgba(26, 18, 48, 0.07);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background: var(--blue);
-      color: var(--white);
-    }
-
-    .btn:focus-visible {
-      outline: 3px solid var(--navy);
-      outline-offset: 2px;
-    }
-
-    .btn-navy {
-      background: var(--white);
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: var(--white);
-      border: 0px;
-      box-shadow: 4px 4px 0px 0px #FED700, 0 2px 20px rgba(26, 18, 48, 0.07);
-    }
-
-    .btn-navy:hover {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .btn-yellow {
-      background: var(--yellow);
-      color: var(--ink);
-      border-color: var(--ink);
-      box-shadow: 4px 4px 0px 0px #ffffff, 0 2px 20px rgba(26, 18, 48, 0.07);
-    }
-
-    .btn-yellow:hover {
-      background: var(--blue);
-      color: var(--white);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .btn-outline:hover {
-      background: var(--blue);
-      color: var(--white);
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    section {
-      padding: 88px 0;
-    }
-
-    /* ---------- HEADER ---------- */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 32px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .logo {
-      font-family: "Gabarito", sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .logo span {
-      font-family: "Gabarito", sans-serif;
-      font-weight: 400;
-      font-size: 10px;
-      color: var(--gray);
-      letter-spacing: 0.3px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 34px;
-      align-items: center;
-      font-weight: 500;
-      font-size: 15px;
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .nav-actions .btn {
-      padding: 10px 22px;
-      font-size: 14px;
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .nav-toggle span {
-      display: block;
-      width: 26px;
-      height: 2px;
-      background: var(--navy);
-      margin: 5px 0;
-    }
-
-    /* ---------- HERO ---------- */
-    .hero {
-      padding: 80px 0 60px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--cream);
-      color: var(--navy);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 26px;
-    }
-
-    .badge--plain {
-      background: none;
-    }
-
-    /* Hero age badge — vector rebuild of the former 215x39 image (stays sharp on retina screens) */
-    .age-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 39px;
-      padding: 0 17px 0 15px;
-      box-sizing: border-box;
-      background: #ffffff;
-      border: 1px solid #f6ddd3;
-      border-radius: 999px;
-      color: #3a44c2;
-      font-family: "Chewy", "Gabarito", sans-serif;
-      font-weight: 400;
-      font-size: 14.5px;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .age-badge svg {
-      width: 22px;
-      height: 22px;
-      flex: none;
-    }
-
-    /* Programme anchors: keep headings clear of the sticky header */
-    #youngpreneur,
-    #innovation-school {
-      scroll-margin-top: 96px;
-    }
-
-    .hero h1 {
-      font-size: 46px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      max-width: 820px;
-      margin: 0 auto 22px;
-    }
-
-    .hero p.lead {
-      max-width: 560px;
-      margin: 0 auto 34px;
-      color: var(--gray);
-      font-size: 17px;
-    }
-
-    /* ---------- STATS BAR ---------- */
-    .stats-section {
-      padding-top: 0;
-      padding-bottom: 70px;
-    }
-
-    .stats-bar {
-      background: var(--yellow);
-      border-radius: var(--radius-lg);
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 34px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .stats-bar h3 {
-      font-size: 24px;
-      font-weight: 700;
-      max-width: 220px;
-    }
-
-    .stats-group {
-      display: flex;
-      gap: 56px;
-      flex-wrap: wrap;
-    }
-
-    .stat b {
-      display: block;
-      font-size: 30px;
-      font-weight: 800;
-      font-family: "Gabarito", sans-serif;
-    }
-
-    .stat span {
-      font-size: 13px;
-      color: #4a4a1f;
-      font-weight: 500;
-    }
-
-    .stats-bar--light {
-      background: #f9e96a;
-    }
-
-    /* ---------- GAP SECTION ---------- */
-    .center-head {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 56px;
-    }
-
-    .center-head h2 {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 26px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .flip-card {
-      border: 2px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 120px 36px 36px 36px;
-      transition:
-        border-color 0.2s ease,
-        transform 0.2s ease;
-      border: 1px solid #FED700;
-      box-shadow: 6px 6px 0px 0px #FED700, 0 2px 20px rgba(26, 18, 48, 0.07);
-    }
-
-    .flip-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .flip-card .tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .flip-card h3 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .flip-card p {
-      color: var(--gray);
-      font-size: 15px;
-    }
-
-    .gap-note {
-      text-align: center;
-      max-width: 700px;
-      margin: 44px auto 0;
-      color: var(--gray);
-      font-size: 16px;
-    }
-
-    /* ---------- SENSE THE GAP (peach) ---------- */
-    .peach {
-      background: var(--cream);
-    }
-
-    .grid-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .info-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 120px 36px 26px 26px;
-      box-shadow: rgb(254, 215, 0) 6px 6px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;
-    }
-
-    .info-card h3 {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      color: var(--gray);
-      font-size: 14.5px;
-    }
-
-    /* ---------- HOW IT WORKS ---------- */
-    .how-it-works {
-      text-align: center;
-    }
-
-    .steps {
-      display: flex;
-      justify-content: center;
-      gap: 70px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .step .circle {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .step:nth-child(1) .circle {
-      background: #3C52D6;
-      color: #fff;
-    }
-
-    .step:nth-child(2) .circle {
-      background: #F93F51;
-      color: #fff;
-    }
-
-    .step:nth-child(3) .circle {
-      background: #02A673;
-      color: #fff;
-    }
-
-    .step span {
-      font-weight: 700;
-      font-size: 20px;
-    }
-
-    /* ---------- PROGRAMS ---------- */
-
-
-
-  .programs__list{
-    display:flex;
-    flex-direction:column;
-    gap:52px;
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>YoungMinds.app | A Different Future for Your Child</title>
+  <meta name="description" content="Online mentoring for ages 8–18. Your child can build a project, test an idea or start a business. Choose from four ways to begin." />
+  <link rel="canonical" href="https://www.youngminds.app/" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YoungMinds.app" />
+  <meta property="og:url" content="https://www.youngminds.app/" />
+  <meta property="og:title" content="A different future for your child" />
+  <meta property="og:description" content="Online mentoring for ages 8–18. Your child can build a project, test an idea or start a business. Choose from four ways to begin." />
+  <meta property="og:image" content="https://www.youngminds.app/site/img/og-a-different-future.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A different future for your child. YoungMinds.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="/images/fav.png" />
+  <link rel="preload" href="/site/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Links, offers and dates live in config.js. It runs first so nothing jumps. -->
+  <script src="/site/config.js"></script>
+  <link rel="stylesheet" href="/site/site.css" />
+  <script src="/site/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "YoungMinds.app",
+    "legalName": "YM Innovations Pvt Ltd",
+    "url": "https://www.youngminds.app/",
+    "logo": "https://www.youngminds.app/images/logo.png"
   }
-
-  /* ----- Program card ----- */
-
-
-  .program-card{
-    position:relative;
-    z-index:1;
-    background:var(--paper);
-    border:1.5px solid var(--ink);
-    border-radius:var(--radius);
-    padding:28px;
-    display:grid;
-    grid-template-columns:340px 1fr 220px;
-    gap:36px;
-    align-items:start;
-  }
-
-  .program-card__image{
-    width:100%;
-    aspect-ratio:1/1;
-    border-radius:14px;
-    overflow:hidden;
-    background:#eee;
-  }
-
-  .program-card__image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-
-  .program-card__title-row{
-    display:flex;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:14px;
-  }
-
-  .program-card__title{
-    font-size:26px;
-    font-weight:800;
-    margin:0;
-  }
-
-  .program-card__subtitle{
-    font-size:14.5px;
-    color:var(--ink-soft);
-    font-weight:500;
-  }
-
-  .program-card__desc{
-    font-size:15px;
-    line-height:1.55;
-    color:var(--ink-soft);
-    margin:0 0 20px;
-    max-width:460px;
-  }
-
-  .program-card__divider{
-    border:none;
-    border-top:1.5px dashed var(--line-dashed);
-    margin:0 0 20px;
-    max-width:460px;
-  }
-
-  .program-card__features{
-    list-style:none;
-    margin:0 0 26px;
-    padding:0;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    max-width:460px;
-  }
-
-  .program-card__feature{
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-    font-size:14.5px;
-    font-weight:600;
-    line-height:1.4;
-  }
-
-  .program-card__check{
-    flex:0 0 auto;
-    width:19px;
-    height:19px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-top:2px;
-  }
-
-  .program-card__check svg{ width:11px; height:11px; }
-
-  .program-card__check--teal{ background:#1fbf7a; }
-  .program-card__check--coral{ background:#ff5a63; }
-  .program-card__check--violet{ background:#5f5ef0; }
-
-  /* ----- Program button ----- */
-
-  .program-btn{
-    position:relative;
-    display:inline-block;
-  }
-
-  /* Whole programme card clickable: invisible overlay link; the visible button stays on top */
-  .program-card--link{ cursor:pointer; }
-  .program-card__overlay{ position:absolute; inset:0; z-index:2; border-radius:inherit; }
-  .program-card--link .program-btn{ z-index:3; }
-  .program-card--link:hover .program-btn::after{ transform:translate(6px,6px); }
-
-  .program-btn::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:var(--ink);
-    border-radius:9px;
-    transform:translate(4px,4px);
-    z-index:0;
-  }
-
-  .program-btn__inner{
-    position:relative;
-    z-index:1;
-    display:inline-block;
-    background:var(--yellow);
-    border:1.5px solid var(--ink);
-    border-radius:9px;
-    padding:12px 26px;
-    font-family:inherit;
-    font-weight:700;
-    font-size:14.5px;
-    color:var(--ink);
-    cursor:pointer;
-    text-decoration:none;
-  }
-
-  /* ----- Program meta ----- */
-
-  .program-card__meta{
-    display:flex;
-    flex-direction:column;
-    gap:0;
-    padding-left:26px;
-    border-left:1.5px dashed var(--line-dashed);
-  }
-
-  .program-card__meta-item{
-    padding:0 0 16px;
-    border-bottom:1.5px dashed var(--line-dashed);
-    margin-bottom:16px;
-  }
-
-  .program-card__meta-item:last-child{
-    border-bottom:none;
-    margin-bottom:0;
-    padding-bottom:0;
-  }
-
-  .program-card__meta-label{
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:0.08em;
-    color:var(--ink-soft);
-    margin-bottom:6px;
-    text-transform:uppercase;
-  }
-
-  .program-card__meta-value{
-    font-size:14.5px;
-    font-weight:700;
-    line-height:1.35;
-  }
-
-  /* Responsive */
-  @media (max-width: 980px){
-    .program-card{
-      grid-template-columns:280px 1fr;
-      grid-template-areas:
-        "image body"
-        "meta meta";
-    }
-    .program-card__image{ grid-area:image; }
-    .program-card__body{ grid-area:body; }
-    .program-card__meta{
-      grid-area:meta;
-      flex-direction:row;
-      flex-wrap:wrap;
-      gap:20px;
-      border-left:none;
-      border-top:1.5px dashed var(--line-dashed);
-      padding-left:0;
-      padding-top:22px;
-      margin-top:22px;
-    }
-    .program-card__meta-item{
-      border-bottom:none;
-      margin-bottom:0;
-      padding:0 20px 0 0;
-      flex:1 1 45%;
-      min-width:150px;
-    }
-  }
-
-  @media (max-width: 680px){
-    .programs{ padding:40px 18px 70px; }
-    .program-card{
-      grid-template-columns:1fr;
-      grid-template-areas:
-        "image"
-        "body"
-        "meta";
-      padding:20px;
-    }
-    .program-card__image{ aspect-ratio:16/10; }
-    .program-card-shadow::after{ transform:translate(7px,7px); }
-    .program-card__meta{
-      flex-direction:column;
-      gap:0;
-    }
-    .program-card__meta-item{
-      border-bottom:1.5px dashed var(--line-dashed);
-      margin-bottom:14px;
-      padding:0 0 14px;
-      flex:none;
-    }
-    .program-card__meta-item:last-child{
-      border-bottom:none; margin-bottom:0; padding-bottom:0;
-    }
-    .programs__headline{ margin-bottom:36px; }
-    .programs__list{ gap:40px; }
-  }
-    /* ---------- FEATURED ---------- */
-    .featured-card {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      border: 2px solid var(--yellow-deep);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--cream);
-    }
-
-    .featured-media {
-      background: linear-gradient(135deg, #3b3b63, #1b1b3a);
-      min-height: 260px;
-    }
-
-    .featured-body {
-      padding: 34px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .featured-body .tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gray);
-    }
-
-    .featured-body h3 {
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .featured-body p {
-      color: var(--gray);
-      font-size: 15px;
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    /* ---------- OUTCOMES / REVIEWS ---------- */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .review-card {
-      background: var(--cream);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-
-    .review-card p {
-      font-size: 14.5px;
-      color: var(--ink);
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-
-    .review-card b {
-      font-size: 14px;
-      display: block;
-    }
-
-    .review-card small {
-      color: var(--gray);
-      font-size: 12.5px;
-    }
-
-    /* ---------- CTA BANNER ---------- */
-    .cta-banner {
-      background: #200B2B;
-      border-radius: var(--radius-lg);
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 56px 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-      /* flex-wrap: wrap; */
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-banner h2 {
-      color: #fff;
-      font-size: 30px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .cta-banner p {
-      color: #b9b9cc;
-      font-size: 15px;
-    }
-
-    .cta-banner .btn {
-      flex-shrink: 0;
-    }
-
-    /* ---------- FOOTER ---------- */
-  .ym-footer {
-    background: var(--yellow);
-    color: var(--navy);
-    padding: 56px var(--footer-pad-x) 0;
-  }
-
-  .ym-footer__top {
-    display: grid;
-    grid-template-columns: 1.4fr auto 1fr 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-    padding-bottom: 48px;
-  }
-
-  /* Brand block */
-  .ym-footer__brand {
-    padding-right: 24px;
-  }
-
-  .ym-footer__logo {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 1;
-  }
-  .ym-footer__tagline {
-    margin: 6px 0 0;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-  }
-  .ym-footer__tagline-tinkering { color: var(--ym-blue); }
-  .ym-footer__tagline-innovation { color: var(--ym-pink); }
-  .ym-footer__tagline-entrepreneurship { color: var(--ym-green); }
-  .ym-footer__tagline-sep { color: var(--navy); }
-
-  .ym-footer__desc {
-    margin: 20px 0 0;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.5;
-    max-width: 360px;
-  }
-
-  .ym-footer__socials {
-    display: flex;
-    gap: 12px;
-    margin-top: 24px;
-  }
-
-  .ym-footer__social {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid var(--navy);
-    background: var(--card-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 2px 2px 0 var(--navy);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-    background-color: var(--white);
-    color: var(--navy);
-    text-decoration: none;
-
-  }
-  .ym-footer__social:hover { transform: translateY(-2px); }
-  .ym-footer__social svg { width: 18px; height: 18px; }
-
-  /* Divider between brand and links */
-  .ym-footer__divider {
-    width: 1px;
-    align-self: stretch;
-    background: var(--navy);
-    min-height: 200px;
-  }
-
-  /* Link columns */
-  .ym-footer__col-title {
-    margin: 0 0 20px;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-  }
-
-  .ym-footer__links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .ym-footer__links a {
-    color: var(--navy);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .ym-footer__links a:hover { text-decoration: underline; }
-
-  /* Bottom bar */
-  .ym-footer__bottom {
-    border-top: 1px solid var(--navy);
-    padding: 24px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .ym-footer__copyright {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 500;
-  }
-
-  .ym-footer__legal {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .ym-footer__legal a {
-    color: var(--navy);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .ym-footer__legal a:hover { text-decoration: underline; }
-
-  .ym-footer__legal-sep {
-    width: 1px;
-    height: 16px;
-    background: var(--navy);
-  }
-
-  /* ===== Responsive ===== */
-
-  @media (max-width: 1024px) {
-    :root { --footer-pad-x: 56px; }
-
-    .ym-footer__top {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 40px;
-      column-gap: 32px;
-    }
-
-    .ym-footer__brand {
-      grid-column: 1 / -1;
-      padding-right: 0;
-    }
-
-    .ym-footer__divider {
-      display: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    :root { --footer-pad-x: 24px; }
-
-    .ym-footer {
-      padding-top: 40px;
-    }
-
-    .ym-footer__top {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-bottom: 32px;
-    }
-
-    .ym-footer__desc {
-      max-width: none;
-    }
-
-    .ym-footer__logo { font-size: 24px; }
-
-    .ym-footer__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 20px 0 24px;
-      text-align: left;
-    }
-
-    .ym-footer__legal {
-      width: 100%;
-      justify-content: flex-start;
-    }
-  }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 968px) {
-      .nav-links {
-        display: none;
-      }
-
-      .nav-links--open {
-        display: flex;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: var(--white);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 18px;
-        padding: 24px 32px;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-      }
-
-      .nav-links--open .nav-actions {
-        width: 100%;
-        margin-top: 6px;
-        padding-top: 18px;
-        border-top: 1px solid var(--line);
-      }
-
-      .nav-links--open .nav-actions .btn {
-        flex: 1;
-        text-align: center;
-      }
-
-      .nav-toggle {
-        display: block;
-      }
-
-      .hero h1 {
-        font-size: 40px;
-      }
-
-      .stats-bar {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .stats-group {
-        justify-content: center;
-      }
-
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-
-      .grid-2x2 {
-        grid-template-columns: 1fr;
-      }
-
-      .program-card {
-        grid-template-columns: 1fr;
-      }
-
-      .program-meta {
-        border-left: none;
-        border-top: 1px solid var(--line);
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .program-meta div {
-        flex: 1 1 40%;
-      }
-
-      .featured-card {
-        grid-template-columns: 1fr;
-      }
-
-      .parents-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .reviews-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .footer-top {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 34px;
-      }
-
-      .cta-banner {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 0 20px;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-
-      .hero h1 {
-        font-size: 32px;
-      }
-
-      .center-head h2,
-      .programs-head h2 {
-        font-size: 28px;
-      }
-
-      .steps {
-        gap: 34px;
-      }
-
-      .reviews-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stats-group {
-        gap: 14px;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .footer-top {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .cta-banner {
-        padding: 40px 28px;
-      }
-      .step .circle {
-    width: 120px;
-    height: 120px;
-      }
-    }
-
-    /* ---- Featured Card ---- */
-    /* ----- 2. Card layout ----- */
-    .featured {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: clamp(28px, 4vw, 56px);
-      padding: clamp(20px, 3vw, 36px);
-      background: var(--white);
-      border: 2px solid var(--yellow);
-      border-radius: 24px;
-      box-shadow: 8px 10px 0 var(--yellow);
-      font-family: 'Gabarito', sans-serif;
-      box-sizing: border-box;
-    }
-
-    /* ----- 3. Image ----- */
-    .featured__img {
-      flex: 0 0 auto;
-      width: clamp(220px, 28vw, 360px);
-      aspect-ratio: 360 / 365;
-      object-fit: cover;
-      border-radius: 16px;
-      display: block;
-    }
-
-    /* ----- 4. Body ----- */
-    .featured__body {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    /* ----- 5. Title ----- */
-    .featured__title {
-      margin: 0 0 16px;
-      font-size: clamp(24px, 2.4vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    /* ----- 6. Description ----- */
-    .featured__text {
-      margin: 0 0 26px;
-      max-width: 640px;
-      font-size: clamp(16px, 1.3vw, 19px);
-      line-height: 1.6;
-      color: var(--body);
-    }
-
-    .featured__text strong {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* ----- 7. Tags ----- */
-    .featured__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .tag1 {
-      padding: 9px 22px;
-      font-family: inherit;
-      font-size: clamp(14px, 1.1vw, 17px);
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--card);
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      box-shadow: 0 4px 0 var(--ink);
-      white-space: nowrap;
-    }
-
-    /* ----- 8. Responsive (stack ≤760px) ----- */
-    @media (max-width: 760px) {
-      .featured {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 22px;
-        box-shadow: 5px 7px 0 var(--yellow);
-      }
-
-      .featured__img {
-        width: 100%;
-        /* aspect-ratio: 16 / 10; */
-      }
-    }
-
-
-    /* ---- Testimonials ---- */
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      font-family: 'Gabarito', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin: 0 0 14px;
-    }
-
-    .headline {
-      font-family: 'Gabarito', sans-serif;
-      font-weight: 800;
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.15;
-      margin: 0 0 40px;
-    }
-
-    .headline mark {
-      background: var(--yellow);
-      color: var(--navy);
-      padding: 0.05em 0.28em;
-      border-radius: 8px;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
-
-    /* ---- Carousel ---- */
-    .carousel-shell {
-      position: relative;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding: 8px 8px 28px;
-      margin: 0 -8px;
-      scrollbar-width: none;
-      cursor: grab;
-    }
-
-    .carousel-track.dragging {
-      cursor: grabbing;
-      scroll-snap-type: none;
-    }
-
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .card {
-      scroll-snap-align: start;
-      flex: 0 0 auto;
-      width: 340px;
-      background: var(--white);
-      border: 2px solid var(--yellow);
-      border-radius: 34px;
-      box-shadow: 0px 4px 0 var(--yellow);
-      padding: 28px 26px 24px;
-      display: flex;
-      flex-direction: column;
-      min-height: 340px;
-      user-select: none;
-    }
-
-    .card p {
-      font-family: 'Gabarito', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--navy);
-      margin: 0 0 auto;
-    }
-
-    .card .attribution {
-      margin-top: 24px;
-      padding-top: 0;
-    }
-
-    .card .name {
-      font-family: 'Gabarito', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      margin: 0 0 2px;
-    }
-
-    .card .role {
-      font-size: 13.5px;
-      color: var(--gray);
-      margin: 0;
-    }
-
-    /* ---- Controls ---- */
-    .controls {
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .nav-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 2px solid var(--navy);
-      background: var(--card-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 var(--navy);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      background-color: var(--white);
-    }
-
-    .nav-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 3px 3px 0 var(--navy);
-    }
-
-    .nav-btn:active {
-      transform: translate(0, 0);
-      box-shadow: 2px 2px 0 var(--navy);
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-      box-shadow: 4px 4px 0 var(--navy);
-      transform: none;
-    }
-
-    .nav-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .dots {
-      display: flex;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #E3D8C4;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: background 0.15s ease, width 0.15s ease;
-    }
-
-    .dot.active {
-      background: var(--navy);
-      width: 22px;
-      border-radius: 5px;
-    }
-
-    @media (max-width:640px) {
-      .wrap {
-        padding: 0 20px;
-      }
-
-      .headline {
-        margin-bottom: 26px;
-      }
-
-      .card {
-        width: 72vw;
-        min-height: 300px;
-      }
-
-      .controls {
-        display: none;
-      }
-    }
-
-    /* ---- Founders ---- */
-
-    .ym {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 60px);
-    }
-
-    /* ---------- Header ---------- */
-    .ym__head {
-      text-align: center;
-      margin-bottom: clamp(36px, 5vw, 60px);
-    }
-
-    .ym__eyebrow {
-      font-size: clamp(11px, 1.4vw, 13px);
-      font-weight: 600;
-      letter-spacing: .18em;
-      color: var(--navy);
-      margin-bottom: clamp(16px, 2.5vw, 26px);
-    }
-
-    .ym__title {
-      font-weight: 800;
-      line-height: 1.15;
-      font-size: clamp(26px, 5vw, 46px);
-      letter-spacing: -.01em;
-      color: var(--navy);
-    }
-
-    .ym__title+.ym__title {
-      margin-top: .35em;
-    }
-
-    .ym__hl {
-      background: var(--yellow);
-      padding: .02em .22em;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-
-    /* ---------- Grid ---------- */
-    .ym__grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(22px, 3.2vw, 40px);
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    /* ---------- Card ---------- */
-    .founders {
-      position: relative;
-      background: var(--blue);
-      border-radius: 16px;
-      padding-bottom: clamp(22px, 3vw, 34px);
-      overflow: hidden;
-    }
-
-    .founders__yellow {
-      position: relative;
-      background: var(--yellow);
-      padding: clamp(22px, 3vw, 34px) clamp(22px, 3.4vw, 40px) clamp(34px, 4.5vw, 52px);
-      z-index: 1;
-    }
-
-    /* downward speech-bubble tail under the yellow block */
-    .founders__yellow::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -13px;
-      width: 34px;
-      height: 34px;
-      background: var(--yellow);
-      transform: translateX(-50%) rotate(45deg);
-      border-radius: 0 0 8px 0;
-      z-index: 0;
-    }
-
-    /* ---------- Photo (speech bubble) ---------- */
-    .founders__photo {
-      position: relative;
-      margin: 0 0 clamp(26px, 3.5vw, 22px);
-    }
-
-    .founders__photo .frame {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      aspect-ratio: 4/3;
-      box-shadow: 10px 12px 0 0 var(--shadow);
-    }
-
-    .founders__photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* little tail on the photo bubble (bottom-right) */
-    .founders__photo::after {
-      content: "";
-      position: absolute;
-      right: 34px;
-      bottom: -14px;
-      width: 30px;
-      height: 30px;
-      background: inherit;
-      z-index: -1;
-    }
-
-    /* ---------- Quote ---------- */
-    .founders__quote {
-      text-align: center;
-      font-weight: 600;
-      color: var(--ink);
-      font-size: clamp(15px, 1.7vw, 16px);
-      line-height: 1.55;
-      margin: 0px;
-      margin-bottom: 18px;
-    }
-
-    .founders__by {
-      text-align: right;
-      line-height: 1.4;
-    }
-
-    .founders__name {
-      display: block;
-      font-weight: 700;
-      font-size: clamp(15px, 1.7vw, 18px);
-      color: var(--navy);
-    }
-
-    .founders__role {
-      display: block;
-      font-weight: 500;
-      font-size: clamp(12px, 1.4vw, 14px);
-      color: var(--navy);
-    }
-
-    /* ---------- Button ---------- */
-    .founders__btn {
-      display: block;
-      margin: clamp(26px, 3.4vw, 38px) clamp(22px, 3.4vw, 40px) clamp(8px, 1vw, 14px);
-      background: var(--white);
-      color: var(--navy);
-      text-decoration: none;
-      text-align: center;
-      font-weight: 600;
-      font-size: clamp(14px, 1.6vw, 16px);
-      padding: 16px 24px;
-      border-radius: 16px;
-      box-shadow: 6px 7px 0 0 #000;
-      transition: transform .12s ease, box-shadow .12s ease;
-    }
-
-    .founders__btn:hover {
-      transform: translate(3px, 3px);
-      box-shadow: 3px 4px 0 0 #000;
-    }
-
-    .founders__btn:active {
-      transform: translate(6px, 7px);
-      box-shadow: 0 0 0 0 #000;
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width:720px) {
-      .ym__grid {
-        grid-template-columns: 1fr;
-      }
-
-      .founders__photo .frame {
-        box-shadow: 7px 8px 0 0 var(--shadow);
-      }
-
-      .founders__btn {
-        box-shadow: 5px 6px 0 0 #000;
-      }
-    }
-
-    .whatsapp-fab {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      width: 58px;
-      height: 58px;
-      background: #25D366;
-      border: 3px solid var(--ink, #1a1a2e);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 4px 5px 0 0 #000;
-      z-index: 999;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .whatsapp-fab:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 7px 0 0 #000;
-    }
-
-    .whatsapp-fab:active {
-      transform: translate(1px, 2px);
-      box-shadow: 2px 3px 0 0 #000;
-    }
-
-    .whatsapp-fab svg {
-      width: 30px;
-      height: 30px;
-    }
-
-    @media (max-width:720px) {
-      .whatsapp-fab {
-        right: 16px;
-        bottom: 16px;
-        width: 52px;
-        height: 52px;
-      }
-
-      .whatsapp-fab svg {
-        width: 26px;
-        height: 26px;
-      }
-    }
-  </style>
-
+  </script>
 </head>
 
 <body>
-  <header>
-    <nav class="nav">
-      <a href="#" class="logo">
-        <img src="./images/logo.png" alt="YoungMinds.app" class="logo" width="150" />
-      </a>
-      <div class="nav-links">
-        <a href="#">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6.500h18M3 12h18M3 17.500h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.200v13.600L19 12z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M6 12.500l4 4 8-9"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 40 30"><path fill="#FED700" stroke="none" d="M0 30V17C0 7 5 1 15 0v6c-4 1-6 4-6 8h7v16Zm23 0V17C23 7 28 1 38 0v6c-4 1-6 4-6 8h7v16Z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  </svg>
+
+  <header class="site-head" id="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.webp" width="598" height="111" alt="" /></a>
+      <nav class="nav" id="site-nav" aria-label="Main">
         <a href="#programs">Programs</a>
-        <!-- <a href="#">For Schools</a> -->
-        <a href="/100-young-founders/">Book a Session</a>
-        <div class="nav-actions">
-          <a href="https://youngminds-app.wise.live/login" target="_blank"  class="btn btn-outline">Login</a>
-          <a href="https://youngminds-app.wise.live/signup" target="_blank" class="btn btn-yellow">Sign Up</a>
-        </div>
-      </div>
-      <button class="nav-toggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
+        <a href="#whats-on" data-nav="whats-on">What’s on</a>
+        <a href="/about/">About</a>
+      </nav>
+      <a class="login" href="https://youngminds-app.wise.live/login" data-link="login">Login</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <svg class="ico m-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico m-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <span class="badge badge--plain">
-          <!-- Sharp HTML/SVG version of the former for-children.jpg badge -->
-          <span class="age-badge">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M17.6 17.2l4 4.3" stroke="#1a1a2e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-              <path transform="rotate(-18 11 11)" d="M11 1.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L11 15.6l-5.4 2.9 1.1-6.1L2.2 8.2l6.1-.8z" fill="#3a44c2" stroke="#3a44c2" stroke-width="1.2" stroke-linejoin="round"/>
-            </svg>
-            FOR CHILDREN AGES 8–18
-          </span>
-        </span>
-        <h1>
-          School builds the employee.<br />We build the <mark>founder.</mark>
-        </h1>
-        <p class="lead">
-          Your child learns to find real problems, build real products, and
-          stand in front of an audience, and mean it.
-        </p>
-        <a href="#programs" class="btn btn-blue">Explore Programs</a>
+  <main id="main">
+    <section class="hero" data-no-float aria-label="Choose a starting point">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="wrap">
+        <h1><svg viewBox="0 0 813.4 99.2" role="img" aria-label="A different future"><path fill="#3C52D6" fill-rule="nonzero" d="M31.34 23.47L22.2 23.47L22.2 45.53L31.34 45.53ZM40.47 1.27C42.25 1.27 43.94 1.62 45.53 2.32C47.13 3.02 48.5 3.96 49.68 5.13C50.85 6.3 51.76 7.69 52.41 9.28C53.07 10.87 53.4 12.56 53.4 14.34L53.4 98.93L31.34 98.93L31.34 67.73L22.2 67.73L22.2 98.93L0 98.93L0 14.34C0 12.56 0.35 10.87 1.06 9.28C1.76 7.69 2.69 6.3 3.86 5.13C5.04 3.96 6.42 3.02 8.01 2.32C9.6 1.62 11.29 1.27 13.07 1.27ZM495.02 0.15L526 0.15L526 22.19L495.02 22.19L495.02 44.1L526 44.1L526 66.14L495.02 66.14L495.02 97.12L472.98 97.12L472.98 0.15ZM561.57 0.15L583.48 0.15L583.48 84.28C583.48 86.05 583.15 87.72 582.5 89.3C581.84 90.88 580.94 92.26 579.78 93.42C578.61 94.58 577.24 95.49 575.66 96.14C574.08 96.79 572.41 97.12 570.64 97.12L543.43 97.12C541.66 97.12 539.99 96.79 538.41 96.14C536.83 95.49 535.46 94.58 534.29 93.42C533.13 92.26 532.2 90.88 531.5 89.3C530.81 87.72 530.46 86.05 530.46 84.28L530.46 0.15L552.5 0.15L552.5 75.07L561.57 75.07ZM587.94 0.15L640.96 0.15L640.96 22.19L625.33 22.19L625.33 97.12L603.43 97.12L603.43 22.19L587.94 22.19ZM676.53 0.15L698.44 0.15L698.44 84.28C698.44 86.05 698.11 87.72 697.46 89.3C696.81 90.88 695.9 92.26 694.74 93.42C693.58 94.58 692.2 95.49 690.62 96.14C689.04 96.79 687.37 97.12 685.6 97.12L658.4 97.12C656.63 97.12 654.95 96.79 653.37 96.14C651.79 95.49 650.42 94.58 649.25 93.42C648.09 92.26 647.16 90.88 646.47 89.3C645.77 87.72 645.42 86.05 645.42 84.28L645.42 0.15L667.46 0.15L667.46 75.07L676.53 75.07ZM733.88 22.05L724.81 22.05L724.81 44.1L733.88 44.1ZM740.43 0.01C742.57 0.01 744.57 0.43 746.43 1.27C748.29 2.1 749.92 3.22 751.31 4.61C752.71 6.01 753.83 7.66 754.66 9.57C755.5 11.47 755.92 13.5 755.92 15.64L755.92 53.17C755.92 55.86 755.1 58.33 753.48 60.56C751.85 62.79 749.83 64.38 747.41 65.3L755.92 96.84L755.92 97.11L733.18 97.11L724.81 66L724.81 97.11L702.9 97.11L702.9 0.01ZM796.24 0.01L813.4 0.01L813.4 22.05L782.43 22.05L782.43 43.96L813.4 43.96L813.4 66L782.43 66L782.43 75.07L813.4 75.07L813.4 97.12L760.38 97.12L760.38 0.01ZM457.6 99.19L69.18 99.19C65.24 99.19 62.05 96 62.05 92.05L62.05 7.46C62.05 3.52 65.24 0.32 69.18 0.32L457.6 0.32C461.54 0.32 464.74 3.52 464.74 7.46L464.74 92.05C464.74 96 461.54 99.19 457.6 99.19"/><path fill="#FFFFFF" d="M102.08 13.8C103.46 13.8 104.78 14.08 106.02 14.63C107.27 15.17 108.35 15.9 109.25 16.82C110.17 17.74 110.9 18.81 111.46 20.05C112.01 21.3 112.28 22.61 112.28 24.01L112.28 79.91C112.28 81.31 112.01 82.63 111.46 83.87C110.9 85.11 110.17 86.19 109.25 87.1C108.35 88.02 107.27 88.73 106.02 89.24C104.78 89.75 103.46 90.01 102.08 90.01L70.61 90.01L70.61 13.8ZM94.96 31.13L87.83 31.13L87.83 72.79L94.96 72.79ZM116.77 13.8L134.1 13.8L134.1 90.01L116.77 90.01ZM138.7 13.8L180.26 13.8L180.26 31.13L155.92 31.13L155.92 48.35L180.26 48.35L180.26 65.66L155.92 65.66L155.92 90.01L138.59 90.01L138.59 13.8ZM184.86 13.8L226.42 13.8L226.42 31.13L202.08 31.13L202.08 48.35L226.42 48.35L226.42 65.66L202.08 65.66L202.08 90.01L184.75 90.01L184.75 13.8ZM248.24 13.69L272.58 13.69L272.58 31.02L248.24 31.02L248.24 48.35L272.58 48.35L272.58 65.55L248.24 65.55L248.24 72.68L272.58 72.68L272.58 90.01L230.91 90.01L230.91 13.69ZM306.57 13.69C308.25 13.69 309.81 14.02 311.27 14.68C312.74 15.33 314.02 16.22 315.12 17.32C316.21 18.41 317.09 19.71 317.74 21.21C318.41 22.71 318.74 24.3 318.74 25.98L318.74 55.48C318.74 57.59 318.1 59.53 316.82 61.29C315.54 63.04 313.95 64.28 312.06 65.01L318.74 89.79L318.74 90.01L300.87 90.01L294.29 65.55L294.29 90.01L277.07 90.01L277.07 13.69ZM301.42 31.02L294.29 31.02L294.29 48.35L301.42 48.35ZM340.56 13.69L364.9 13.69L364.9 31.02L340.56 31.02L340.56 48.35L364.9 48.35L364.9 65.55L340.56 65.55L340.56 72.68L364.9 72.68L364.9 90.01L323.23 90.01L323.23 13.69ZM393.84 72.68L393.84 31.02L386.72 31.02L386.72 90.01L369.39 90.01L369.39 23.9C369.39 22.5 369.66 21.19 370.22 19.94C370.77 18.71 371.5 17.63 372.41 16.71C373.32 15.8 374.4 15.08 375.64 14.57C376.89 14.06 378.21 13.8 379.59 13.8L400.97 13.8C402.35 13.8 403.66 14.06 404.91 14.57C406.16 15.08 407.24 15.8 408.14 16.71C409.06 17.63 409.77 18.71 410.28 19.94C410.8 21.19 411.06 22.5 411.06 23.9L411.06 90.01L393.84 90.01ZM415.55 31.13L415.55 13.8L457.22 13.8L457.22 31.13L444.94 31.13L444.94 90.01L427.72 90.01L427.72 31.13Z"/></svg> <span><span class="mark">for your child.</span></span></h1>
+
+        <h2 id="programs">What would your child <span class="mark">love to do?</span></h2>
+        <ul class="paths">
+        <li>
+          <a class="path p-yp" href="/youngpreneur/" data-link="youngpreneur">
+            <div class="path-art"><img src="/site/img/programme-youngpreneur-858.webp" srcset="/site/img/programme-youngpreneur-480.webp 480w, /site/img/programme-youngpreneur-858.webp 858w" sizes="(min-width: 77.5rem) 293px, (min-width: 62rem) 23vw, (min-width: 17.5rem) 46vw, 92vw" width="858" height="449" decoding="async" alt="" /></div>
+            <h3>Build a startup</h3>
+            <p class="path-prog">YoungPreneur</p>
+            <p class="path-fact"><span>Ages 11–18</span> <span aria-hidden="true">·</span> <span>100 days</span></p>
+            <p class="path-why">Test an idea with real people and prepare for Investor Pitch Day.</p>
+            <p class="path-go">Explore<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+          </a>
+        </li>
+        <li>
+          <a class="path p-is" href="/innovation-school/" data-link="innovationSchool">
+            <div class="path-art"><img src="/site/img/programme-innovation-school-858.webp" srcset="/site/img/programme-innovation-school-480.webp 480w, /site/img/programme-innovation-school-858.webp 858w" sizes="(min-width: 77.5rem) 293px, (min-width: 62rem) 23vw, (min-width: 17.5rem) 46vw, 92vw" width="858" height="449" decoding="async" alt="" /></div>
+            <h3>Invent something</h3>
+            <p class="path-prog">InnovationSchool</p>
+            <p class="path-fact"><span>Grades 3–12</span> <span aria-hidden="true">·</span> <span>1 year</span></p>
+            <p class="path-why">Build a working prototype with a mentor and explore competitions.</p>
+            <p class="path-go">Explore<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+          </a>
+        </li>
+        <li>
+          <a class="path p-th" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20which%20Tinker%40Home%20sessions%20can%20my%20child%20join%3F" data-link="tinkerAtHome" target="_blank" rel="noopener">
+            <div class="path-art"><img src="/site/img/programme-tinker-at-home-858.webp" srcset="/site/img/programme-tinker-at-home-480.webp 480w, /site/img/programme-tinker-at-home-858.webp 858w" sizes="(min-width: 77.5rem) 293px, (min-width: 62rem) 23vw, (min-width: 17.5rem) 46vw, 92vw" width="858" height="449" decoding="async" alt="" /></div>
+            <h3>Explore new skills</h3>
+            <p class="path-prog">Tinker@Home</p>
+            <p class="path-fact"><span>1-hour live session</span></p>
+            <p class="path-why">Learn one skill with a mentor and make a small project.</p>
+            <p class="path-go"><span data-th-label>Ask <span class="roomy">about sessions</span><span class="tight">us</span><span class="vh"> on WhatsApp</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+          </a>
+        </li>
+        <li>
+          <a class="path p-tg" href="https://www.tinkergram.org/register/" data-link="tinkergramJoin">
+            <div class="path-art"><img src="/site/img/programme-tinkergram-858.webp" srcset="/site/img/programme-tinkergram-480.webp 480w, /site/img/programme-tinkergram-858.webp 858w" sizes="(min-width: 77.5rem) 293px, (min-width: 62rem) 23vw, (min-width: 17.5rem) 46vw, 92vw" width="858" height="449" decoding="async" alt="" /></div>
+            <h3>Find your community</h3>
+            <p class="path-prog">TinkerGram</p>
+            <p class="path-fact"><span>Free for students</span></p>
+            <p class="path-why">Meet other young makers and try weekly challenges with parent sign-up.</p>
+            <p class="path-go">Join free<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+          </a>
+        </li>
+        </ul>
+        <p class="unsure">Not sure yet? <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20could%20you%20help%20me%20choose%20a%20starting%20point%20for%20my%20child%3F" data-link="wa:choose" target="_blank" rel="noopener">Talk to a mentor<span class="vh"> on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
-    <!-- STATS -->
-    <section class="stats-section">
-      <div class="container">
-        <div class="stats-bar stats-bar--light">
-          <h3>Numbers That Tell Our Story</h3>
-          <div class="stats-group">
-            <div class="stat"><b>1000+</b><span>Families enrolled</span></div>
-            <div class="stat">
-              <b>100+</b><span>Student built products</span>
-            </div>
-            <div class="stat"><b>4.9</b><span>Parent rating</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="wrap">
+      <aside class="strip is-grant" aria-label="Announcement">
+        <p><b>₹10,000 Innovation Grant</b> <span class="strip-more"><span class="dot dot-1" aria-hidden="true">·</span><span class="nb">One student project</span><span class="dot" aria-hidden="true">·</span><span class="nb" data-when="open">Apply by <span data-grant-closes>31 January 2027</span></span><span data-when="unknown">Ask for current dates</span></span></p>
+        <a class="link" href="#grant">See the grant<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </aside>
 
-    <!-- THE GAP -->
-    <section>
-      <div class="container">
-        <div class="center-head">
-          <span class="eyebrow">The gap we fill</span>
-          <h2>Two mindsets. One gap.<br /><mark>One solution.</mark></h2>
-        </div>
-        <div class="two-col">
-          <div class="flip-card">
-            <span class="tag">What school builds</span>
-            <h3>The Employee Mindset</h3>
-            <p>
-              Follow instructions well. Score high. Get a good job. The school
-              system was designed to do exactly this, and it does it well.
-              That foundation matters.
-            </p>
-          </div>
-          <div class="flip-card" style="background-color: #fed700; box-shadow: 6px 6px 0px 0px #0c0d19, 0 2px 20px rgba(26, 18, 48, 0.07);">
-            <span class="tag">What we actually build</span>
-            <h3>The Employer Mindset</h3>
-            <p>
-              See a problem, build a solution. Lead without waiting to be
-              told. Create the jobs. Solve the problems others are waiting to
-              be assigned.
-            </p>
-          </div>
-        </div>
-        <p class="gap-note">
-          We are not anti-school. We are the space school was never built to
-          be. Starting at age 8, before the window closes.
-        </p>
-      </div>
-    </section>
-
-    <!-- SENSE THE GAP -->
-    <section class="peach">
-      <div class="container">
-        <div class="center-head">
-          <span class="eyebrow">This is for you if</span>
-          <h2>You already sense <mark>the gap.</mark></h2>
-        </div>
-        <div class="grid-2x2">
-          <div class="info-card">
-            <h3>Your child is curious, but has no outlet for it</h3>
-            <p>
-              They ask questions that go beyond textbooks. They tinker. They
-              notice things. School doesn't quite know what to do with that.
-              We do.
-            </p>
-          </div>
-          <div class="info-card">
-            <h3>You've tried edtech before, certificate earned not skills</h3>
-            <p>
-              At YoungMinds.app, your child doesn't get a certificate for
-              completing modules. They get one for building and pitching a
-              real product.
-            </p>
-          </div>
-          <div class="info-card">
-            <h3>Your child is busy. But not building anything</h3>
-            <p>
-              Tuitions. Sport. School events. And somehow, nothing they're
-              doing is theirs. At YoungMinds.app, they build something real.
-              From idea, to prototype, to pitch.
-            </p>
-          </div>
-          <div class="info-card">
-            <h3>You want a partner, not another vendor</h3>
-            <p>
-              Not content to consume. A mentor who tracks their progress,
-              knows where they're stuck, and cares about the outcome, not just
-              the enrollment number.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="how-it-works">
-      <div class="container">
-        <div class="center-head">
-          <h2> How it <mark>Works</mark></h2>
-        </div>
-        <div class="steps">
-          <div class="step">
-            <div class="circle">
-              <img src="./images/tinkering.png" alt="Tinkering" width="90" />
-            </div>
-            <span>Tinkering</span>
-          </div>
-          <div class="step">
-            <div class="circle">
-              <img src="./images/innovation.png" alt="Innovation" width="90" />
-            </div>
-            <span>Innovation</span>
-          </div>
-          <div class="step">
-            <div class="circle">
-              <img src="./images/entrepreneurship.png" alt="Entrepreneurship" width="90" />
-            </div>
-            <span>Entrepreneurship</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRAMS -->
-    <section id="programs">
-      <div class="container">
-
-        <div class="center-head" style="text-align:left; margin:50px 0px;">
-          <span class="eyebrow">PROGRAMS</span>
-          <h2>
-           Every child starts <br> somewhere different
-          </h2>
-        </div>
-
-
-  <div class="programs__list">
-
-    <!-- Program: YoungPreneurAi -->
-
-      <div class="program-card" id="youngpreneur" style="box-shadow: #2EFDBD 9px 9px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;">
-        <div class="program-card__image">
-          <img src="./images/YoungPreneur.jpg" alt="Two students presenting a startup pitch on stage">
-        </div>
-        <div class="program-card__body">
-          <div class="program-card__title-row">
-            <h2 class="program-card__title">YoungPreneur</h2>
-            <span class="program-card__subtitle">One year. One real startup.</span>
-          </div>
-          <p class="program-card__desc">Your child finds a real problem, builds a working product, and pitches it to an independent panel, for a real seed fund. Not content. A complete startup, built in one year.</p>
-          <hr class="program-card__divider">
-          <ul class="program-card__features">
-            <li class="program-card__feature"><span class="program-card__check program-card__check--teal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Problem validation with real users</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--teal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A working product, tested and scored</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--teal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live investor pitch, with ₹1,00,000 seed fund at stake</li>
-          </ul>
-          <a href="/youngpreneur/" class="program-btn"><span class="program-btn__inner">Learn More</span></a>
-        </div>
-        <div class="program-card__meta">
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Start Date</div>
-            <div class="program-card__meta-value">Rolling intake</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Student Ages</div>
-            <div class="program-card__meta-value">11 – 18 years</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Program Duration</div>
-            <div class="program-card__meta-value">6 months Foundation + 6 months Acceleration</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Format</div>
-            <div class="program-card__meta-value">Online · Weekly 1:1 mentoring</div>
-          </div>
-        </div>
-      </div>
-
-
-    <!-- Program: InnovationSchool -->
-
-      <div class="program-card program-card--link" id="innovation-school" style="box-shadow: #F77F8A 9px 9px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;">
-        <div class="program-card__image">
-          <img src="./images/Innovation-school.jpg" alt="Two students holding trophies and certificates on stage">
-        </div>
-        <a class="program-card__overlay" href="/innovation-school/" aria-hidden="true" tabindex="-1"></a>
-        <div class="program-card__body">
-          <div class="program-card__title-row">
-            <h2 class="program-card__title">InnovationSchool</h2>
-            <span class="program-card__subtitle">1 year (~30 weeks). Hands-on projects. Real innovation.</span>
-          </div>
-          <p class="program-card__desc">A grade-based innovation programme where students explore technology, build projects and develop a real innovation to present on stage.</p>
-          <hr class="program-card__divider">
-          <ul class="program-card__features">
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hands-on builds — electronics, sensors, coding, AI</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly 1:1 live mentoring, optional hardware kit</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--coral"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A real innovation project, presented on stage</li>
-          </ul>
-          <a href="/innovation-school/" class="program-btn"><span class="program-btn__inner">Learn More</span></a>
-        </div>
-        <div class="program-card__meta">
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Start Date</div>
-            <div class="program-card__meta-value">July 1</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Students Ages</div>
-            <div class="program-card__meta-value">Grades 3 – 12</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Duration</div>
-            <div class="program-card__meta-value">1 year (~30 weeks) · 60 min/week</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Format</div>
-            <div class="program-card__meta-value">Online · Weekly 1:1 mentoring · Optional hardware kit</div>
-          </div>
-        </div>
-      </div>
-  
-
-    <!-- Program: TinkerPark -->
-
-      <div class="program-card" style="box-shadow: #6D7DDE 9px 9px 0px 0px, rgba(26, 18, 48, 0.07) 0px 2px 20px 0px;">
-        <div class="program-card__image">
-          <img src="./images/TinkerPark.jpg" alt="Modern innovation hub building at dusk">
-        </div>
-        <div class="program-card__body">
-          <div class="program-card__title-row">
-            <h2 class="program-card__title">TinkerPark</h2>
-            <span class="program-card__subtitle">Flexible Access</span>
-          </div>
-          <p class="program-card__desc">A hands-on tinkering space where young builders experiment with robotics, AI, design, and prototyping equipment. Walk in curious. Walk out having built something..</p>
-          <hr class="program-card__divider">
-          <ul class="program-card__features">
-            <li class="program-card__feature"><span class="program-card__check program-card__check--violet"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Time &amp; Development</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--violet"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Language &amp; Communication</li>
-            <li class="program-card__feature"><span class="program-card__check program-card__check--violet"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Language &amp; Communication</li>
-          </ul>
-          <a href="#" class="program-btn"><span class="program-btn__inner">Learn More</span></a>
-        </div>
-        <div class="program-card__meta">
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Start Date</div>
-            <div class="program-card__meta-value">Coming Soon</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Student Ages</div>
-            <div class="program-card__meta-value">All Ages</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Duration</div>
-            <div class="program-card__meta-value">Flexible memberships . Day Passes . Workshops</div>
-          </div>
-          <div class="program-card__meta-item">
-            <div class="program-card__meta-label">Format</div>
-            <div class="program-card__meta-value">Innovation Hub . Maker Space . STEAM Labs . Creative Studios</div>
-          </div>
-        </div>
-      </div>
+      <ul class="proof" aria-label="YoungMinds.app in numbers">
+        <li><b>1,000+</b> <span>families</span></li>
+        <li><b>100+</b> <span>student-built products</span></li>
+        <li><b>4.9</b> <span>parent rating</span></li>
+        <li class="google"><span class="badge" role="img" aria-label="Google rating: 5.0 out of 5 stars"><img src="/site/img/google-g.svg" width="25" height="25" alt="" /><b>5.0</b><span class="stars"><img src="/site/img/rating-star.svg" width="17" height="17" alt="" /><img src="/site/img/rating-star.svg" width="17" height="17" alt="" /><img src="/site/img/rating-star.svg" width="17" height="17" alt="" /><img src="/site/img/rating-star.svg" width="17" height="17" alt="" /><img src="/site/img/rating-star.svg" width="17" height="17" alt="" /></span><span>Google rating</span></span></li>
+      </ul>
     </div>
-      </div>
-    </section>
 
-
-    <!-- FEATURED -->
-    <section class="peach">
-      <div class="container">
-        <article class="featured">
-
-          <!-- ----- Image ----- -->
-          <img class="featured__img" src="./images/featured-img.jpg" alt="Mentor with students working on a project" />
-
-          <!-- ----- Content ----- -->
-          <div class="featured__body">
-
-            <!-- Title -->
-            <h2 class="featured__title">Featured this week</h2>
-
-            <!-- Description -->
-            <p class="featured__text">
-              <strong>What the task was:</strong> We started as a small team of
-              innovators and grew into 50+ experts, helping businesses turn ideas
-              into measurable success.
-            </p>
-
-            <!-- Tags -->
-            <div class="featured__tags">
-              <span class="tag1">Arjun</span>
-              <span class="tag1">YoungPreneurAi</span>
-              <span class="tag1">Week 3</span>
+    <section class="section warm" id="projects" data-no-float aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">From consumer to <span class="mark">creator</span></h2>
+        <p class="lead">Two students noticed a problem close to home. This is what they made.</p>
+        <ul class="rail duo" id="project-rail" tabindex="0" aria-label="Student projects" data-rail>
+          <li class="story">
+            <h3 id="s-feva">An AI styling assistant</h3>
+            <p class="story-who"><b>Feva</b> Work in progress</p>
+            <div class="story-pic"><img src="/site/img/feva-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="" /><span class="play-dot" aria-hidden="true"><svg><use href="#i-play"/></svg></span></div>
+            <div class="turn">
+              <div class="turn-before"><p><b>Before</b>Too many clothes and too many choices, every morning.</p></div>
+              <span class="turn-arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <div class="turn-after"><p><b>After YoungMinds</b>She interviewed five people, built an early version and tested it with a real user.</p></div>
             </div>
-
+            <p class="story-link"><a href="/youngpreneur/assets/voices/feva-idea.mp4" data-film="Feva: An AI styling assistant">Watch Feva’s video</a> <span>1:14</span></p>
+          </li>
+          <li class="story">
+            <h3 id="s-nehan">A learning app for older people</h3>
+            <p class="story-who"><b>Nehan</b> Early app</p>
+            <div class="story-pic"><img src="/site/img/nehan-400.webp" width="400" height="500" loading="lazy" decoding="async" alt="" /><span class="play-dot" aria-hidden="true"><svg><use href="#i-play"/></svg></span></div>
+            <div class="turn">
+              <div class="turn-before"><p><b>Before</b>He saw his grandparents struggle to use technology.</p></div>
+              <span class="turn-arrow"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <div class="turn-after"><p><b>After YoungMinds</b>He built a small phone app to teach it step by step.</p></div>
+            </div>
+            <p class="story-link"><a href="/youngpreneur/assets/voices/nehan-idea.mp4" data-film="Nehan: A learning app for older people">Watch Nehan’s video</a> <span>0:58, Malayalam</span></p>
+          </li>
+        </ul>
+        <div class="more">
+          <a class="link" href="/youngpreneur/#projects" data-link="youngpreneurProjects">See student projects<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="pager needs-js" role="group" aria-label="Browse projects" data-rail-pager="project-rail">
+            <button class="round" type="button" data-prev aria-label="Previous project"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <button class="round" type="button" data-next aria-label="Next project"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="vh" role="status"></span>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-
-    <!-- FOUNDERS -->
-    <section>
-      <div class="container">
-        <div class="center-head">
-          <span class="eyebrow">Why we built this</span>
-          <h2>
-            Built by parents.<br>For parents
-            <mark>who see what school misses.</mark>
-          </h2>
-        </div>
-        <div class="ym__grid">
-
-          <!-- Card 1 -->
-          <article class="founders">
-            <div class="founders__yellow">
-              <figure class="founders__photo">
-                <div class="frame">
-                  <!-- Replace src with the founder photo -->
-                  <img
-                    src="./images/founders-mu.jpg"
-                    alt="Mubassir, Founder and CEO of YoungMinds">
-                </div>
-              </figure>
-              <blockquote class="founders__quote">
-                &ldquo; Ten years inside real schools and government innovation programs. I kept seeing the same
-                thing — curious children with nowhere to put that curiosity. YoungMinds is what I kept wishing
-                existed. &rdquo;
-              </blockquote>
-              <div class="founders__by">
-                <span class="founders__name">Mubassir</span>
-                <span class="founders__role">Founder &amp; CEO, YoungMinds.app</span>
-                <span class="founders__role">Certified Regional Mentor of Change, AIM NITI Aayog</span>
-              </div>
+    <section class="section" id="whats-on" aria-labelledby="whats-on-title">
+      <div class="wrap">
+        <h2 id="whats-on-title">Running now and <span class="mark">coming soon</span></h2>
+        <div class="cards">
+          <article class="card c-yellow is-grant" id="grant" aria-labelledby="grant-title">
+            <div class="card-top">
+              <p class="state"><span data-when="open">Open now</span><span data-when="soon">Opening soon</span><span data-when="unknown">Student grant</span></p>
+              <p class="date"><span data-when="open">Closes <span data-grant-closes>31 January 2027</span></span><span data-when="soon">Opens <span data-grant-opens></span></span><span data-when="unknown">Ask for current dates</span></p>
             </div>
-            <a class="founders__btn" href="https://www.linkedin.com/in/mubassirmk/" target="_blank" rel="noopener">Connect to Linked-In</a>
+            <h3 id="grant-title">Innovation Grant</h3>
+            <p class="sum">₹10,000</p>
+            <p>One grant for one selected project. Students can enter alone or as a team, and a project video is required.</p>
+            <div class="card-foot">
+              <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20have%20a%20question%20about%20the%20Innovation%20Grant." data-link="wa:grant" target="_blank" rel="noopener">Ask about the grant<span class="vh"> on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </article>
-
-          <!-- Card 2 -->
-          <article class="founders">
-            <div class="founders__yellow">
-              <figure class="founders__photo">
-                <div class="frame">
-                  <!-- Replace src with the founder photo -->
-                  <img
-                    src="./images/founders-la.jpg"
-                    alt="Lameesa, Co-founder of YoungMinds">
-                </div>
-              </figure>
-              <blockquote class="founders__quote">
-                We're parents first. We built YoungMinds because we know what it feels like to want more for your
-                child than a good grade. We wanted somewhere that knows your child by name and holds them to
-                something real.
-              </blockquote>
-              <div class="founders__by">
-                <span class="founders__name">Lameesa</span>
-                <span class="founders__role">Co-founder, YoungMinds.app</span>
-              </div>
+          <article class="card c-navy is-seed" aria-labelledby="seed-title">
+            <div class="card-top"><p class="state">Coming soon</p></div>
+            <h3 id="seed-title">Seed fund</h3>
+            <p class="sum"><small>up to</small> ₹1 lakh</p>
+            <p>A shared pool for student startups. Projects are evaluated first, and funding is not guaranteed.</p>
+            <div class="card-foot">
+              <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20could%20you%20tell%20me%20about%20the%20seed%20fund%20for%20student%20startups%3F" data-link="wa:seed" target="_blank" rel="noopener">Ask about the seed fund<span class="vh"> on WhatsApp</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <a class="founders__btn" href="https://www.linkedin.com/in/lameesa-kp-787a1b237/" target="_blank" rel="noopener">Connect to Linked-In</a>
+          </article>
+          <article class="card c-line is-tinkergram" aria-labelledby="tg-title">
+            <div class="card-top"><p class="state">Every week</p><p class="date">Free for students</p></div>
+            <h3 id="tg-title">TinkerGram</h3>
+            <ul class="week">
+              <li><b>Tech Tuesday</b> Build something together</li>
+              <li><b>What If Wednesday</b> A creative challenge</li>
+              <li><b>Founder Friday</b> Students share their work</li>
+            </ul>
+            <p>A parent signs them up.</p>
+            <div class="card-foot">
+              <a class="link" href="https://www.tinkergram.org/register/" data-link="tinkergramJoin">Join free<span class="vh"> on TinkerGram</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- OUTCOMES / TESTIMONIALS CAROUSEL -->
-    <section class="peach">
-      <div class="container">
-        <div class="wrap">
-          <p class="eyebrow">This is for you if</p>
-          <h1 class="headline">Not reviews. <mark>Real outcomes.</mark></h1>
-
-          <div class="carousel-shell">
-            <div class="carousel-track" id="track">
-
-              <div class="card">
-                <p>I've spent money on tuitions, on apps, on workshops. This is the first time I feel my daughter
-                  has did something important for her future.</p>
-                <div class="attribution">
-                  <p class="name">Meera's father</p>
-                  <p class="role">YoungPreneur Cohort 3 · Kochi</p>
-                </div>
-              </div>
-
-              <div class="card">
-                <p>Honestly I was skeptical. He's done two coding classes before and nothing stuck. By Week 4 he was
-                  showing me interview notes from people he'd spoken to in our apartment complex. I didn't expect
-                  him to do that.</p>
-                <div class="attribution">
-                  <p class="name">Rahul's Mother</p>
-                  <p class="role">YoungPreneur, Malappuram</p>
-                </div>
-              </div>
-
-              <div class="card">
-                <p>My daughter used to ask me to solve every small problem for her. Three months in, she stopped.
-                  She'd come to dinner and tell us what she tried, what didn't work, and what she was doing next.
-                </p>
-                <div class="attribution">
-                  <p class="name">Sreya's father</p>
-                  <p class="role">YoungPreneur, Kozhikode</p>
-                </div>
-              </div>
-
-              <div class="card">
-                <p>He used to say he was "bad at typing" and avoid anything on a screen. Now he's the one showing us
-                  how his group split up the work.</p>
-                <div class="attribution">
-                  <p class="name">Nihal's mother</p>
-                  <p class="role">YoungPreneur, Tirur</p>
-                </div>
-              </div>
-
-              <div class="card">
-                <p>We tried a robotics camp last year and it fizzled out after two weeks. This one she actually
-                  finishes. She asks when the next session is before I even bring it up.</p>
-                <div class="attribution">
-                  <p class="name">Anjali's father</p>
-                  <p class="role">YoungPreneur, Kannur</p>
-                </div>
-              </div>
-
-            </div>
-
-            <div class="controls">
-              <button class="nav-btn" id="prevBtn" aria-label="Previous">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1B1230" stroke-width="2.4" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
-              <button class="nav-btn" id="nextBtn" aria-label="Next">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1B1230" stroke-width="2.4" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="dots" id="dots"></div>
+    <section class="section warm" id="gallery" aria-labelledby="gallery-title" data-wall>
+      <div class="wrap wall-head">
+        <div>
+          <h2 id="gallery-title">See our young makers <span class="mark">at work</span></h2>
+          <p class="lead">Moments from our camps, workshops and events.</p>
+        </div>
+        <button class="btn btn-line wall-btn" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause gallery</span></button>
+      </div>
+      <div class="wall-rows">
+        <div class="wall-row" role="region" aria-label="Workshop photos, row 1" tabindex="0">
+          <div class="wall-track"><ul class="wall-group">
+            <li><img src="/site/img/gallery/01-3d-pen-460.webp" srcset="/site/img/gallery/01-3d-pen-280.webp 280w, /site/img/gallery/01-3d-pen-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="A girl drawing a butterfly with a 3D pen" /></li>
+            <li><img src="/site/img/gallery/02-speaking-460.webp" srcset="/site/img/gallery/02-speaking-280.webp 280w, /site/img/gallery/02-speaking-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="A boy speaking into a microphone at a camp" /></li>
+            <li><img class="wide" src="/site/img/gallery/03-blocks-720.webp" srcset="/site/img/gallery/03-blocks-440.webp 440w, /site/img/gallery/03-blocks-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Four children building with blocks at a workshop" /></li>
+            <li><img src="/site/img/gallery/04-vr-headset-460.webp" srcset="/site/img/gallery/04-vr-headset-280.webp 280w, /site/img/gallery/04-vr-headset-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="A girl trying a virtual reality headset" /></li>
+            <li><img class="wide" src="/site/img/gallery/05-robotics-720.webp" srcset="/site/img/gallery/05-robotics-440.webp 440w, /site/img/gallery/05-robotics-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="A mentor helping two children with a robotics kit" /></li>
+            <li><img class="wide" src="/site/img/gallery/06-prize-720.webp" srcset="/site/img/gallery/06-prize-440.webp 440w, /site/img/gallery/06-prize-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="A girl receiving a prize on stage" /></li>
+            <li><img src="/site/img/gallery/07-project-review-460.webp" srcset="/site/img/gallery/07-project-review-280.webp 280w, /site/img/gallery/07-project-review-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="A mentor talking with a boy about his work" /></li>
+            <li><img class="wide" src="/site/img/gallery/08-building-720.webp" srcset="/site/img/gallery/08-building-440.webp 440w, /site/img/gallery/08-building-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Older students building at an event table" /></li>
+          </ul></div>
+        </div>
+        <div class="wall-row" role="region" aria-label="Workshop photos, row 2" tabindex="0">
+          <div class="wall-track"><ul class="wall-group">
+            <li><img src="/site/img/gallery/09-pen-workshop-460.webp" srcset="/site/img/gallery/09-pen-workshop-280.webp 280w, /site/img/gallery/09-pen-workshop-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="Children learning to use 3D pens with a mentor" /></li>
+            <li><img src="/site/img/gallery/10-glasses-460.webp" srcset="/site/img/gallery/10-glasses-280.webp 280w, /site/img/gallery/10-glasses-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="A girl wearing glasses made with a 3D pen" /></li>
+            <li><img class="wide" src="/site/img/gallery/11-certificate-720.webp" srcset="/site/img/gallery/11-certificate-440.webp 440w, /site/img/gallery/11-certificate-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="A boy receiving a certificate from the team" /></li>
+            <li><img class="wide" src="/site/img/gallery/12-tinkercamp-720.webp" srcset="/site/img/gallery/12-tinkercamp-440.webp 440w, /site/img/gallery/12-tinkercamp-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Three students presenting at TinkerCamp" /></li>
+            <li><img src="/site/img/gallery/13-making-model-460.webp" srcset="/site/img/gallery/13-making-model-280.webp 280w, /site/img/gallery/13-making-model-460.webp 460w" sizes="(max-width: 40rem) 135px, 222px" width="460" height="560" loading="lazy" decoding="async" alt="Two girls making a model at a workshop" /></li>
+            <li><img class="wide" src="/site/img/gallery/14-cutouts-720.webp" srcset="/site/img/gallery/14-cutouts-440.webp 440w, /site/img/gallery/14-cutouts-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Students holding character cut-outs" /></li>
+            <li><img class="wide" src="/site/img/gallery/15-laptops-720.webp" srcset="/site/img/gallery/15-laptops-440.webp 440w, /site/img/gallery/15-laptops-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Students working on laptops at a camp" /></li>
+            <li><img class="wide" src="/site/img/gallery/16-group-720.webp" srcset="/site/img/gallery/16-group-440.webp 440w, /site/img/gallery/16-group-720.webp 720w" sizes="(max-width: 40rem) 211px, 347px" width="720" height="560" loading="lazy" decoding="async" alt="Students and mentors at the end of a camp" /></li>
+          </ul></div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section id="book-mentor">
-      <div class="container">
-        <div class="cta-banner">
+    <section class="section" id="reviews" data-no-float aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="rev-head">
+          <h2 id="reviews-title">What parents and students <span class="mark">say</span></h2>
+          <div class="pager needs-js" role="group" aria-label="Browse reviews" data-rail-pager="review-rail">
+            <button class="round" type="button" data-prev aria-label="Previous review"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <button class="round" type="button" data-next aria-label="Next review"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="vh" role="status"></span>
+          </div>
+        </div>
+        <ul class="rail reviews" id="review-rail" tabindex="0" aria-label="Reviews" data-rail>
+          <li class="is-media">
+            <a class="tile" href="/site/media/student-session-review.mp4" data-film="A student on the Startup Idea Session">
+              <img src="/site/img/student-review-520.webp" width="520" height="702" loading="lazy" decoding="async" alt="" />
+              <span class="play-dot" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="tile-label"><b><span class="vh">Watch: </span>A student on the Startup Idea Session</b>Video, 0:26</span>
+            </a>
+          </li>
+          <li>
+            <figure class="rev">
+              <svg class="rev-mark" viewBox="0 0 40 30" aria-hidden="true"><use href="#i-quote"/></svg>
+              <blockquote><p>Honestly I was skeptical. He’s done two coding classes before and nothing stuck. By Week 4 he was showing me interview notes from people he’d spoken to in our apartment complex. I didn’t expect him to do that.</p></blockquote>
+              <figcaption class="rev-by"><span class="rev-face p-tg" aria-hidden="true">R</span><p><b>Rahul’s mother</b><span>YoungPreneur parent, Malappuram</span></p></figcaption>
+            </figure>
+          </li>
+          <li class="is-media">
+            <div class="voice " data-voice="Roshan’s voice note">
+              <div class="wave needs-js"><svg viewBox="0 0 145 54" aria-hidden="true"><rect x="0" y="21.8" width="5" height="10.4" rx="2.5"/><rect x="10" y="16.1" width="5" height="21.8" rx="2.5"/><rect x="20" y="8.8" width="5" height="36.4" rx="2.5"/><rect x="30" y="18.2" width="5" height="17.7" rx="2.5"/><rect x="40" y="3.1" width="5" height="47.8" rx="2.5"/><rect x="50" y="12.7" width="5" height="28.6" rx="2.5"/><rect x="60" y="1.0" width="5" height="52.0" rx="2.5"/><rect x="70" y="17.1" width="5" height="19.8" rx="2.5"/><rect x="80" y="7.5" width="5" height="39.0" rx="2.5"/><rect x="90" y="14.5" width="5" height="25.0" rx="2.5"/><rect x="100" y="4.1" width="5" height="45.8" rx="2.5"/><rect x="110" y="19.2" width="5" height="15.6" rx="2.5"/><rect x="120" y="11.4" width="5" height="31.2" rx="2.5"/><rect x="130" y="17.1" width="5" height="19.8" rx="2.5"/><rect x="140" y="21.8" width="5" height="10.4" rx="2.5"/></svg><input type="range" min="0" max="31" step="1" value="0" aria-label="Position in Roshan’s voice note" /><span class="wave-focus"></span></div>
+              <button class="play-dot needs-js" type="button" aria-label="Play Roshan’s voice note"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+              <p class="tile-label"><b>Roshan’s voice note</b><span class="voice-time">0:31</span>, in Malayalam</p>
+              <audio controls preload="none" src="/site/media/voice-note-ml.m4a"></audio>
+            </div>
+          </li>
+          <li>
+            <figure class="rev">
+              <svg class="rev-mark" viewBox="0 0 40 30" aria-hidden="true"><use href="#i-quote"/></svg>
+              <blockquote><p>My daughter used to ask me to solve every small problem for her. Three months in, she stopped. She’d come to dinner and tell us what she tried, what didn’t work, and what she was doing next.</p></blockquote>
+              <figcaption class="rev-by"><span class="rev-face p-is" aria-hidden="true">S</span><p><b>Sreya’s father</b><span>YoungPreneur parent, Kozhikode</span></p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="rev">
+              <svg class="rev-mark" viewBox="0 0 40 30" aria-hidden="true"><use href="#i-quote"/></svg>
+              <blockquote><p>I struggled for a week with my startup idea, but this one-hour session gave me clarity. It was really useful, and I’m excited for the next session!</p></blockquote>
+              <figcaption class="rev-by"><span class="rev-face p-th" aria-hidden="true">R</span><p><b>Roshan, 17</b><span>Student, Startup Idea Session</span></p></figcaption>
+            </figure>
+          </li>
+          <li class="is-media">
+            <div class="voice is-green" data-voice="A student’s voice note">
+              <div class="wave needs-js"><svg viewBox="0 0 145 54" aria-hidden="true"><rect x="0" y="21.8" width="5" height="10.4" rx="2.5"/><rect x="10" y="16.1" width="5" height="21.8" rx="2.5"/><rect x="20" y="8.8" width="5" height="36.4" rx="2.5"/><rect x="30" y="18.2" width="5" height="17.7" rx="2.5"/><rect x="40" y="3.1" width="5" height="47.8" rx="2.5"/><rect x="50" y="12.7" width="5" height="28.6" rx="2.5"/><rect x="60" y="1.0" width="5" height="52.0" rx="2.5"/><rect x="70" y="17.1" width="5" height="19.8" rx="2.5"/><rect x="80" y="7.5" width="5" height="39.0" rx="2.5"/><rect x="90" y="14.5" width="5" height="25.0" rx="2.5"/><rect x="100" y="4.1" width="5" height="45.8" rx="2.5"/><rect x="110" y="19.2" width="5" height="15.6" rx="2.5"/><rect x="120" y="11.4" width="5" height="31.2" rx="2.5"/><rect x="130" y="17.1" width="5" height="19.8" rx="2.5"/><rect x="140" y="21.8" width="5" height="10.4" rx="2.5"/></svg><input type="range" min="0" max="73" step="1" value="0" aria-label="Position in A student’s voice note" /><span class="wave-focus"></span></div>
+              <button class="play-dot needs-js" type="button" aria-label="Play A student’s voice note"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+              <p class="tile-label"><b>A student’s voice note</b><span class="voice-time">1:13</span>, in Malayalam</p>
+              <audio controls preload="none" src="/site/media/voice-note-student-ml.m4a"></audio>
+            </div>
+          </li>
+          <li>
+            <figure class="rev">
+              <svg class="rev-mark" viewBox="0 0 40 30" aria-hidden="true"><use href="#i-quote"/></svg>
+              <blockquote><p>We tried a robotics camp last year and it fizzled out after two weeks. This one she actually finishes. She asks when the next session is before I even bring it up.</p></blockquote>
+              <figcaption class="rev-by"><span class="rev-face p-yp" aria-hidden="true">A</span><p><b>Anjali’s father</b><span>YoungPreneur parent, Kannur</span></p></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="rev">
+              <svg class="rev-mark" viewBox="0 0 40 30" aria-hidden="true"><use href="#i-quote"/></svg>
+              <blockquote><p>I had a few ideas, but I was stuck. After attending this session, I got more clarity and confidence to move forward!</p></blockquote>
+              <figcaption class="rev-by"><span class="rev-face p-tg" aria-hidden="true">H</span><p><b>Harikrishnan, 16</b><span>Student, Startup Idea Session</span></p></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section warm tinker" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">Every child starts by <span class="mark">tinkering</span></h2>
+        <p class="lead">It is how we think about learning. One stage leads into the next.</p>
+        <div class="chain">
+          <picture><source media="(min-width: 44rem)" srcset="/site/img/journey-wide.svg" width="870" height="320" /><img src="/site/img/journey-tall.svg" width="320" height="870" loading="lazy" decoding="async" alt="" /></picture>
+          <ol>
+            <li><h3>Tinkering</h3><p>Try a tool and see how it works.</p></li>
+            <li><h3>Innovation</h3><p>Solve a real problem and test the result.</p></li>
+            <li><h3>Entrepreneurship</h3><p>Find out who needs it and whether they would use it.</p></li>
+          </ol>
+        </div>
+        <p class="note">Children can start at different points and explore at their own pace. A short activity may cover just one stage.</p>
+      </div>
+    </section>
+
+    <section class="section" id="mentoring" aria-labelledby="mentoring-title">
+      <div class="wrap">
+        <div class="mentoring">
           <div>
-            <h2>Not sure where your child starts?<br />Talk to a mentor.</h2>
-            <p>
-              One personalised session to explore your child's interests,
-              discover possibilities, and take the first step towards creating something.
-            </p>
+            <h2 id="mentoring-title">Weekly 1:1 mentoring</h2>
+            <p>In <a href="/youngpreneur/" data-link="youngpreneur">YoungPreneur</a> and <a href="/innovation-school/" data-link="innovationSchool">InnovationSchool</a>, your child has their own mentor, who works with them on their own idea.</p>
+            <ul class="ticks">
+              <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></span>One hour, live online</li>
+              <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></span>At your child’s own pace</li>
+              <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></span>Feedback on their project</li>
+              <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></span>LMS with videos and tasks</li>
+            </ul>
           </div>
-          <a href="/100-young-founders/" class="btn btn-yellow">Book a Mentor Session</a>
+          <div class="laptop">
+            <div class="laptop-screen" data-clip="/site/media/mentor-session.mp4">
+              <img src="/site/img/mentor-session-720.webp" width="720" height="532" loading="lazy" decoding="async" alt="A YoungMinds mentor at his laptop, talking a student through their project" />
+            </div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer class="ym-footer">
-      <div class="container" style="padding-top: 40px;">
-  <div class="ym-footer__top">
-
-    <div class="ym-footer__brand">
-      <div class="ym-footer__logo">
-        <img src="./images/logo.png" alt="YoungMinds.app" class="ym-footer__logo-img" width="180" />
+    <section class="section warm" id="faqs" data-no-float aria-labelledby="faqs-title">
+      <div class="wrap faq">
+        <div class="faq-side">
+          <h2 id="faqs-title">Questions <span class="mark">parents ask</span></h2>
+          <p class="lead">Can’t find your answer?</p>
+          <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20have%20a%20question%20before%20my%20child%20joins." data-link="wa:question" target="_blank" rel="noopener">Ask us on WhatsApp<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="faq-list">
+        <details id="faq-which">
+          <summary><span>Which program is right for my child?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>Start with what they enjoy.</b> <a href="/youngpreneur/" data-link="youngpreneur">YoungPreneur</a> is for ages 11–18 who want to try building a startup. <a href="/innovation-school/" data-link="innovationSchool">InnovationSchool</a> is for Grades 3–12 who like making things. Tinker@Home is a short way to learn one new skill, and <a href="https://www.tinkergram.org/" data-link="tinkergram">TinkerGram</a> is a free community.</p></div>
+        </details>
+        <details id="faq-cost">
+          <summary><span>What does it cost?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>YoungPreneur is ₹19,999 for the 100 days.</b> InnovationSchool is ₹17,500 for the year, and a hardware kit is optional and priced separately. TinkerGram is free to join.</p><p><a href="/youngpreneur/#pricing" data-link="youngpreneurFees">YoungPreneur fees</a> <a href="/innovation-school/#fees" data-link="innovationSchoolFees">InnovationSchool fees and kits</a></p></div>
+        </details>
+        <details id="faq-try">
+          <summary><span>Can we try it before joining?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>Yes.</b> YoungPreneur has a seven-day experience for ₹999. InnovationSchool has a 60-minute live online demo with a mentor.</p><p><a href="/100-young-founders/" data-link="youngFounders">See the seven-day experience</a> <a href="/innovation-school/#demo" data-link="innovationSchoolDemo">See the InnovationSchool demo</a></p></div>
+        </details>
+        <details id="faq-experience">
+          <summary><span>Does my child need experience, or an idea?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>No.</b> YoungPreneur and InnovationSchool both begin with small, guided projects. If your child already has an idea, they can work on that.</p></div>
+        </details>
+        <details id="faq-school">
+          <summary><span>Will this affect school studies?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>Both programs run alongside school.</b> There is one 60-minute online session a week, with tasks to do in between. Ask us how to plan around exams.</p></div>
+        </details>
+        <details id="faq-mentoring">
+          <summary><span>How does the mentoring work?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>Your child meets their own mentor online every week.</b> The mentor looks at what they have done, guides them and agrees the next step. Your child makes the decisions. <a href="#mentoring">See what happens in a session</a></p></div>
+        </details>
+        <details id="faq-language">
+          <summary><span>Which language are sessions in?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p><b>InnovationSchool sessions are in Malayalam and English.</b> For the other programs, <a href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20have%20a%20question%20before%20my%20child%20joins." data-link="wa:question" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div>
+        </details>
+        </div>
       </div>
-      <p class="ym-footer__desc">
-        An Innovation & Entrepreneurship Ecosystem for School Students.<br>
-        A different future for your child.<br>
-        Tinkering → Idea it.<br>
-        Innovation → Prototype it.<br>
-        Entrepreneurship → Startup it.<br>
-        1M YoungPreneurs by 2031.<br>
-      </p>
+    </section>
 
-      <div class="ym-footer__socials">
-        <a href="https://www.facebook.com/youngminds.app1" target="_blank"  class="ym-footer__social" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/youngminds.app" target="_blank" class="ym-footer__social" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/company/youngmindsapp" target="_blank"  class="ym-footer__social" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.75c0-1.37-.02-3.14-1.92-3.14-1.92 0-2.22 1.5-2.22 3.04V21h-4V9Z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@youngminds_app" target="_blank"  class="ym-footer__social" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.45-5.17a2.78 2.78 0 0 0-1.96-1.97C18.88 4.4 12 4.4 12 4.4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.96 1.97C1 8.5 1 12 1 12s0 3.5.45 5.17a2.78 2.78 0 0 0 1.96 1.97c1.71.46 8.59.46 8.59.46s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.97C23 15.5 23 12 23 12ZM9.75 15.5v-7l6 3.5-6 3.5Z"/></svg>
-        </a>
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <h2 id="team-title">Meet the team, <span class="mark">in their own words</span></h2>
+        <div class="team">
+          <figure class="founder">
+            <blockquote>
+              <p class="big">“I started YoungMinds.app with my daughter’s future on my mind.</p>
+              <p>She is growing up in a world that keeps changing. After more than ten years in the innovation and startup industry, I could feel which way the wind was blowing. So I put everything I had learned into building this.”</p>
+            </blockquote>
+            <figcaption class="who"><img src="/site/img/mubassir-mk-200.webp" width="200" height="200" loading="lazy" decoding="async" alt="" /><p><b>Mubassir MK</b><span>Founder &amp; CEO</span></p></figcaption>
+          </figure>
+          <ul class="voices">
+        <li class="v-yellow">
+          <blockquote><p>“I’m obsessed with how people learn. We forget most of what we’re told, but we remember what we work out for ourselves. So I care less about what a child can repeat, and more about what they can build.”</p></blockquote>
+          <div class="who"><span class="initial" aria-hidden="true">Y</span><p><b>Yadhu</b><span>Chief Innovation Officer</span></p></div>
+        </li>
+        <li class="v-green">
+          <blockquote><p>“I chose my career the way society expected me to. Later, I realised how fast the world is changing. I joined this mission so that children can have more than the traditional path.”</p></blockquote>
+          <div class="who"><img src="/site/img/abhanya-200.webp" width="200" height="200" loading="lazy" decoding="async" alt="" /><p><b>Abhanya</b><span>Learning Designer</span></p></div>
+        </li>
+        <li class="v-coral">
+          <blockquote><p>“Curiosity pulled me into technology. I explored, joined events and picked up many skills, but innovation is what I enjoyed most. It helped me grow, and I want children to have the same chance.”</p></blockquote>
+          <div class="who"><img src="/site/img/mohammed-shamil-200.webp" width="200" height="200" loading="lazy" decoding="async" alt="" /><p><b>Mohammed Shamil</b><span>Technical Lead</span></p></div>
+        </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="ym-footer__divider" aria-hidden="true"></div>
-
-    <nav class="ym-footer__col" aria-label="Quick Links">
-      <h3 class="ym-footer__col-title">Quick Links</h3>
-      <ul class="ym-footer__links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Blogs</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </nav>
-
-    <nav class="ym-footer__col" aria-label="Programs">
-      <h3 class="ym-footer__col-title">Programs</h3>
-      <ul class="ym-footer__links">
-        <li><a href="https://www.youngminds.app/youngpreneur/">YoungPreneur</a></li>
-        <li><a href="https://www.youngminds.app/innovation-school/">InnovationSchool</a></li>
-      </ul>
-    </nav>
-
-    <nav class="ym-footer__col" aria-label="School">
-      <h3 class="ym-footer__col-title">School</h3>
-      <ul class="ym-footer__links">
-        <li><a href="#">IEH Partnership</a></li>
-        <li><a href="#">Educator Bootcamp</a></li>
-        <li><a href="#">NEP 2020 Alignment</a></li>
-      </ul>
-    </nav>
-
-  </div>
-
-  <div class="ym-footer__bottom">
-    <p class="ym-footer__copyright">©2026 YM Innovations Pvt Ltd. All rights reserved</p>
-    <div class="ym-footer__legal">
-      <a href="#">Terms &amp; conditions</a>
-      <span class="ym-footer__legal-sep" aria-hidden="true"></span>
-      <a href="/privacy-policy/">Privacy policy</a>
-    </div>
-  </div>
-  </div>
-</footer>
+    <section class="wrap flush" data-no-float aria-labelledby="final-title">
+      <div class="final">
+        <figure><img src="/site/img/mentor-with-students-1048.webp" srcset="/site/img/mentor-with-students-640.webp 640w, /site/img/mentor-with-students-1048.webp 1048w" sizes="(min-width: 56rem) 46vw, 92vw" width="1048" height="940" loading="lazy" decoding="async" alt="A mentor standing with two girls who are drawing with 3D pens" /></figure>
+        <div class="final-text">
+          <h2 id="final-title">Talk to a mentor <span class="mark mark-dark">before you choose</span></h2>
+          <p>Tell us what your child enjoys, and we’ll suggest one good first step.</p>
+          <div class="row"><a class="btn btn-yellow" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20could%20you%20help%20me%20choose%20a%20starting%20point%20for%20my%20child%3F" data-link="wa:choose" target="_blank" rel="noopener">Chat on WhatsApp<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="/about/">Read our story</a></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    // Mobile nav toggle
-    const toggle = document.querySelector(".nav-toggle");
-    const links = document.querySelector(".nav-links");
-    toggle.addEventListener("click", () => {
-      links.classList.toggle("nav-links--open");
-    });
+  <footer class="foot" data-no-float>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.webp" width="598" height="111" loading="lazy" alt="" /></a>
+          <p>An innovation and entrepreneurship ecosystem for school students. We are working towards 1&nbsp;million YoungPreneurs by 2031.</p>
+          <div class="social">
+          <a href="https://www.facebook.com/youngminds.app1" data-link="facebook" target="_blank" rel="noopener" aria-label="YoungMinds.app on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path class="k" fill="#fff" d="M13.3 22.4v-7.6h2.5l.4-2.9h-2.9v-1.8c0-.85.3-1.45 1.5-1.45h1.5V6.1c-.3-.05-1.2-.1-2.2-.1-2.2 0-3.7 1.35-3.7 3.75v2.15H8v2.9h2.4v7.6Z"/></svg></a>
+          <a href="https://www.instagram.com/youngminds.app" data-link="instagram" target="_blank" rel="noopener" aria-label="YoungMinds.app on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/></svg></a>
+          <a href="https://www.linkedin.com/company/youngmindsapp" data-link="linkedin" target="_blank" rel="noopener" aria-label="YoungMinds.app on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 9h3.9v12H3.5Z"/><circle cx="5.45" cy="5.2" r="2.25" fill="currentColor"/><path fill="currentColor" d="M9.8 9h3.7v1.7c.6-1.1 1.9-2 3.8-2 3.5 0 4.2 2.2 4.2 5.3v7h-3.9v-6.3c0-1.5-.1-2.9-1.9-2.9s-2 1.4-2 2.8V21H9.8Z"/></svg></a>
+          <a href="https://www.youtube.com/@youngminds_app" data-link="youtube" target="_blank" rel="noopener" aria-label="YoungMinds.app on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path class="k" fill="#fff" d="M10 8.6v6.8l5.8-3.4Z"/></svg></a>
+          </div>
+        </div>
+        <nav aria-labelledby="foot-programs">
+          <h2 id="foot-programs">Programs</h2>
+          <ul class="foot-list">
+            <li><a href="/youngpreneur/" data-link="youngpreneur">YoungPreneur</a></li>
+            <li><a href="/innovation-school/" data-link="innovationSchool">InnovationSchool</a></li>
+            <li><a href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20which%20Tinker%40Home%20sessions%20can%20my%20child%20join%3F" data-link="tinkerAtHome" target="_blank" rel="noopener">Tinker@Home<span class="vh" data-th-hint>, ask on WhatsApp</span></a></li>
+            <li><a href="https://www.tinkergram.org/" data-link="tinkergram">TinkerGram</a></li>
+            <li><a href="/100-young-founders/" data-link="youngFounders">100 Young Founders</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-ym">
+          <h2 id="foot-ym" class="as-brand">YoungMinds.app</h2>
+          <ul class="foot-list">
+            <li><a href="/about/">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20would%20like%20to%20know%20more." data-link="wa:hello" target="_blank" rel="noopener">Contact on WhatsApp</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="legal">
+        <p>© <span data-year>2026</span> YM Innovations Pvt Ltd</p>
+        <a href="/privacy-policy/" data-link="privacy">Privacy policy</a>
+      </div>
+    </div>
+  </footer>
 
-    const track = document.getElementById('track');
-    const cards = Array.from(track.children);
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const dotsWrap = document.getElementById('dots');
-
-    cards.forEach((_, i) => {
-      const d = document.createElement('button');
-      d.className = 'dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
-      d.addEventListener('click', () => scrollToCard(i));
-      dotsWrap.appendChild(d);
-    });
-    const dots = Array.from(dotsWrap.children);
-
-    function cardStep() {
-      return cards[0].getBoundingClientRect().width + 24; // gap
-    }
-
-    function scrollToCard(i) {
-      track.scrollTo({ left: i * cardStep(), behavior: 'smooth' });
-    }
-
-    function currentIndex() {
-      return Math.round(track.scrollLeft / cardStep());
-    }
-
-    function updateUI() {
-      const idx = Math.max(0, Math.min(cards.length - 1, currentIndex()));
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      prevBtn.disabled = track.scrollLeft <= 4;
-      nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
-    }
-
-    prevBtn.addEventListener('click', () => scrollToCard(Math.max(0, currentIndex() - 1)));
-    nextBtn.addEventListener('click', () => scrollToCard(Math.min(cards.length - 1, currentIndex() + 1)));
-
-    let scrollTimeout;
-    track.addEventListener('scroll', () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(updateUI, 60);
-    });
-
-    // drag-to-scroll (desktop)
-    let isDown = false, startX, scrollStart;
-    track.addEventListener('mousedown', (e) => {
-      isDown = true;
-      track.classList.add('dragging');
-      startX = e.pageX;
-      scrollStart = track.scrollLeft;
-    });
-    window.addEventListener('mouseup', () => {
-      if (!isDown) return;
-      isDown = false;
-      track.classList.remove('dragging');
-      scrollToCard(currentIndex());
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      track.scrollLeft = scrollStart - (e.pageX - startX);
-    });
-
-    window.addEventListener('resize', updateUI);
-    updateUI();
-
-  </script>
-
-  <a class="whatsapp-fab" href="https://wa.me/919496040431" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-    <img src="./images/whatsapp.png" alt="">
-  </a>
+  <a class="float" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20would%20like%20to%20know%20more." data-link="wa:hello" target="_blank" rel="noopener" aria-label="Chat with YoungMinds on WhatsApp" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 </body>
 </html>
