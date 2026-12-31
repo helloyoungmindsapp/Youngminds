@@ -309,6 +309,7 @@ html:has(.player[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .state { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .75rem; border-radius: 2rem; background: #fff; color: var(--ink); font-weight: 600; font-size: .9375rem; }
 .state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot, var(--green)); }
 .card-foot { margin-top: auto; padding-top: .75rem; }
+.card-apply { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-top: 1.125rem; }
 .c-yellow { background: var(--yellow); color: var(--ink); }
 .c-yellow .link, .c-line .link { color: var(--ink); }
 .c-navy { background: var(--ink); color: #D9D9E6; --dot: var(--yellow); }
