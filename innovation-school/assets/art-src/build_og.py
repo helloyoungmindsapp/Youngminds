@@ -18,9 +18,10 @@ d = ImageDraw.Draw(og)
 for x in range(0, W, 22):
     for y in range(0, H, 22):
         d.ellipse((x, y, x + 2, y + 2), fill=(232, 226, 214))
-# charcoal bar with the official (transparent-background) logo
-d.rectangle((0, 0, W, 92), fill=(60, 82, 214))
-logo = rast("brand/innovation-school-logo-web.svg", 330)
+# white bar with the official logo
+d.rectangle((0, 0, W, 92), fill=(255, 255, 255))
+d.rectangle((0, 91, W, 92), fill=INK)
+logo = rast("brand/innovation-school-logo-2026.svg", 400)
 og.paste(logo, (64, (92 - logo.height) // 2), logo)
 d.rectangle((0, H - 14, W, H), fill=RED)
 # characters

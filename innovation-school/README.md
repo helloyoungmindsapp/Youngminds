@@ -264,3 +264,7 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 - **Kit option:** a checkbox on each card, ticked at first, updates the total. Junior (Grades 3–5) ₹4,500, Senior (Grades 6–8) ₹6,000, Pro a customised kit with its price on request. Prices are in `index.html` (`data-fee`, `data-kit`, the visible text and the FAQ answer).
 - **Wording:** "Hardware kit included" is gone from the kit section, FAQ and search description, because the kit is now optional.
 - **Founder card:** "Founder & CEO, YoungMinds.app".
+
+## New logo (31 December 2026)
+
+- **Logo:** `assets/brand/innovation-school-logo-2026.svg`, exactly as supplied, in the header and on the share image (its top bar is now white). Its own red and yellow stay as supplied; the page colours are unchanged. The earlier logo files are kept but not used.
