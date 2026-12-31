@@ -62,7 +62,7 @@
     if (!ev.src) return; // poster illustration only
     var poster = $(".hv-poster", fig);
     if (ev.poster) poster.src = ev.poster;
-    var btn = el("button", "hv-play"); btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + (ev.title || "How Innovation School works"));
+    var btn = el("button", "hv-play"); btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + (ev.title || "How InnovationSchool works"));
     btn.innerHTML = '<span class="play">' + PLAY + "</span>"; if (ev.duration) btn.appendChild(el("span", "hv-len", ev.duration));
     frame.appendChild(btn);
     btn.addEventListener("click", function () {

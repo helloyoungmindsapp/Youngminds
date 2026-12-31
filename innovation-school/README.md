@@ -268,3 +268,12 @@ Open `http://localhost:5175/innovation-school/?ym_debug=1`.
 ## New logo (31 December 2026)
 
 - **Logo:** `assets/brand/innovation-school-logo-2026.svg`, exactly as supplied, in the header and on the share image (its top bar is now white). Its own red and yellow stay as supplied; the page colours are unchanged. The earlier logo files are kept but not used.
+
+## Name and film update (31 December 2026)
+
+- **Name:** written as one word, "InnovationSchool", everywhere on the page, in the page title and share text, and in the WhatsApp messages. Analytics names and IDs are unchanged, so reports stay continuous.
+- **Film:** `innovationschool-explainer-1080p-v2.mp4`, an exact copy of the website film in delivery package V2. Only the end card changed (new logo). It replaces the V1 film.
+
+## Footer (31 December 2026)
+
+- **Footer:** same layout as the YoungPreneur footer: product logo and one-line description on the left, links on the right, then the copyright line. The trademark notice stays below it.

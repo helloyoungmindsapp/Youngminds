@@ -1,5 +1,5 @@
 /* =====================================================================
-   Innovation School landing page — SINGLE PLACE TO EDIT PRICES, LINKS,
+   InnovationSchool landing page — SINGLE PLACE TO EDIT PRICES, LINKS,
    MEDIA, IDs AND CONTENT THAT IS STILL WAITING FOR CONFIRMATION.
 
    Rule: only switch something on once it is confirmed. Nothing here may
@@ -21,7 +21,7 @@ window.IS_CONFIG = {
   bookingUrl: "",
   bookingOpensInNewTab: true,
   bookingWhatsappMessage:
-    "Hi YoungMinds! I'd like to book the Innovation School demo session.\n\n" +
+    "Hi YoungMinds! I'd like to book the InnovationSchool demo session.\n\n" +
     "Child's grade:\n" +
     "Preferred day/time:",
 
@@ -31,9 +31,9 @@ window.IS_CONFIG = {
      proposal PDF printed 94978 40431; it is NOT used until confirmed.       */
   contact: {
     whatsappNumber: "919496040431",
-    whatsappMessage: "Hi YoungMinds! I would like to know more about the Innovation School programme for my child.",
+    whatsappMessage: "Hi YoungMinds! I would like to know more about the InnovationSchool programme for my child.",
     // Enrolment enquiry button under the fees (data-wa-msg="fees")
-    feesMessage: "Hi YoungMinds! I'm interested in enrolling my child in Innovation School. Please share the admission details.",
+    feesMessage: "Hi YoungMinds! I'm interested in enrolling my child in InnovationSchool. Please share the admission details.",
   },
 
   /* ---------------- LEGAL ----------------
@@ -42,15 +42,15 @@ window.IS_CONFIG = {
   legal: { termsUrl: "" },
 
   /* ---------------- HERO: EXPLAINER VIDEO ----------------
-     Approved final film (delivery package V1, 29 December 2026), website
+     Approved final film (delivery package V2, 31 December 2026), website
      version without burned-in subtitles. Cover: designed from the film's own
      artwork and closing line, also set in index.html. Click to play, with controls, sound on, no
      autoplay; the film loads only after the visitor taps play. Subtitles and
      captions are off until the viewer chooses them in the player.           */
   explainerVideo: {
-    src: "assets/explainer/innovation-school-explainer-1080p.mp4",
+    src: "assets/explainer/innovationschool-explainer-1080p-v2.mp4",
     poster: "assets/explainer/innovation-school-explainer-thumbnail.webp",
-    title: "How Innovation School works",
+    title: "How InnovationSchool works",
     duration: "1:33",
     tracks: [
       { kind: "subtitles", src: "assets/explainer/subtitles-en-GB.vtt", label: "English" },
@@ -59,7 +59,7 @@ window.IS_CONFIG = {
   },
 
   /* ---------------- DOMAINS AND TOOLS ----------------
-     Breadth examples taken from the current Grade 8 plan (Innovation School
+     Breadth examples taken from the current Grade 8 plan (InnovationSchool
      Grade 8 curriculum, Oct 2026). CONFIRM per grade before publishing more.
      Deliberately NOT shown (on the handwritten list, not in the current plan):
      animation, digital design, data science.                                 */

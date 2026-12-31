@@ -523,16 +523,15 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .final-paths { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; font-size: 14.5px; color: #c9d0ff; }
 
 /* ============ 15. FOOTER — copied from /youngpreneur-ai/styles.css (same values) ============ */
-.site-footer { margin-top: 96px; border-top: 1px solid var(--line); background: #f7faf8; padding: 36px 0 28px; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.footer-brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.footer-brand img { width: 150px; }
-.footer-brand p { color: var(--gray); font-size: 14px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; font-weight: 500; }
-.footer-links a { text-decoration: none; padding: 6px 0; }
-.footer-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.footer-bottom { margin-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--gray); }
-.footer-legal { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--gray); }
+.site-footer { margin-top: 72px; border-top: 4px solid var(--yellow); background: var(--white); padding: 24px 0 16px; font-size: 14.5px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 24px; }
+.footer-brand img { width: 190px; height: auto; }
+.footer-brand p { margin-top: 6px; font-size: 14px; color: var(--gray); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.footer-links a { font-weight: 600; text-decoration: none; }
+.footer-links a:hover { color: var(--coral); text-decoration: underline; text-underline-offset: 3px; }
+.container.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--gray); }
+.footer-legal { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--gray); }
 
 /* Consent + sticky CTA (YoungMinds components) */
 .consent { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 440px; padding: 18px 20px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 0 var(--ink-2); font-size: 14px; }
@@ -640,7 +639,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   .final-panel { padding: 28px 20px; box-shadow: 6px 6px 0 0 var(--coral); border-radius: 24px; gap: 24px; }
   .final-kid { width: 170px; }
   .final-cta .btn { width: 100%; }
-  .site-footer { margin-top: 72px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* the sticky button hides over the footer, so no extra space is needed for it */
+  .site-footer { margin-top: 48px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(250,250,247,0), rgba(250,250,247,.96) 35%); transform: translateY(110%); transition: transform .3s ease; pointer-events: none; }
   .sticky-cta.show { transform: none; pointer-events: auto; }
