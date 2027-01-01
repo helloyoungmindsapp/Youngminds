@@ -556,15 +556,30 @@
     window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(start, 150); });
     // closing the chat on a phone puts the page back where it was: jump there, do not glide down from the top
     document.addEventListener("click", function (e) { root.classList.toggle("glide", e.target.id !== "convyflow-widget"); }, true);
+    // its greeting shows for 8 seconds; drop it as soon as it would cover a card, link or button
+    function greeting() {
+      var b = bubble(), g = b && b.getRootNode().querySelector(".cf-greeting-popup");
+      if (!g) return false;
+      var r = g.getBoundingClientRect();
+      var covers = $$("a, button, input, summary, .card").some(function (n) {
+        var q = n.getBoundingClientRect();
+        return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top && getComputedStyle(n).visibility !== "hidden";
+      });
+      if (covers || b.style.visibility === "hidden") g.remove();
+      return true;
+    }
     function found() {
       var b = bubble(), look = document.createElement("style");
       if (!b) return false;
       // theirs has no keyboard focus ring, and on short laptop screens the phone number field was out of sight
       look.textContent = ".cf-bubble:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }" +
         "@media (min-width: 481px) and (max-height: 760px) { .cf-prechat__header { padding: 18px 24px 8px; } .cf-prechat__title { font-size: 20px; margin-bottom: 2px; }" +
-        " .cf-prechat__title br { display: none; } .cf-prechat__form-content { gap: 8px; } .cf-prechat__form-footer { padding-top: 4px; } .cf-prechat__submit { padding: 10px; } }";
+        " .cf-prechat__title br { display: none; } .cf-prechat__form-content { gap: 8px; } .cf-prechat__form-footer { padding-top: 4px; } .cf-prechat__submit { padding: 10px; } }" +
+        // the greeting sits beside the button, level with its middle (56px button, 24px from the corner)
+        "@media (min-width: 481px) { .cf-greeting-popup { right: 92px !important; bottom: 52px !important; translate: 0 50%; max-width: min(26rem, 32vw) !important; } }";
       b.getRootNode().appendChild(look);
       settle();
+      if (greeting()) var check = setInterval(function () { if (!greeting()) clearInterval(check); }, 100);
       return true;
     }
     // the chat may load before or after this file
