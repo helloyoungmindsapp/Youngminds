@@ -37,9 +37,9 @@ window.IS_CONFIG = {
   },
 
   /* ---------------- LEGAL ----------------
-     No Terms & Conditions page exists on youngminds.app yet (the homepage
-     link points to "#"). Paste its URL here and the footer link appears.   */
-  legal: { termsUrl: "" },
+     The footer shows a Terms & Conditions link to this address. Leave it
+     empty to hide the link.                                                */
+  legal: { termsUrl: "/terms-and-conditions/" },
 
   /* ---------------- HERO: EXPLAINER VIDEO ----------------
      Approved final film (delivery package V2, 31 December 2026), website
