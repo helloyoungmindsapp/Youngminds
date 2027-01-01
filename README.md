@@ -17,7 +17,9 @@ Mandan Universe	Hands-on innovation workshops and idea challenges.
 Website
 - Live site: https://www.youngminds.app/
 - Startup Idea Session: https://www.youngminds.app/startup-idea-session/
+- Contact: https://www.youngminds.app/contact/
 - Privacy Policy: https://www.youngminds.app/privacy-policy/
+- Terms & Conditions: https://www.youngminds.app/terms-and-conditions/
 The Startup Idea Session page links to an external booking flow hosted on Wise.live.
 Analytics and privacy
 The Startup Idea Session landing page uses Google Analytics 4 (GA4) through Google Tag Manager (GTM), subject to the site's cookie-consent controls.

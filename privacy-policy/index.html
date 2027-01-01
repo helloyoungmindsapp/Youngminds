@@ -36,7 +36,7 @@
 
     .site-header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
     .site-header .container { max-width: 1200px; display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-    .site-header img { width: 150px; }
+    .site-header img { width: 190px; }
     .back { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 16px; box-shadow: 3px 3px 0 var(--ink); background: var(--yellow); white-space: nowrap; }
     .back:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
 
@@ -72,11 +72,16 @@
     @media (max-width: 560px) {
       body { font-size: 16px; }
       .container { padding: 0 16px; }
-      .site-header img { width: 124px; }
+      .site-header img { width: 150px; }
       .back { font-size: 14px; padding: 6px 12px; }
       .hero { padding: 40px 0 32px; }
       .summary { padding: 20px 18px; box-shadow: 4px 4px 0 var(--ink); }
       h2 { font-size: 23px; }
+    }
+    @media (max-width: 359px) {
+      .site-header .container { gap: 10px; }
+      .site-header img { width: 108px; }
+      .back { font-size: 13px; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -85,7 +90,7 @@
 
   <header class="site-header">
     <div class="container">
-      <a href="../" aria-label="YoungMinds.app home"><img src="../images/logo.png" alt="YoungMinds.app" width="454" height="82" /></a>
+      <a href="../" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.svg" alt="YoungMinds.app" width="731" height="169" /></a>
       <a class="back" href="../">Back to YoungMinds.app</a>
     </div>
   </header>
@@ -94,7 +99,7 @@
     <div class="container">
       <span class="eyebrow">Legal</span>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 1 December 2026</p>
+      <p class="updated">Last updated: 1 January 2027</p>
     </div>
   </div>
 
@@ -102,9 +107,9 @@
     <div class="summary">
       <h2>The short version</h2>
       <ul>
-        <li>We only use analytics on our <a href="../startup-idea-session/">Startup Idea Session</a>, <a href="../youngpreneur/">YoungPreneur</a> and <a href="../innovation-school/">Innovation School</a> pages, and only if you click <strong>Accept</strong>.</li>
+        <li>We use analytics on our <a href="../youngpreneur/">YoungPreneur</a> and <a href="../innovation-school/">InnovationSchool</a> pages, and only if you click <strong>Accept</strong>.</li>
         <li>Analytics is set up so that it does not receive your name, phone number, email or anything you type.</li>
-        <li>We do not use advertising cookies, advertising tracking or ad personalisation.</li>
+        <li>On these pages, we do not use advertising cookies, advertising tracking or ad personalisation.</li>
         <li>You can change your choice at any time.</li>
       </ul>
     </div>
@@ -115,10 +120,10 @@
     </section>
 
     <section aria-labelledby="analytics">
-      <h2 id="analytics">Analytics on the Startup Idea Session, YoungPreneurAi and Innovation School pages</h2>
+      <h2 id="analytics">Analytics on the YoungPreneur and InnovationSchool pages</h2>
       <h3>Only with your permission</h3>
-      <p>We use Google Analytics 4, loaded through Google Tag Manager, on three pages only: our Startup Idea Session page (youngminds.app/startup-idea-session/), our YoungPreneur page (youngminds.app/youngpreneur/) and our Innovation School page (youngminds.app/innovation-school/). The rest of youngminds.app does not use analytics or advertising cookies.</p>
-      <p>The first time you visit any of these pages, a banner asks whether you accept cookies. Your choice applies to all three pages. Nothing is loaded and no analytics cookie is set unless you click <strong>Accept</strong>. If you click <strong>Decline</strong>, or don't answer, the page works exactly the same and nothing is sent to Google Analytics.</p>
+      <p>We use Google Analytics 4, loaded through Google Tag Manager, on our YoungPreneur page (youngminds.app/youngpreneur/) and our InnovationSchool page (youngminds.app/innovation-school/). Our homepage and our About, Contact and Terms pages do not use analytics or advertising cookies.</p>
+      <p>The first time you visit either of these pages, a banner asks whether you accept cookies. Your choice applies to both pages. Nothing is loaded and no analytics cookie is set unless you click <strong>Accept</strong>. If you click <strong>Decline</strong>, or don't answer, the page works exactly the same and nothing is sent to Google Analytics.</p>
 
       <h3>What we measure</h3>
       <p>If you accept, we measure how these pages are used, for example:</p>
@@ -126,8 +131,8 @@
         <li>which parts of the page were viewed and how far people scrolled</li>
         <li>which FAQ questions were opened, and which “Read more” links on reviews were used</li>
         <li>whether a student video was played, played halfway, or finished</li>
-        <li>on the YoungPreneurAi page, which stops of the 100-day journey were reached or selected, and use of the student review carousels</li>
-        <li>on the Innovation School page, which stops of the learning journey were reached or selected, which Design Thinking stages, technology areas and highlight cards were opened, and whether the fees section was viewed</li>
+        <li>on the YoungPreneur page, which stops of the 100-day journey were reached or selected, and use of the student review carousels</li>
+        <li>on the InnovationSchool page, which stops of the learning journey were reached or selected, which Design Thinking stages, technology areas and highlight cards were opened, and whether the fees section was viewed</li>
         <li>clicks on the “Book” buttons and the WhatsApp link, and the address of any link that takes you to another website</li>
       </ul>
       <p>Google Analytics also receives the general information it collects from any website. This includes your device and browser type, screen size, language, approximate location (country or city), the page address, and how you found the page (for example, the website or campaign link you came from).</p>
@@ -141,13 +146,13 @@
       <ul>
         <li>Google Analytics uses your IP address only to estimate your approximate location. It does not log or store the IP address.</li>
         <li>Google signals and ad personalisation are turned off, and advertising cookies stay switched off even if you accept, so this data is not used to build advertising profiles.</li>
-        <li>We do not use Meta (Facebook or Instagram) tracking on our website.</li>
+        <li>We do not use Meta (Facebook or Instagram) tracking on these pages.</li>
       </ul>
     </section>
 
     <section aria-labelledby="cookies">
       <h2 id="cookies">Cookies and browser storage</h2>
-      <p>These are only set on the Startup Idea Session, YoungPreneurAi and Innovation School pages:</p>
+      <p>These are set on the YoungPreneur and InnovationSchool pages:</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -186,17 +191,17 @@
            "child". Section 9 requires verifiable parental consent before processing a child's personal
            data (Rule 10 of the DPDP Rules 2025 sets out how) and prohibits tracking or behavioural
            monitoring of children. Clicking "Accept" on a cookie banner is NOT verifiable parental consent.
-           Innovation School (Grades 3-9, about ages 8-15) widens this to younger children.
+           InnovationSchool (Grades 3-9, about ages 8-15) widens this to younger children.
            A lawyer must decide whether page analytics on these pages is permitted, and on what basis, before
            the relevant provisions take effect, and whether this paragraph needs changing. Do not describe
            the site as "DPDP compliant" without that sign-off. -->
-      <p>Many visitors to our website are students aged 8 to 18, or their parents. Because of this, analytics stays off unless someone clicks Accept. We keep names and contact details out of analytics, and we do not use advertising cookies, advertising tracking or ad personalisation. If you are under 18, please decide about cookies together with a parent or guardian. A parent or guardian can also contact us to ask about, or have us delete, information about their child.</p>
+      <p>Many visitors to our website are students aged 8 to 18, or their parents. Because of this, analytics stays off unless someone clicks Accept. We keep names and contact details out of analytics, and on these pages we do not use advertising cookies, advertising tracking or ad personalisation. If you are under 18, please decide about cookies together with a parent or guardian. A parent or guardian can also contact us to ask about, or have us delete, information about their child.</p>
     </section>
 
     <section aria-labelledby="choices">
       <h2 id="choices">Your choices and rights</h2>
       <ul>
-        <li><strong>Change your cookie choice or withdraw consent:</strong> click <strong>Cookie settings</strong> at the bottom of the <a href="../startup-idea-session/">Startup Idea Session</a>, <a href="../youngpreneur/">YoungPreneur</a> or <a href="../innovation-school/">Innovation School</a> page. If you choose Decline, analytics stops straight away and its cookies are deleted from your browser. Information sent before you withdrew is not deleted automatically; contact us if you would like it removed.</li>
+        <li><strong>Change your cookie choice or withdraw consent:</strong> click <strong>Cookie settings</strong> at the bottom of the <a href="../youngpreneur/">YoungPreneur</a> or <a href="../innovation-school/">InnovationSchool</a> page. If you choose Decline, analytics stops straight away and its cookies are deleted from your browser. Information sent before you withdrew is not deleted automatically; contact us if you would like it removed.</li>
         <li><strong>Remove cookies:</strong> clear the cookies and site data for youngminds.app in your browser settings.</li>
         <li><strong>Ask about your data:</strong> you can contact us to ask what information we hold about you, or to have it corrected or deleted, or to raise a concern.</li>
       </ul>
@@ -215,10 +220,11 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 YM Innovations Pvt Ltd. All rights reserved.</p>
+      <p>© 2027 YM Innovations Pvt Ltd. All rights reserved.</p>
       <nav aria-label="Footer">
         <a href="../">YoungMinds.app</a>
-        <a href="../startup-idea-session/">Startup Idea Session</a>
+        <a href="/terms-and-conditions/">Terms &amp; conditions</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </footer>

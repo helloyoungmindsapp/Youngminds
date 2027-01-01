@@ -1,8 +1,8 @@
 /* =====================================================================
-   YoungMinds.app homepage (/) and About page (/about/)
+   YoungMinds.app homepage (/), About, Contact and Terms pages
    SINGLE PLACE TO EDIT LINKS, WHATSAPP MESSAGES, OFFERS AND DATES.
 
-   The same addresses are also written in the two HTML files so that every
+   The same addresses are also written in the HTML files so that every
    link still works without JavaScript. When you change one here, change it
    there too (search the HTML for the data-link name).
 
@@ -15,11 +15,11 @@ window.YM_SITE = {
      and sends them; nothing is sent automatically.                          */
   whatsappNumber: "919496040431",
   whatsappMessages: {
-    choose: "Hi YoungMinds, could you help me choose a starting point for my child?",
+    choose: "Hi YoungMinds, could you help us choose a starting point?",
     grant: "Hi YoungMinds, I have a question about the Innovation Grant.",
     seed: "Hi YoungMinds, could you tell me about the seed fund for student startups?",
     question: "Hi YoungMinds, I have a question before my child joins.",
-    story: "Hi YoungMinds, I read your story. Could you help me choose a starting point for my child?",
+    story: "Hi YoungMinds, I read your story. Could you help us choose a starting point?",
     hello: "Hi YoungMinds, I would like to know more.",
   },
 
@@ -37,7 +37,9 @@ window.YM_SITE = {
     tinkergramJoin: "https://www.tinkergram.org/register/",
     login: "https://youngminds-app.wise.live/login",
     signup: "https://youngminds-app.wise.live/signup",
+    contact: "/contact/",
     privacy: "/privacy-policy/",
+    terms: "/terms-and-conditions/",
     founderLinkedin: "https://www.linkedin.com/in/mubassirmk/",
     facebook: "https://www.facebook.com/profile.php?id=61584487161066",
     instagram: "https://www.instagram.com/youngminds.app",

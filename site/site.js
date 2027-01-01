@@ -1,5 +1,5 @@
 /* =====================================================================
-   YoungMinds.app homepage (/) and About page (/about/): behaviour.
+   YoungMinds.app homepage, About, Contact and Terms pages: behaviour.
    No dependencies, no analytics, no cookies, no storage.
    Everything here improves pages that already work as plain HTML.
    ===================================================================== */
@@ -72,6 +72,32 @@
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);   // campaign tags stay
     });
   });
+
+  /* ---------- contact page: writes the message into WhatsApp. The visitor sends it; nothing is stored ---------- */
+  (function () {
+    var form = $("#message-form");
+    if (!form || !C.whatsappNumber) return;
+    var words = $("#m-text", form), fail = $("#m-error", form), sent = $(".ask-sent", form);
+    form.noValidate = true;
+    function problem(on) {
+      fail.hidden = !on;
+      if (on) { words.setAttribute("aria-invalid", "true"); words.setAttribute("aria-describedby", "m-error"); }
+      else { words.removeAttribute("aria-invalid"); words.removeAttribute("aria-describedby"); }
+    }
+    words.addEventListener("input", function () { if (words.value.trim()) problem(false); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = words.value.trim(), who = $("input[type=radio]:checked", form), name = $("#m-name", form).value.trim(), lines = [];
+      if (!text) { problem(true); words.focus(); return; }
+      if (name) lines.push("Name: " + name);
+      if (who) lines.push("I am a: " + who.value);
+      if ($("#m-about", form).value) lines.push("About: " + $("#m-about", form).value);
+      var a = $("a", sent);
+      a.href = "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent("Hi YoungMinds,\n\n" + text + (lines.length ? "\n\n" + lines.join("\n") : ""));
+      sent.hidden = false;
+      a.click();
+    });
+  })();
 
   /* ---------- only one thing plays at a time (the silent mentoring clip aside) ---------- */
   document.addEventListener("play", function (e) {
@@ -301,6 +327,195 @@
     calm.addEventListener("change", function () { wants = !calm.matches; if (calm.matches && video) { video.remove(); video = null; } sync(); state(); });
     box.appendChild(btn); state();
     new IntersectionObserver(function (list) { inView = list[list.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(box);
+  });
+
+  /* ---------- vision and mission cards: dots wake around the cursor and fade behind it ----------
+     Needs a real cursor; a finger, a keyboard or a "less motion" setting leaves the cards as they are. */
+  if ("ResizeObserver" in window) $$(".goal").forEach(function (card) {
+    var GAP = 22, REACH = 175;
+    var vision = card.classList.contains("vision");
+    var colour = vision ? "#364BCD" : "#FFFFFF";
+    var drift = vision ? 7 : -7;                  // the vision gathers its dots, the mission spreads them
+    var field, pen, w = 0, h = 0, cols = 0, rows = 0, warm = [], size = [];
+    var x = 0, y = 0, toX = 0, toY = 0, leanX = 0, leanY = 0, over = false, off = false, frame = 0, last = 0;
+
+    function fit() {
+      var sharp = Math.min(window.devicePixelRatio || 1, 2), wide = card.clientWidth, n;
+      if (wide !== w) { warm = []; cols = Math.ceil(wide / GAP) + 1; }
+      w = wide; h = card.clientHeight; rows = Math.ceil(h / GAP) + 1;
+      for (n = warm.length; n < cols * rows; n++) warm[n] = 0;
+      field.width = Math.round(w * sharp); field.height = Math.round(h * sharp);
+      pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+      var at = card.getBoundingClientRect(), lines = [], words = document.createRange();   // dots stay small behind the words
+      var texts = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), t;
+      while ((t = texts.nextNode())) if (t.data.trim()) { words.selectNodeContents(t); lines.push.apply(lines, words.getClientRects()); }
+      for (n = 0; n < cols * rows; n++) {
+        var px = spotX(n) + at.left, py = spotY(n) + at.top;
+        size[n] = lines.some(function (b) { return px > b.left - 14 && px < b.right + 14 && py > b.top - 11 && py < b.bottom + 11; }) ? 2 : 6;
+      }
+      wake();
+    }
+    function spotX(n) { var r = Math.floor(n / cols); return (n % cols + (r % 2 ? .5 : 0)) * GAP; }
+    function spotY(n) { return Math.floor(n / cols) * GAP + GAP / 2; }
+    function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); } }
+    function draw(now) {
+      var dt = Math.min(Math.max(now - last, 1), 50), moving = false, i;
+      var ease = function (ms) { return 1 - Math.exp(-dt / ms); };
+      var follow = ease(70), rise = ease(90), fall = ease(380), lean = ease(200);
+      last = now;
+      x += (toX - x) * follow; y += (toY - y) * follow;
+      if (Math.abs(toX - x) + Math.abs(toY - y) > .3) moving = true;
+      pen.clearRect(0, 0, w, h); pen.fillStyle = colour; pen.beginPath();
+      for (i = 0; i < cols * rows; i++) {
+        var px = spotX(i), py = spotY(i);
+        var dx = x - px, dy = y - py, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var near = over && d < REACH ? 1 - d / REACH : 0, want = near * near * (3 - 2 * near);
+        var step = (want - warm[i]) * (want > warm[i] ? rise : fall);
+        warm[i] += step;
+        if (Math.abs(step) > .0008) moving = true;
+        if (warm[i] < .02) continue;
+        var s = .5 + warm[i] * size[i], k = drift * warm[i] / d;
+        pen.moveTo(px + dx * k + s, py + dy * k); pen.arc(px + dx * k, py + dy * k, s, 0, 6.2832);
+      }
+      pen.fill();
+      if (!vision) {
+        var goX = over ? (toX / w - .5) * 84 : 0, goY = over ? (toY / h - .5) * 56 : 0;
+        leanX += (goX - leanX) * lean; leanY += (goY - leanY) * lean;
+        if (Math.abs(goX - leanX) + Math.abs(goY - leanY) > .1) moving = true;
+        card.style.setProperty("--lean-x", leanX.toFixed(1) + "px"); card.style.setProperty("--lean-y", leanY.toFixed(1) + "px");
+      }
+      frame = moving ? requestAnimationFrame(draw) : 0;
+    }
+    function track(e) {
+      if (off || e.pointerType === "touch" || calm.matches) { over = false; return; }
+      if (!field) {
+        field = document.createElement("canvas"); field.className = "goal-field"; field.setAttribute("aria-hidden", "true");
+        pen = field.getContext("2d");
+        if (!pen) { off = true; return; }
+        card.appendChild(field); fit(); new ResizeObserver(fit).observe(card);
+      }
+      var at = card.getBoundingClientRect();
+      toX = e.clientX - at.left; toY = e.clientY - at.top;
+      if (!over) { over = true; x = toX; y = toY; }
+      wake();
+    }
+    card.addEventListener("pointermove", track);
+    card.addEventListener("pointerleave", function () { over = false; if (field) wake(); });
+  });
+
+  /* ---------- our journey: a road from pin to pin ----------
+     Desktop: hover a stop, or follow the road with the cursor; a click keeps that stop.
+     Phone: the road fills as the page scrolls; a tap jumps to a stop. Keyboard: Tab moves from pin to pin. */
+  if ("ResizeObserver" in window) $$(".way").forEach(function (way) {
+    var stops = $$("li", way), pins = $$(".pin", way), wide = window.matchMedia("(min-width: 60rem)");
+    var NS = "http://www.w3.org/2000/svg", STEP = 5;
+    var svg = make("svg"), ground = make("g", "#DDDDE5"), road = make("path", "#D9DAE4"), done = make("path", "#FED700"), line = make("path", "none"), cart = make("g");
+    var ruler = make("path"), spots = [], at = [], total = 0;
+    var kept = stops.length - 1, peek = null, goal = 0, now = 0, speed = 0, seen = false, tapped = -1, frame = 0, last = 0, reached = -2, first = true;
+
+    function make(tag, fill) { var n = document.createElementNS(NS, tag); if (fill) n.setAttribute("fill", fill); return n; }
+    svg.setAttribute("class", "route"); svg.setAttribute("aria-hidden", "true");
+    line.setAttribute("stroke", "#fff"); line.setAttribute("stroke-width", "2.5"); line.setAttribute("stroke-dasharray", "9 11"); line.setAttribute("stroke-linecap", "round");
+    cart.innerHTML = '<circle r="15" fill="#1A1A2E" stroke="#fff" stroke-width="3"/><path d="M-5.500-6.500 8 0-5.500 6.500-2.500 0Z" fill="#FED700" stroke="#FED700" stroke-width="1.500" stroke-linejoin="round"/>';
+    [ground, road, done, line, cart].forEach(function (n) { svg.appendChild(n); });
+    way.insertBefore(svg, way.firstChild);
+
+    /* the road: measured from where the pins stand, so it fits any width and any text size */
+    function lay() {
+      var left = way.getBoundingClientRect().left, room = root.clientWidth, h = way.offsetHeight, big = wide.matches;
+      var tips = pins.map(function (p, i) { return { x: stops[i].offsetLeft + p.offsetLeft + p.offsetWidth / 2 + left, y: stops[i].offsetTop + p.offsetTop + p.offsetHeight + way.firstElementChild.nextElementSibling.offsetTop }; });
+      var a = tips[0], z = tips[tips.length - 1], place, d, i, k, p, q, n;
+      svg.setAttribute("width", room); svg.setAttribute("height", h); svg.setAttribute("viewBox", "0 0 " + room + " " + h); svg.style.left = -left + "px";
+      d = big ? "M-30 " + (a.y + 46) + "C" + a.x * .35 + " " + (a.y + 34) + " " + a.x * .55 + " " + a.y + " " + a.x + " " + a.y : "M" + a.x + " " + (a.y - 2) + "L" + a.x + " " + a.y;
+      place = at.length ? toPlace(now) : null; at = [];
+      tips.forEach(function (t, i) {
+        if (i) {
+          p = tips[i - 1]; k = big ? (t.x - p.x) * 1.12 : (t.y - p.y) * .55;
+          d += big ? "C" + (p.x + k) + " " + p.y + " " + (t.x - k) + " " + t.y + " " + t.x + " " + t.y : "C" + p.x + " " + (p.y + k) + " " + t.x + " " + (t.y - k) + " " + t.x + " " + t.y;
+        }
+        ruler.setAttribute("d", d); at.push(ruler.getTotalLength());
+      });
+      var words = stops[stops.length - 1].querySelector("h3 + p"), exit = Math.max(z.y + 52, stops[stops.length - 1].offsetTop + words.offsetTop + words.offsetHeight + 26);
+      d += big ? "C" + (z.x + (room - z.x) * .5) + " " + z.y + " " + (z.x + (room - z.x) * .6) + " " + (z.y - 34) + " " + (room + 30) + " " + (z.y - 38) : "L" + z.x + " " + Math.max(z.y, exit - 36) + "C" + z.x + " " + (exit + 10) + " " + (z.x + 60) + " " + (exit + 6) + " " + (room + 30) + " " + exit;
+      ruler.setAttribute("d", d); line.setAttribute("d", d); total = ruler.getTotalLength(); spots = [];
+      for (i = 0, n = Math.ceil(total / STEP); i <= n; i++) { q = ruler.getPointAtLength(total * i / n); spots.push({ x: q.x, y: q.y, l: total * i / n }); }
+      spots.forEach(function (s, i) {
+        var b = spots[Math.max(i - 1, 0)], c = spots[Math.min(i + 1, spots.length - 1)], m = Math.hypot(c.x - b.x, c.y - b.y) || 1;
+        s.nx = -(c.y - b.y) / m; s.ny = (c.x - b.x) / m;
+        s.w = big ? Math.max(3, 9 + (s.y - z.y) / Math.max(a.y - z.y, 1) * 15) : 11;       // wide up close, narrow in the distance
+      });
+      ground.innerHTML = tips.map(function (t, i) { var r = pins[i].offsetWidth * .3; return '<ellipse cx="' + t.x + '" cy="' + t.y + '" rx="' + r + '" ry="' + r * .28 + '" fill="#1A1A2E" fill-opacity=".16"/>'; }).join("");
+      road.setAttribute("d", ribbon(total)); svg.insertBefore(line, cart); svg.insertBefore(ground, cart);
+      aim(); if (calm.matches || !wide.matches && !seen) now = goal; else if (place !== null) now = fromPlace(place);
+      paint(); wake();
+    }
+    /* progress counted in stops, so a resized window or a turned phone keeps its place */
+    function toPlace(l) { for (var i = 0; i < at.length; i++) if (l < at[i]) { var b = i ? at[i - 1] : 0; return i - 1 + (l - b) / (at[i] - b); } return at.length - 1; }
+    function fromPlace(u) { var i = Math.floor(u) + 1, b = i ? at[i - 1] : 0; return i < at.length ? b + (u - i + 1) * (at[i] - b) : at[at.length - 1]; }
+    function spot(l) {
+      var i = Math.min(Math.floor(l / total * (spots.length - 1)), spots.length - 2), a = spots[i], b = spots[i + 1], t = (l - a.l) / (b.l - a.l);
+      return { i: i, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, nx: a.nx, ny: a.ny, w: a.w + (b.w - a.w) * t };
+    }
+    function ribbon(l) {
+      var e = spot(l), list = spots.slice(0, e.i + 1).concat(e), one = [], two = [];
+      list.forEach(function (s) { one.push((s.x + s.nx * s.w).toFixed(1) + " " + (s.y + s.ny * s.w).toFixed(1)); two.unshift((s.x - s.nx * s.w).toFixed(1) + " " + (s.y - s.ny * s.w).toFixed(1)); });
+      return "M" + one.join("L") + "L" + two.join("L") + "Z";
+    }
+    function paint() {
+      var s = spot(now), size = Math.min(1.1, Math.max(.72, s.w / 18)), newest = -1;
+      size *= Math.max(0, Math.min(1, (Math.min.apply(null, at.map(function (l) { return Math.abs(l - now); })) - 8) / 26));   // tucks in behind a pin
+      done.setAttribute("d", ribbon(now));
+      cart.setAttribute("transform", "translate(" + s.x.toFixed(1) + " " + s.y.toFixed(1) + ") scale(" + size.toFixed(2) + ") rotate(" + (Math.atan2(-s.nx, s.ny) * 180 / Math.PI).toFixed(1) + ")");
+      at.forEach(function (l, i) { if (now >= l - 8) newest = i; });
+      if (newest !== reached) { reached = newest; stops.forEach(function (li, i) { li.classList.toggle("on", i <= newest); li.classList.toggle("here", i === newest); }); }
+    }
+    function aim() {
+      if (peek !== null) goal = typeof peek === "number" ? at[peek] : peek.l;
+      else if (wide.matches || calm.matches || tapped >= 0) goal = at[kept];
+      else {
+        var y = window.innerHeight * .62 - way.getBoundingClientRect().top, best = 0;
+        spots.forEach(function (s, i) { if (s.l <= at[at.length - 1] && s.y <= y) best = i; });
+        goal = spots[best].l;
+      }
+      goal = Math.min(goal, at[at.length - 1]);          // the road goes on after today; the journey so far does not
+    }
+    function wake() { if (!frame && seen && Math.abs(goal - now) + Math.abs(speed) > .4) { last = performance.now(); frame = requestAnimationFrame(drive); } }
+    function drive(t) {
+      var dt = Math.min(Math.max(t - last, 1), 40) / 1000, pull = first && wide.matches ? 11 : 34, i;
+      last = t;
+      if (calm.matches) { now = goal; speed = 0; }
+      for (i = 0; i < 4; i++) { speed += (pull * (goal - now) - 2 * Math.sqrt(pull) * speed) * dt / 4; now += speed * dt / 4; }
+      if (Math.abs(goal - now) < .4 && Math.abs(speed) < 3) { now = goal; speed = 0; first = false; }
+      now = Math.max(0, Math.min(now, at[at.length - 1])); paint();
+      frame = now === goal ? 0 : requestAnimationFrame(drive);
+    }
+    function look(p) { peek = p; first = first && p === null; aim(); wake(); }
+    function keep(i) { kept = i; tapped = window.scrollY; pins.forEach(function (p, n) { p.setAttribute("aria-pressed", String(n === i)); }); first = false; aim(); wake(); }
+
+    way.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !wide.matches || !seen) return;
+      var li = e.target.closest("li"), box, x, y, best = null, gap = 70;
+      box = svg.getBoundingClientRect(); x = e.clientX - box.left; y = e.clientY - box.top;
+      spots.forEach(function (s) { var d = Math.hypot(s.x - x, s.y - y); if (d < gap) { gap = d; best = s; } });
+      look(li && (e.target.closest(".pin") || !best || gap > best.w + 8) ? stops.indexOf(li) : best);
+    });
+    way.addEventListener("pointerleave", function () { look(null); });
+    pins.forEach(function (p, i) {
+      p.addEventListener("focus", function () { if (p.matches(":focus-visible")) look(i); });
+      p.addEventListener("blur", function () { look(null); });
+    });
+    way.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) keep(stops.indexOf(li)); });
+    window.addEventListener("scroll", function () {
+      if (wide.matches || !seen) return;
+      if (tapped >= 0 && Math.abs(window.scrollY - tapped) > 40) tapped = -1;
+      aim(); wake();
+    }, { passive: true });
+    new ResizeObserver(lay).observe(way);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+    new IntersectionObserver(function (list, me) {
+      if (!list[list.length - 1].isIntersecting) return;
+      me.disconnect(); seen = true; aim(); wake();
+    }, { threshold: .3 }).observe(way);
   });
 
   window.addEventListener("load", function () { requestAnimationFrame(function () { root.classList.add("glide"); }); });

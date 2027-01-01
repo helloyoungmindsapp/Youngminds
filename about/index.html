@@ -43,11 +43,12 @@
 
   <header class="site-head" id="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.webp" width="598" height="111" alt="" /></a>
+      <a class="brand" href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.svg" width="731" height="169" alt="" /></a>
       <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/">Home</a>
         <a href="/#whats-on" data-nav="whats-on">What’s on</a>
         <a href="/about/" aria-current="page">About</a>
+        <a href="/contact/" data-link="contact">Contact</a>
       </nav>
       <a class="login" href="https://youngminds-app.wise.live/login" data-link="login">Login</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu <svg class="ico m-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico m-close" aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -56,13 +57,16 @@
 
   <main id="main">
     <section class="about-hero" data-no-float aria-label="Introduction">
-      <span class="ring" aria-hidden="true"></span>
       <div class="wrap">
         <div>
-          <h1><span><span class="unit">Schools prepare</span> <span class="unit">students for jobs.</span></span> <span>We prepare them to <span class="mark">innovate and build startups.</span></span></h1>
+          <h1><span class="ah-open">Schools prepare students for jobs.</span> <span class="ah-main"><span>We prepare them</span> <span>to <span class="ah-blue">innovate</span> and</span> <span><span class="mark ah-swipe">build startups.</span></span></span></h1>
           <p class="lead">Building an Innovation &amp; Entrepreneurship Ecosystem for School Students</p>
+          <a class="ah-down" href="#why-title"><span class="ah-down-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>Why we started</a>
         </div>
-        <img src="/site/img/tinkercamp-group-1200.webp" srcset="/site/img/tinkercamp-group-640.webp 640w, /site/img/tinkercamp-group-800.webp 800w, /site/img/tinkercamp-group-1200.webp 1200w" sizes="(min-width: 60rem) 46vw, 92vw" width="1200" height="720" fetchpriority="high" alt="Students and mentors at a TinkerCamp, giving a thumbs up" />
+        <div class="ah-photo">
+          <img src="/site/img/tinkercamp-group-1200.webp" srcset="/site/img/tinkercamp-group-640.webp 640w, /site/img/tinkercamp-group-800.webp 800w, /site/img/tinkercamp-group-1200.webp 1200w" sizes="(min-width: 84rem) 672px, (min-width: 60rem) 50vw, 92vw" width="1200" height="720" fetchpriority="high" alt="Students and mentors at a TinkerCamp, giving a thumbs up" />
+          <svg class="ah-sparks" viewBox="0 0 64 64" aria-hidden="true"><path d="M11 29Q11.500 17 16.500 6M27 38Q36 24 48.500 14.500M37 53.500Q47.500 47.500 59.500 45.500"/></svg>
+        </div>
       </div>
     </section>
 
@@ -73,7 +77,7 @@
           <h2 id="why-title">Why we <span class="mark">started</span></h2>
           <blockquote><p>“Ten years inside real schools and government innovation programs. I kept seeing the same thing — curious children with nowhere to put that curiosity. YoungMinds is what I kept wishing existed.”</p></blockquote>
           <p class="by"><b>Mubassir MK</b>Founder &amp; CEO, YoungMinds.app<br />Certified Regional Mentor of Change, AIM, NITI Aayog</p>
-          <p class="row"><a class="link" href="https://www.linkedin.com/in/mubassirmk/" data-link="founderLinkedin" target="_blank" rel="noopener">Connect on LinkedIn</a> <a class="link" href="/#team">Meet the team<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="row"><a class="btn" href="https://www.linkedin.com/in/mubassirmk/" data-link="founderLinkedin" target="_blank" rel="noopener"><svg class="btn-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 9h3.9v12H3.5Z"/><circle cx="5.45" cy="5.2" r="2.25" fill="currentColor"/><path fill="currentColor" d="M9.8 9h3.7v1.7c.6-1.1 1.9-2 3.8-2 3.5 0 4.2 2.2 4.2 5.3v7h-3.9v-6.3c0-1.5-.1-2.9-1.9-2.9s-2 1.4-2 2.8V21H9.8Z"/></svg>Connect on LinkedIn</a> <a class="link" href="/#team">Meet the team<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </div>
     </section>
@@ -90,7 +94,7 @@
         <div class="goal mission">
           <div class="goal-say"><h2>Our mission</h2><p><strong>1 million</strong> YoungPreneurs by 2031</p></div>
           <details>
-            <summary>How can my child take part?<span class="disc" aria-hidden="true"><span class="plus"></span></span></summary>
+            <summary>How can students take part?<span class="disc" aria-hidden="true"><span class="plus"></span></span></summary>
             <div class="goal-more"><p>In YoungPreneur, students spend 100 days testing a startup idea with a mentor and preparing for Investor Pitch Day.</p><a class="link" href="/youngpreneur/" data-link="youngpreneur">Explore YoungPreneur<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </details>
         </div>
@@ -112,19 +116,19 @@
     <section class="section warm" aria-labelledby="journey-title">
       <div class="wrap">
         <h2 id="journey-title">Our <span class="mark">journey</span></h2>
-        <ol class="time">
-          <li><p class="when">2022</p><h3>YoungMinds begins</h3><p>YM Innovations starts in Kozhikode, Kerala.</p></li>
-          <li><p class="when">Since then</p><h3>Camps and mentoring</h3><p>Children build at our camps, and weekly mentoring goes online.</p></li>
-          <li><p class="when">2026</p><h3>TinkerGram</h3><p>A free community opens for young makers.</p></li>
-          <li><p class="when">2027</p><h3>A different future</h3><p>Four ways for any child to start.</p></li>
-        </ol>
+        <div class="way"><ol class="time">
+          <li><p class="when">2022</p><h3>YoungMinds begins</h3><p>YM Innovations starts in Kozhikode, Kerala.</p><button class="pin" type="button" aria-pressed="false" aria-label="2022, YoungMinds begins"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 35h12M19 41h10M18 30c0-4-6-7-6-14a12 12 0 0 1 24 0c0 7-6 10-6 14Z"/></svg></button></li>
+          <li><p class="when">Since then</p><h3>Camps and mentoring</h3><p>Children build at our camps, and weekly mentoring goes online.</p><button class="pin" type="button" aria-pressed="false" aria-label="Since then, Camps and mentoring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 8a10 10 0 0 0-9 14L7 35a4 4 0 0 0 6 6l13-13a10 10 0 0 0 13-13l-6 6-6-1-1-6 6-6a10 10 0 0 0-3 0Z"/></svg></button></li>
+          <li><p class="when">2026</p><h3>TinkerGram</h3><p>A free community opens for young makers.</p><button class="pin" type="button" aria-pressed="false" aria-label="2026, TinkerGram"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 22a6.5 6.5 0 1 0 0-13 6.500 6.500 0 0 0 0 13ZM6 39c0-8 4.500-12 12-12s12 4 12 12M31 9.500a6.500 6.500 0 0 1 0 12M35 28c5 1.500 8 5 8 11"/></svg></button></li>
+          <li><p class="when">2027</p><h3>A different future</h3><p>Four ways for any child to start.</p><button class="pin" type="button" aria-pressed="true" aria-label="2027, A different future"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 16.500c-1.500 1.260-2 5-2 5s3.740-.5 5-2c.710-.840.700-2.130-.090-2.910a2.180 2.180 0 0 0-2.910-.090Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.950A12.880 12.880 0 0 1 22 2c0 2.720-.780 7.500-6 11a22.350 22.350 0 0 1-4 2Z"/><path d="M9 12H4s.550-3.030 2-4c1.620-1.080 5 0 5 0"/><path d="M12 15v5s3.030-.550 4-2c1.080-1.620 0-5 0-5"/></svg></button></li>
+        </ol></div>
       </div>
     </section>
 
     <section class="section again" data-no-float aria-labelledby="again-title">
       <div class="wrap">
         <h2 id="again-title">Ready to take the <span class="mark">first step?</span></h2>
-        <div class="row"><a class="btn btn-yellow" href="/#programs">Build a different future<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20read%20your%20story.%20Could%20you%20help%20me%20choose%20a%20starting%20point%20for%20my%20child%3F" data-link="wa:story" target="_blank" rel="noopener">Talk to a mentor<span class="vh"> on WhatsApp</span></a></div>
+        <div class="row"><a class="btn btn-yellow" href="/#programs">Build a different future<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20read%20your%20story.%20Could%20you%20help%20us%20choose%20a%20starting%20point%3F" data-link="wa:story" target="_blank" rel="noopener">Talk to a mentor<span class="vh"> on WhatsApp</span></a></div>
       </div>
     </section>
   </main>
@@ -133,7 +137,7 @@
     <div class="wrap">
       <div class="foot-top">
         <div class="foot-brand">
-          <a href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo.webp" width="598" height="111" loading="lazy" alt="" /></a>
+          <a href="/" aria-label="YoungMinds.app home"><img src="/site/img/youngminds-logo-plain.svg" width="635" height="115" loading="lazy" alt="" /></a>
           <p>An innovation and entrepreneurship ecosystem for school students. We are working towards 1&nbsp;million YoungPreneurs by 2031.</p>
           <div class="social">
           <a href="https://www.facebook.com/profile.php?id=61584487161066" data-link="facebook" target="_blank" rel="noopener" aria-label="YoungMinds.app on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path class="k" fill="#fff" d="M13.3 22.4v-7.6h2.5l.4-2.9h-2.9v-1.8c0-.85.3-1.45 1.5-1.45h1.5V6.1c-.3-.05-1.2-.1-2.2-.1-2.2 0-3.7 1.35-3.7 3.75v2.15H8v2.9h2.4v7.6Z"/></svg></a>
@@ -157,13 +161,14 @@
             <li><a href="/about/">About</a></li>
             <li><a href="/#reviews">Reviews</a></li>
             <li><a href="/#faqs">FAQs</a></li>
-            <li><a href="https://wa.me/919496040431?text=Hi%20YoungMinds%2C%20I%20would%20like%20to%20know%20more." data-link="wa:hello" target="_blank" rel="noopener">Contact on WhatsApp</a></li>
+            <li><a href="/contact/" data-link="contact">Contact us</a></li>
           </ul>
         </nav>
       </div>
       <div class="legal">
-        <p>© <span data-year>2026</span> YM Innovations Pvt Ltd</p>
+        <p>© <span data-year>2027</span> YM Innovations Pvt Ltd</p>
         <a href="/privacy-policy/" data-link="privacy">Privacy policy</a>
+        <a href="/terms-and-conditions/" data-link="terms">Terms &amp; conditions</a>
       </div>
     </div>
   </footer>
