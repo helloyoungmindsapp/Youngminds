@@ -123,7 +123,6 @@
       box.addEventListener("close", function () {
         video.pause(); video.removeAttribute("src"); video.load();
         if (from) from.focus({ preventScroll: true });
-        float();
       });
       video.addEventListener("loadedmetadata", function () {
         if (video.videoWidth) box.style.setProperty("--shape", video.videoWidth / video.videoHeight);
@@ -151,7 +150,6 @@
         box.showModal();
         var p = video.play();
         if (p) p.catch(function (err) { if (err && err.name === "NotSupportedError") failed(); });
-        float();
       });
     });
   })();
@@ -528,17 +526,48 @@
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
 
-  /* ---------- floating WhatsApp: hidden wherever it would get in the way ---------- */
-  var floater = $(".float"), busy = new Set();
-  function float() {
-    if (floater) floater.classList.toggle("show", busy.size === 0 && !$(".player[open]"));
-  }
-  if (floater && "IntersectionObserver" in window) {
-    floater.hidden = false;
-    var seen = new IntersectionObserver(function (list) {
-      list.forEach(function (e) { if (e.isIntersecting) busy.add(e.target); else busy.delete(e.target); });
-      float();
-    });
-    $$("[data-no-float]").forEach(function (n) { busy.add(n); seen.observe(n); });
-  }
+  /* ---------- web chat (Convyflow): its round button steps aside while one of our buttons is underneath it ---------- */
+  (function () {
+    if (!$('script[src*="/webchat/embed.js"]') || !("IntersectionObserver" in window)) return;
+    var under = new Set(), watch, wait;
+    function bubble() {
+      var host = document.getElementById("convyflow-widget");
+      return host && host.shadowRoot && host.shadowRoot.querySelector(".cf-bubble");
+    }
+    function settle() {
+      var b = bubble();
+      if (!b) return;
+      var away = under.size > 0 && b.getRootNode().activeElement !== b;
+      b.style.transition = "transform .25s, box-shadow .25s, opacity .18s, visibility .18s";
+      b.style.opacity = away ? "0" : "";
+      b.style.visibility = away ? "hidden" : "";
+    }
+    function start() {
+      var edge = window.innerWidth <= 480 ? 16 : 24, far = edge + 56 + 4, near = edge - 4;   // the button is 56px wide
+      if (watch) watch.disconnect();
+      under.clear();
+      watch = new IntersectionObserver(function (list) {
+        list.forEach(function (e) { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+        settle();
+      }, { rootMargin: (far - window.innerHeight) + "px " + -near + "px " + -near + "px " + (far - document.documentElement.clientWidth) + "px" });
+      $$(".btn, .link, .nav a, .pager button").forEach(function (n) { watch.observe(n); });
+    }
+    start();
+    window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(start, 150); });
+    // closing the chat on a phone puts the page back where it was: jump there, do not glide down from the top
+    document.addEventListener("click", function (e) { root.classList.toggle("glide", e.target.id !== "convyflow-widget"); }, true);
+    function found() {
+      var b = bubble(), look = document.createElement("style");
+      if (!b) return false;
+      // theirs has no keyboard focus ring, and on short laptop screens the phone number field was out of sight
+      look.textContent = ".cf-bubble:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }" +
+        "@media (min-width: 481px) and (max-height: 760px) { .cf-prechat__header { padding: 18px 24px 8px; } .cf-prechat__title { font-size: 20px; margin-bottom: 2px; }" +
+        " .cf-prechat__title br { display: none; } .cf-prechat__form-content { gap: 8px; } .cf-prechat__form-footer { padding-top: 4px; } .cf-prechat__submit { padding: 10px; } }";
+      b.getRootNode().appendChild(look);
+      settle();
+      return true;
+    }
+    // the chat may load before or after this file
+    if (!found()) new MutationObserver(function (list, mo) { if (found()) mo.disconnect(); }).observe(document.body, { childList: true });
+  })();
 })();

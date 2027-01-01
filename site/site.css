@@ -199,6 +199,7 @@ summary { cursor: pointer; }
 }
 
 .unsure { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .6rem; margin-top: clamp(.25rem, calc(1.3 * var(--v)), 1.25rem); color: var(--ink); font-weight: 500; font-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); }
+@media (max-width: 30rem) { .unsure { justify-content: flex-start; } }   /* keeps the link clear of the chat button */
 
 /* ---------- announcement and proof ---------- */
 [data-when] { display: none; }
@@ -604,15 +605,12 @@ html:not(.js) .needs-js { display: none; }
 .foot :focus-visible { outline-color: var(--ink); }
 .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: clamp(1.25rem, 2.6vw, 2rem); padding-top: .75rem; border-top: 1.5px solid var(--ink); font-size: .9375rem; font-weight: 500; }
 .legal a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 48rem) { .with-chat { padding-bottom: 5.5rem; } }   /* room for the chat button under the last links */
 @media (min-width: 56rem) { .foot-top { grid-template-columns: 6fr 3fr 3fr; } .foot-brand { grid-column: auto; } }
 
-/* floating WhatsApp: only where no other WhatsApp link or player is on screen */
-.float { position: fixed; z-index: 30; right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #0F7F47; color: #fff; box-shadow: 0 10px 22px -10px rgb(26 26 46 / 60%); visibility: hidden; opacity: 0; transform: translateY(.5rem); transition: opacity var(--ease), transform var(--ease), visibility var(--ease); }
-.float.show { visibility: visible; opacity: 1; transform: none; }
-/* on wide screens it sits in the margin, clear of the text column */
-@media (min-width: 75rem) { .float { width: 3rem; height: 3rem; right: max(.25rem, calc((50vw - 42.5rem) / 2)); } }
-.float:hover { background: #0B6A3A; }
-.float svg { width: 1.875rem; height: 1.875rem; }
+/* ---------- web chat (Convyflow) ---------- */
+/* the open chat stays below the menu bar; phones use their own full-width sheet */
+@media (min-width: 30.0625rem) { #convyflow-widget { --cf-window-height: clamp(20rem, calc(100vh - 11.25rem), 37.5rem); } }
 
 /* ---------- About page ---------- */
 .about-hero { overflow: clip; padding-block: clamp(2rem, 7vw, 6rem) clamp(2.75rem, 7.4vw, 6.5rem); }
@@ -754,4 +752,4 @@ html:not(.js) .needs-js { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-@media print { .site-head { position: static; } .float, .pager { display: none; } }
+@media print { .site-head { position: static; } .pager, #convyflow-widget { display: none !important; } }
