@@ -39,7 +39,7 @@ window.YM_SITE = {
     signup: "https://youngminds-app.wise.live/signup",
     privacy: "/privacy-policy/",
     founderLinkedin: "https://www.linkedin.com/in/mubassirmk/",
-    facebook: "https://www.facebook.com/youngminds.app1",
+    facebook: "https://www.facebook.com/profile.php?id=61584487161066",
     instagram: "https://www.instagram.com/youngminds.app",
     linkedin: "https://www.linkedin.com/company/youngmindsapp",
     youtube: "https://www.youtube.com/@youngminds_app",
@@ -47,7 +47,7 @@ window.YM_SITE = {
 
   /* ---------------- WHAT'S ON ----------------
      Drives the "What's on" menu item, the dark announcement strip and the
-     "Running now and coming soon" cards on both pages.
+     "Opportunities for young minds" cards on the homepage.
 
      enabled   false removes the item everywhere. When all three are false
                the whole section and its menu link disappear.

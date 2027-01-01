@@ -63,6 +63,16 @@
     window.matchMedia("(min-width: 48rem)").addEventListener("change", function () { set(false); });
   })();
 
+  /* ---------- Home, on the homepage itself: glide back to the top ---------- */
+  $$("a[data-top]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);   // campaign tags stay
+    });
+  });
+
   /* ---------- only one thing plays at a time (the silent mentoring clip aside) ---------- */
   document.addEventListener("play", function (e) {
     if (e.target.muted) return;
