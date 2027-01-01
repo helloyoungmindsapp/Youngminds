@@ -31,7 +31,6 @@ window.YM_SITE = {
     innovationSchool: "/innovation-school/",
     innovationSchoolFees: "/innovation-school/#fees",
     innovationSchoolDemo: "/innovation-school/#demo",
-    youngFounders: "/100-young-founders/",
     grantForm: "https://forms.gle/GDSxtbARGofUtgaR9",
     tinkerAtHome: "https://my.youngminds.app/store/",
     tinkergram: "https://www.tinkergram.org/",
