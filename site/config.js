@@ -16,7 +16,6 @@ window.YM_SITE = {
   whatsappNumber: "919496040431",
   whatsappMessages: {
     choose: "Hi YoungMinds, could you help me choose a starting point for my child?",
-    tinker: "Hi YoungMinds, which Tinker@Home sessions can my child join?",
     grant: "Hi YoungMinds, I have a question about the Innovation Grant.",
     seed: "Hi YoungMinds, could you tell me about the seed fund for student startups?",
     question: "Hi YoungMinds, I have a question before my child joins.",
@@ -34,6 +33,7 @@ window.YM_SITE = {
     innovationSchoolDemo: "/innovation-school/#demo",
     youngFounders: "/100-young-founders/",
     grantForm: "https://forms.gle/GDSxtbARGofUtgaR9",
+    tinkerAtHome: "https://my.youngminds.app/store/",
     tinkergram: "https://www.tinkergram.org/",
     tinkergramJoin: "https://www.tinkergram.org/register/",
     login: "https://youngminds-app.wise.live/login",
@@ -45,13 +45,6 @@ window.YM_SITE = {
     linkedin: "https://www.linkedin.com/company/youngmindsapp",
     youtube: "https://www.youtube.com/@youngminds_app",
   },
-
-  /* ---------------- TINKER@HOME ----------------
-     On 31 December 2026 the store (https://my.youngminds.app/store) had no
-     Tinker@Home listing, so the button opens WhatsApp and says "Ask about
-     sessions". Paste the Tinker@Home page address below and every
-     Tinker@Home link switches to it, with the label "See sessions".         */
-  tinkerAtHomeUrl: "",
 
   /* ---------------- WHAT'S ON ----------------
      Drives the "What's on" menu item, the dark announcement strip and the

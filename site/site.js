@@ -17,16 +17,12 @@
   }
   $$("[data-link]").forEach(function (a) {
     var key = a.getAttribute("data-link");
-    if (key === "tinkerAtHome") {
-      a.href = C.tinkerAtHomeUrl || waUrl("tinker");
-      if (C.tinkerAtHomeUrl) { a.removeAttribute("target"); $$("[data-th-hint]", a).forEach(function (n) { n.remove(); }); }
-    } else if (key.slice(0, 3) === "wa:") {
+    if (key.slice(0, 3) === "wa:") {
       a.href = waUrl(key.slice(3));
     } else if (C.links && C.links[key]) {
       a.href = C.links[key];
     }
   });
-  if (C.tinkerAtHomeUrl) $$("[data-th-label]").forEach(function (n) { n.textContent = "See sessions"; });
 
   /* ---------- offer dates ---------- */
   function sayDate(iso) {
