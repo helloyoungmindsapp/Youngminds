@@ -130,27 +130,67 @@ summary { cursor: pointer; }
 @media (max-width: 18.99rem), (max-height: 20rem) { .site-head { position: static; } html { scroll-padding-top: 1rem; } }
 @media (max-width: 21.5rem) { .brand img { width: 7.25rem; } .login, .menu-btn { padding-inline: .5rem; } }
 
-/* ---------- hero and program choice ----------
-   --v is one hundredth of the visible screen height. Spaces and sizes follow it,
-   so the headline, the question and all four choices fit one screen with room to
-   breathe: tighter on a short laptop, airier on a tall monitor. */
-.hero { --v: 1vh; position: relative; overflow: clip; padding-block: clamp(2rem, calc(7.3 * var(--v)), 5.25rem) clamp(1.25rem, calc(3 * var(--v)), 2.25rem); text-align: center; }
-@supports (height: 1svh) { .hero { --v: 1svh; } }
-.ring { position: absolute; z-index: 0; border: 3.25rem solid var(--mist); border-radius: 50%; width: 24rem; aspect-ratio: 1; right: -9rem; top: -9.5rem; pointer-events: none; display: none; }
-@media (min-width: 75rem) { .ring { display: block; } }
-.hero .wrap { position: relative; z-index: 1; }
-/* small dots at the lower left, as on the YoungPreneur page: the other end of the ring */
+/* ---------- homepage: campaign hero ----------
+   Header and hero are one yellow screen: together they fill the visible height and grow
+   when the content needs more. --v is one hundredth of that height. Yellow, blue, grid and
+   floating squares are taken from the campaign artwork. */
+.home { --sun: #FDD10C; --campaign: #3C53D7; --glass: rgb(255 255 255 / 40%); }
+.hero, .choose { --v: 1vh; }
+@supports (height: 1svh) { .hero, .choose { --v: 1svh; } }
+.home .site-head { background: var(--sun); border-bottom-color: transparent; }
+.home .brand img { width: clamp(6.25rem, calc(87vw - 12.1rem), 9rem); }
+.home .nav a:hover, .home .login:hover, .home .menu-btn:hover { background: var(--glass); }
+.home .nav a:active, .home .login:active, .home .menu-btn:active { background: rgb(255 255 255 / 60%); }
+.home .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--link); }
+.home .login, .home .menu-btn { border-color: var(--ink); background: none; }
+.home .login:hover, .home .menu-btn:hover { border-color: var(--link); color: var(--link); }
+@media (min-width: 60rem) { .home .brand img { width: 12rem; } }
+@media (max-width: 47.99rem) {
+  .home .login { border-color: transparent; }
+  .js.js .home .nav.open { background: var(--sun); border-color: transparent; }
+  .js .home .nav a { border-color: rgb(26 26 46 / 16%); }
+  .js .home .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--link); }
+}
+
+.hero { --cell: 3rem; --above: 1.25rem; --between: 1.25rem; --below: 4.75rem; position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100 * var(--v) - var(--head) - 1px); padding-block: var(--above) var(--below); overflow: clip; background: var(--sun); }
+/* the grid: two thin lines per cell, fading out above and below so the header joins without a seam */
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell), linear-gradient(rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell); -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); }
+.hero .wrap { --art: min(100vw - 2 * var(--gutter), 27rem); display: grid; justify-items: center; row-gap: var(--between); }
+.hero h1 { position: relative; width: var(--art); line-height: 1; }
+.hero h1 svg { width: 100%; height: auto; }
+/* the two floating squares of the artwork */
+.hero h1::before, .hero h1::after { content: ""; position: absolute; z-index: -1; width: 4.2%; aspect-ratio: 1; background: var(--campaign); filter: blur(2px); }
+.hero h1::before { left: 10.8%; top: 86.5%; rotate: -16deg; }
+.hero h1::after { left: 94%; top: 118%; rotate: 14deg; }
+/* phones and tablets: the picture takes the height that is left under the lettering */
+.founders { --tall: clamp(15rem, calc(100 * var(--v) - var(--head) - .594 * var(--art) - var(--above) - var(--between) - var(--below) - 1px), 34rem); position: relative; height: var(--tall); aspect-ratio: 835 / 1464; }
+.founders img { width: 100%; height: 100%; }
+/* soft contact shadow, one patch under each pair of shoes */
+.founders::before { content: ""; position: absolute; z-index: -1; inset: auto -3% -1.6%; height: 6%; background: radial-gradient(closest-side, rgb(94 66 0 / 50%), transparent) 0 0 / 59% 82% no-repeat, radial-gradient(closest-side, rgb(94 66 0 / 50%), transparent) 100% 100% / 42% 82% no-repeat; }
+.down { position: absolute; left: 50%; bottom: .625rem; display: grid; place-items: center; width: 3rem; height: 3rem; margin-left: -1.5rem; border-radius: 50%; color: var(--campaign); }
+.down svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.down:hover { color: var(--blue-deep); background: var(--glass); }
+@media (prefers-reduced-motion: no-preference) { .down svg { animation: nudge 2.4s ease-in-out infinite; } }
+@keyframes nudge { 0%, 55%, 100% { transform: none; } 28% { transform: translateY(6px); } }
+@media (min-width: 40rem) { .hero { --above: 2.5rem; --between: 1.75rem; } .hero .wrap { --art: min(100vw - 2 * var(--gutter), 34rem); } }
+@media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
+  .hero { --cell: 4.5rem; --above: 1.5rem; --below: 3.5rem; }
+  .hero .wrap { grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); align-items: center; }
+  .hero h1 { width: 100%; }
+  .hero h1::after { left: 114%; top: 58%; }
+  .founders { --tall: clamp(15rem, calc(70 * var(--v)), 47rem); left: 3%; }
+}
+
+/* ---------- program choice ---------- */
+.choose { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.choose h2 { text-align: center; scroll-margin-top: calc(var(--section) - 1rem); }
+/* small dots at the lower left, as on the YoungPreneur page */
 .facts { position: relative; }
 .facts::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw - 7.5rem); bottom: 5.5rem; width: 16.25rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(rgb(60 82 214 / 24%) 1.5px, transparent 1.5px) 0 0 / 18px 18px; pointer-events: none; }
 @media (min-width: 62rem) { .facts::before { bottom: 1rem; } }
 @media (min-width: 75rem) { .facts::before { left: calc(50% - 50vw - 9rem); width: 24rem; } }
-.hero h1 { line-height: 1; }
-.hero h1 svg { width: min(100%, 48.5rem, max(21rem, calc(94 * var(--v)))); height: auto; margin-inline: auto; overflow: visible; }
-.hero h1 > span { display: block; margin-top: clamp(.875rem, calc(2 * var(--v)), 1.25rem); font-size: clamp(1.625rem, min(1.1rem + 2.1vw, calc(5 * var(--v))), 2.75rem); text-transform: uppercase; }
-/* a quiet question: the headline above carries the only yellow on this screen */
-.hero h2 { margin-top: clamp(2.25rem, calc(8.4 * var(--v)), 5.5rem); font-size: clamp(1.3125rem, min(1rem + .9vw, calc(3.9 * var(--v))), 1.75rem); font-weight: 700; }
 
-.paths { display: grid; gap: .625rem; margin-top: clamp(1.125rem, calc(3 * var(--v)), 1.875rem); text-align: left; }
+.paths { display: grid; gap: .75rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .paths > li { display: grid; }
 .path { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: .5rem; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; color: var(--body); text-decoration: none; box-shadow: 0 14px 28px -24px rgb(26 26 46 / 35%); transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease); }
 .path-art { background: var(--tint); }
@@ -175,20 +215,19 @@ summary { cursor: pointer; }
   .path-prog { margin-top: .125rem; line-height: 1.25; } .path-fact { margin-top: 0; }
   .path h3 { font-size: 1.125rem; }
   .path-go { grid-area: 1 / 2 / span 3 / 3; width: 2.125rem; height: 2.125rem; }
-  .hero h2 { margin-top: clamp(2.25rem, calc(7.4 * var(--v)), 4.5rem); }
 }
 @media (min-width: 42rem) {
   /* picture on top; the three lines of text share rows across the cards, so they line up */
   .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
   .paths > li { grid-row: span 4; grid-template-rows: subgrid; margin-bottom: var(--gap); }
   .path { grid-row: 1 / -1; grid-template-rows: subgrid; padding-bottom: 1.25rem; }
-  .path-art { grid-column: 1 / -1; height: clamp(6.25rem, calc(13.5 * var(--v)), 10rem); }
+  .path-art { grid-column: 1 / -1; aspect-ratio: 858 / 449; }
   .path h3, .path-prog, .path-fact { grid-column: 1; margin-left: clamp(.875rem, 1.5vw, 1.25rem); }
   .path h3 { grid-column: 1 / -1; margin-right: .5rem; }
-  .path h3 { margin-top: clamp(.875rem, calc(2 * var(--v)), 1.125rem); font-size: clamp(1.125rem, .75rem + 1vw, 1.4375rem); }
+  .path h3 { margin-top: 1.125rem; font-size: clamp(1.125rem, .75rem + 1vw, 1.4375rem); }
   .path-go { grid-area: 3 / 2 / -1 / 3; margin-right: clamp(.75rem, 1.4vw, 1.125rem); }
 }
-@media (min-width: 62rem) { .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } .paths > li { margin-bottom: 0; } .path-art { height: clamp(6rem, calc(17.8 * var(--v)), 10rem); } }
+@media (min-width: 62rem) { .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } .paths > li { margin-bottom: 0; } }
 @supports not (grid-template-rows: subgrid) { .paths > li { grid-row: auto; } @media (min-width: 42rem) { .path { grid-template-rows: auto auto auto 1fr; } } }
 /* very large text: words first */
 @media (max-width: 23.39rem) { .path-go { display: none; } .path h3, .path-prog, .path-fact { grid-column: 1 / -1; } }
@@ -198,7 +237,7 @@ summary { cursor: pointer; }
   .path-fact span { white-space: normal; }
 }
 
-.unsure { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .6rem; margin-top: clamp(.25rem, calc(1.3 * var(--v)), 1.25rem); color: var(--ink); font-weight: 500; font-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); }
+.unsure { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .6rem; margin-top: clamp(.5rem, 1.6vw, 1.5rem); color: var(--ink); font-weight: 500; font-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); }
 @media (max-width: 30rem) { .unsure { justify-content: flex-start; } }   /* keeps the link clear of the chat button */
 
 /* ---------- announcement and proof ---------- */
