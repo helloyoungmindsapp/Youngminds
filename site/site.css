@@ -360,30 +360,52 @@ html:not(.js) .rail { scrollbar-width: thin; }
 html:has(.player[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- running now ---------- */
-.cards { display: grid; gap: var(--gap); margin-top: clamp(1.25rem, 2.6vw, 2rem); }
-@media (min-width: 60rem) { .cards { grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr)); } }
-.card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2.2vw, 1.75rem); padding-bottom: clamp(.75rem, 1.4vw, 1.125rem); border-radius: var(--r-lg); scroll-margin-top: calc(var(--head) + 1rem); }
+.cards {
+  /* pastels: about 10% of each brand colour in white; lines: about 28% */
+  --coral-brand: #FF3F4E; --coral-soft: #FFECED; --coral-line: #FFC9CD;
+  --mint-brand: #00A678; --mint-soft: #E6F6F2; --mint-line: #B8E6DA;
+  --indigo-brand: #3F408C; --indigo-soft: #ECECF4; --indigo-line: #C9C9DF;
+  display: grid; gap: var(--gap); margin-top: clamp(1.25rem, 2.6vw, 2rem);
+}
+.c-coral { --brand: var(--coral-brand); --soft: var(--coral-soft); --line: var(--coral-line); }
+.c-mint { --brand: var(--mint-brand); --soft: var(--mint-soft); --line: var(--mint-line); }
+.c-indigo { --brand: var(--indigo-brand); --soft: var(--indigo-soft); --line: var(--indigo-line); }
+.card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2.2vw, 1.75rem); padding-bottom: clamp(.875rem, 1.6vw, 1.25rem); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--soft); color: var(--ink); scroll-margin-top: calc(var(--head) + 1rem); transition: transform var(--ease), border-color var(--ease); }
+@media (hover: hover) { .card:hover { border-color: var(--brand); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-3px); } }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; width: 100%; }
-.card h3 { margin-top: 1rem; font-size: clamp(1.25rem, 1.15rem + .4vw, 1.4375rem); }
+.state { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .75rem; border-radius: 2rem; background: #fff; color: var(--ink); font-weight: 600; font-size: .9375rem; }
+.state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--brand); }
+.date { font-weight: 500; font-size: 1rem; }
+.card h3 { margin-top: 1.125rem; font-size: clamp(1.25rem, 1.15rem + .4vw, 1.4375rem); }
+/* the one big thing on each card: ₹10,000, ₹1 lakh, FREE */
 .sum { margin-top: .1rem; color: var(--ink); font-weight: 800; font-size: clamp(2.5rem, 2.1rem + 1.6vw, 3.375rem); line-height: 1.1; letter-spacing: -.02em; }
 .sum small { font-size: .42em; font-weight: 700; letter-spacing: 0; }
-.card > p:not(.sum) { margin-top: .5rem; }
-.date { font-weight: 500; font-size: 1rem; }
-.state { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .75rem; border-radius: 2rem; background: #fff; color: var(--ink); font-weight: 600; font-size: .9375rem; }
-.state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot, var(--green)); }
-.card-foot { margin-top: auto; padding-top: .75rem; }
-.card-apply { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-top: 1.125rem; }
-.c-yellow { background: var(--yellow); color: var(--ink); }
-.c-yellow .link, .c-line .link { color: var(--ink); }
-.c-navy { background: var(--ink); color: #D9D9E6; --dot: var(--yellow); }
-.c-navy h3, .c-navy .sum, .c-navy .link { color: #fff; }
-.c-navy :focus-visible { outline-color: var(--yellow); }
-.c-line { border: 1px solid var(--rule); background: #fff; }
-.c-line .state { background: var(--yp-bg); }
-.week { width: 100%; margin-top: .65rem; }
-.week li { padding-block: .5rem; border-top: 1px solid var(--rule); line-height: 1.35; }
+.free { text-transform: uppercase; }
+.card-body { width: 100%; margin-top: .5rem; }
+.card-body p { margin-top: .5rem; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: auto; padding-top: 1rem; }
+.card .link { color: var(--ink); }
+.card .link .ico { color: var(--brand); transition: transform var(--ease); }
+.card .link:hover .ico { transform: translateX(3px); }
+.week li { padding-block: .5rem; border-top: 1px solid var(--line); line-height: 1.35; }
 .week li:first-child { border-top: 0; }
-.week b { color: var(--ink); font-weight: 700; }
+.week b { font-weight: 700; }
+/* side by side, the cards share their rows, so badges, titles, values and buttons line up */
+@media (min-width: 44rem) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .card { margin-bottom: var(--gap); }
+  .card-foot { row-gap: 0; }
+  .card-foot .link { min-height: 3.25rem; }   /* as tall as the button, so all links share one line */
+  @supports (grid-template-rows: subgrid) { .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; justify-items: start; } .card-foot { align-self: end; } }
+}
+@media (min-width: 44rem) and (max-width: 59.99rem) {
+  html:not([data-grant="off"]) .is-tinkergram { grid-column: 1 / -1; }
+  html:not([data-grant="off"]) .is-tinkergram .week { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  html:not([data-grant="off"]) .is-tinkergram .week li { border-top: 0; }
+  html:not([data-grant="off"]) .is-tinkergram .week b { display: block; }
+}
+@media (min-width: 60rem) { .cards { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } .card { margin-bottom: 0; } }
 
 /* ---------- moving gallery: two rows, upper left, lower right ---------- */
 [data-wall] { --photo-h: 270px; --photo-p: 222px; --photo-l: 347px; --photo-gap: 16px; --photo-r: 20px; }
@@ -632,6 +654,7 @@ html:not(.js) .needs-js { display: none; }
 @media (max-width: 19.49rem) { .foot-top { grid-template-columns: minmax(0, 1fr); } }
 .foot-brand > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .foot-brand img { width: 13.5rem; max-width: 100%; }
+.home .foot-brand img { width: 12rem; }   /* same size as in the header */
 .foot-brand p { max-width: 26rem; margin-top: .875rem; font-weight: 600; font-size: .9375rem; line-height: 1.5; }
 .foot h2 { margin-bottom: .25rem; font-size: 1.125rem; letter-spacing: .6px; font-weight: 700; text-transform: uppercase; }
 .foot .as-brand { text-transform: none; letter-spacing: 0; }
