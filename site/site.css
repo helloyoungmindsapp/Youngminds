@@ -130,28 +130,29 @@ summary { cursor: pointer; }
 @media (max-width: 18.99rem), (max-height: 20rem) { .site-head { position: static; } html { scroll-padding-top: 1rem; } }
 @media (max-width: 21.5rem) { .brand img { width: 7.25rem; } .login, .menu-btn { padding-inline: .5rem; } }
 
+/* ---------- the yellow header: Home, About and Contact ---------- */
+.sunny { --sun: #FDD10C; --campaign: #3C53D7; --glass: rgb(255 255 255 / 40%); }
+.sunny .site-head { background: var(--sun); border-bottom-color: transparent; }
+.sunny .brand img { width: clamp(6.25rem, calc(87vw - 12.1rem), 9rem); }
+.sunny .nav a:hover, .sunny .login:hover, .sunny .menu-btn:hover { background: var(--glass); }
+.sunny .nav a:active, .sunny .login:active, .sunny .menu-btn:active { background: rgb(255 255 255 / 60%); }
+.sunny .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--link); }
+.sunny .login, .sunny .menu-btn { border-color: var(--ink); background: none; }
+.sunny .login:hover, .sunny .menu-btn:hover { border-color: var(--link); color: var(--link); }
+@media (min-width: 60rem) { .sunny .brand img { width: 12rem; } }
+@media (max-width: 47.99rem) {
+  .sunny .login { border-color: transparent; }
+  .js.js .sunny .nav.open { background: var(--sun); border-color: transparent; }
+  .js .sunny .nav a { border-color: rgb(26 26 46 / 16%); }
+  .js .sunny .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--link); }
+}
+
 /* ---------- homepage: campaign hero ----------
    Header and hero are one yellow screen: together they fill the visible height and grow
    when the content needs more. --v is one hundredth of that height. Yellow, blue, grid and
    floating squares are taken from the campaign artwork. */
-.home { --sun: #FDD10C; --campaign: #3C53D7; --glass: rgb(255 255 255 / 40%); }
 .hero, .choose { --v: 1vh; }
 @supports (height: 1svh) { .hero, .choose { --v: 1svh; } }
-.home .site-head { background: var(--sun); border-bottom-color: transparent; }
-.home .brand img { width: clamp(6.25rem, calc(87vw - 12.1rem), 9rem); }
-.home .nav a:hover, .home .login:hover, .home .menu-btn:hover { background: var(--glass); }
-.home .nav a:active, .home .login:active, .home .menu-btn:active { background: rgb(255 255 255 / 60%); }
-.home .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--link); }
-.home .login, .home .menu-btn { border-color: var(--ink); background: none; }
-.home .login:hover, .home .menu-btn:hover { border-color: var(--link); color: var(--link); }
-@media (min-width: 60rem) { .home .brand img { width: 12rem; } }
-@media (max-width: 47.99rem) {
-  .home .login { border-color: transparent; }
-  .js.js .home .nav.open { background: var(--sun); border-color: transparent; }
-  .js .home .nav a { border-color: rgb(26 26 46 / 16%); }
-  .js .home .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--link); }
-}
-
 .hero { --cell: 3rem; --above: 2rem; --between: 1.25rem; --below: 4.75rem; position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100 * var(--v) - var(--head) - 1px); padding-block: var(--above) var(--below); overflow: clip; background: var(--sun); }
 /* the grid: two thin lines per cell, fading out above and below so the header joins without a seam */
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell), linear-gradient(rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell); -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); }
