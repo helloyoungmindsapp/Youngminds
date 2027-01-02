@@ -21,15 +21,10 @@ window.YP_CONFIG = {
   bookingFormUrl: "#apply",
 
   /* ---------------- FULL YOUNGPRENEUR PROGRAMME (₹19,999, was ₹40,000) ----------------
-     The pricing "Apply for the full programme" button opens a WhatsApp chat with the official number
-     (contact below) and this pre-filled message the visitor can edit.
-     Also written in index.html for no-JS. Click tracking:
+     Every full-programme button scrolls to the application form on this page
+     (#apply), and the application records that interest. Click tracking:
      yp_full_programme_click (a click, not a confirmed application).
      Prices are written in index.html (pricing cards + FAQ).                 */
-  fullProgramme: {
-    whatsappMessage:
-      "Hi YoungMinds! I'm interested in joining the YoungPreneur 100-Day Full Programme (₹19,999). I'd like to know more about the enrolment process.",
-  },
 
   /* ---------------- APPLICATION FORM (#apply, apply.js) ----------------
      endpoint: the YoungPreneur Google Apps Script web app. It writes to the private

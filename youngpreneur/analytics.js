@@ -17,7 +17,7 @@
    Events (all carry page_name + page_path):
      yp_page_view                   on load
      yp_hero_cta_click              any hero button (cta_name: build_something | full_programme, offer_type, destination)
-     yp_full_programme_click        ₹19,999 "Apply" button → WhatsApp (offer_type=full_programme, cta_location, destination)
+     yp_full_programme_click        ₹19,999 "Apply" button → #apply on this page (offer_type=full_programme, cta_location, destination)
      yp_999_trial_click             ₹999 button → #apply on this page (offer_type=999_seven_day_experience, cta_location, destination)
      yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: full_programme | 999_seven_day_experience | general)
      (yp_99_session_click was retired with the ₹99 session in the Dec 2026 rebuild.)
@@ -39,8 +39,7 @@
      yp_application_submission_success  the server confirmed the application was stored
      yp_application_submission_error    interaction: network | duplicate | validation | too_many | …
 
-   A hero "Apply" click sends yp_hero_cta_click + yp_full_programme_click + yp_whatsapp_click.
-   A ₹19,999 click elsewhere sends BOTH yp_full_programme_click and yp_whatsapp_click.
+   Since Jan 2027 the ₹19,999 buttons open #apply, so they send yp_full_programme_click only, not yp_whatsapp_click.
    Compare offers with yp_full_programme_click vs yp_999_trial_click only.
    Clicks are interest only: a form submission or a WhatsApp conversation is
    NOT confirmed by these events.

@@ -34,7 +34,7 @@ the single place to edit), `app.js` (behaviour),
 | --- | --- | --- |
 | General entry | "Build something →" (hero, `data-hero="build_something"`), header "Apply now" | `#apply`, the form on this page |
 | Seven-Day Founder Experience, ~~₹2,000~~ ₹999 | "Start your 7-day experience" (`data-trial`) | `#apply` (`config.bookingFormUrl`); the application records the ₹999 interest |
-| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply for the full programme" in pricing (`data-full-wa`) | WhatsApp, official number, pre-filled message `config.fullProgramme.whatsappMessage` |
+| Full YoungPreneur Programme, ~~₹40,000~~ ₹19,999 | "Apply for the full programme" in pricing | `#apply`; the application records the full-programme interest |
 | Full YoungPreneur Programme | "Apply for YoungPreneur" (final section + mobile sticky bar) | `#apply` (still `data-offer="full_programme"`, so `yp_full_programme_click` fires) |
 | General questions | "WhatsApp us", "Chat with Us on WhatsApp" under pricing (`data-wa`) | WhatsApp, `config.contact.whatsappMessage` |
 

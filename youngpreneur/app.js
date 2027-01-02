@@ -22,8 +22,6 @@
     var n = (C.contact && C.contact.whatsappNumber) || "919496040431";
     return "https://wa.me/" + n + (msg ? "?text=" + encodeURIComponent(msg) : "");
   }
-  var fp = C.fullProgramme || {};
-  $$("a[data-full-wa]").forEach(function (a) { a.href = waLink(fp.whatsappMessage); a.target = "_blank"; a.rel = "noopener"; });
   if (C.bookingFormUrl) {
     // a section of this page (#apply) or a youngminds.app page opens in the same tab; anything else in a new tab
     var sameSite = /^#|^https:\/\/(www\.)?youngminds\.app\//.test(C.bookingFormUrl);
