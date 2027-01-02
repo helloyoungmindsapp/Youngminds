@@ -56,7 +56,7 @@
     { k: "parent_name", label: "Parent or guardian's name", err: "Enter the parent or guardian’s name.", ac: "off", max: 80 },
     { k: "parent_whatsapp", label: "Parent or guardian's WhatsApp number", err: "Enter a 10-digit Indian mobile number.", type: "tel", ac: "tel-national", max: 16 },
     { k: "email", label: "Email address", optional: true, err: "Check the email address, or leave it blank.", type: "email", ac: "email", max: 120 },
-    { k: "city_state", label: "City and state", optional: true, err: "", ac: "off", max: 100 }
+    { k: "city_state", label: "City and state", err: "Enter your city and state.", ac: "off", max: 100 }
   ];
   var MSG = {
     not_open: "Applications are paused at the moment. Please message us on WhatsApp instead.",
@@ -237,7 +237,7 @@
     if (f.k === "student_age") return +v >= 11 && +v <= 18;
     if (f.k === "parent_whatsapp") return /^[6-9][0-9]{9}$/.test(normPhone(v));
     if (f.k === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    if (/_name$/.test(f.k)) return v.length >= 2 && /[^\d\s.,'’\-_]/.test(v);
+    if (/_name$|^city/.test(f.k)) return v.length >= 2 && /[^\d\s.,'’\-_]/.test(v);
     return true;
   }
   function showField(f, ok) {
