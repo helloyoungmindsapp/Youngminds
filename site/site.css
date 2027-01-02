@@ -152,16 +152,18 @@ summary { cursor: pointer; }
   .js .home .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--link); }
 }
 
-.hero { --cell: 3rem; --above: 1.25rem; --between: 1.25rem; --below: 4.75rem; position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100 * var(--v) - var(--head) - 1px); padding-block: var(--above) var(--below); overflow: clip; background: var(--sun); }
+.hero { --cell: 3rem; --above: 2rem; --between: 1.25rem; --below: 4.75rem; position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100 * var(--v) - var(--head) - 1px); padding-block: var(--above) var(--below); overflow: clip; background: var(--sun); }
 /* the grid: two thin lines per cell, fading out above and below so the header joins without a seam */
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell), linear-gradient(rgb(108 139 247 / 20%) 1px, transparent 1px) 50% 50% / var(--cell) var(--cell); -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 80%, transparent); }
-.hero .wrap { --art: min(100vw - 2 * var(--gutter), 27rem); display: grid; justify-items: center; row-gap: var(--between); }
+.hero .wrap { --art: min(100vw - 2 * var(--gutter), 27rem); position: relative; display: grid; justify-items: center; row-gap: var(--between); }
 .hero h1 { position: relative; width: var(--art); line-height: 1; }
 .hero h1 svg { width: 100%; height: auto; }
-/* the two floating squares of the artwork */
-.hero h1::before, .hero h1::after { content: ""; position: absolute; z-index: -1; width: 4.2%; aspect-ratio: 1; background: var(--campaign); filter: blur(2px); }
+/* the floating squares of the artwork: three around the lettering, one beside the founders, all the same size */
+.hero .wrap::before, .hero h1::before, .hero h1::after, .founders::after { content: ""; position: absolute; z-index: -1; width: calc(.042 * var(--art)); aspect-ratio: 1; background: var(--campaign); filter: blur(2px); }
+.hero .wrap::before { left: 55%; top: calc(-.042 * var(--art) - .5rem); rotate: 14deg; }
 .hero h1::before { left: 10.8%; top: 86.5%; rotate: -16deg; }
 .hero h1::after { left: 94%; top: 118%; rotate: 14deg; }
+.founders::after { left: -15%; top: 64%; rotate: 14deg; }
 /* phones and tablets: the picture takes the height that is left under the lettering */
 .founders { --tall: clamp(15rem, calc(100 * var(--v) - var(--head) - .594 * var(--art) - var(--above) - var(--between) - var(--below) - 1px), 34rem); position: relative; height: var(--tall); aspect-ratio: 835 / 1464; }
 .founders img { width: 100%; height: 100%; }
@@ -175,9 +177,11 @@ summary { cursor: pointer; }
 @media (min-width: 40rem) { .hero { --above: 2.5rem; --between: 1.75rem; } .hero .wrap { --art: min(100vw - 2 * var(--gutter), 34rem); } }
 @media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
   .hero { --cell: 4.5rem; --above: 1.5rem; --below: 3.5rem; }
-  .hero .wrap { grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); align-items: center; }
+  .hero .wrap { --art: calc(.49 * min(100vw - 2 * var(--gutter), 77.5rem)); grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); align-items: center; }
   .hero h1 { width: 100%; }
+  .hero .wrap::before { left: calc(.66 * var(--art)); top: max(-.75rem, calc(50% - .44 * var(--art))); }
   .hero h1::after { left: 114%; top: 58%; }
+  .founders::after { left: 111%; top: 21%; }
   .founders { --tall: clamp(15rem, calc(70 * var(--v)), 47rem); left: 3%; }
 }
 
