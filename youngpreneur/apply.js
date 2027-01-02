@@ -140,7 +140,7 @@
       '<p class="ap-sub">Last step. Our team will use these details to contact ' + (parent ? "you" : "your parent or guardian") + " about YoungPreneur.</p>" +
       '<form class="ap-form" novalidate>' + FIELDS.map(fieldHtml).join("") +
       '<div class="ap-wide"><label class="ap-consent"><input id="ap-consent" type="checkbox"' + (S.consent ? " checked" : "") + ' aria-describedby="ap-err-consent ap-consent-note"><span>I am the parent or guardian, or I have their permission. I agree that YoungMinds may contact us about this application on WhatsApp, by phone or by email, and store these answers for that purpose.</span></label>' +
-      '<p class="ap-err" id="ap-err-consent"></p><p class="ap-note" id="ap-consent-note">We’ll ask the parent or guardian to confirm on WhatsApp first. Read our <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>' +
+      '<p class="ap-err" id="ap-err-consent"></p><p class="ap-note" id="ap-consent-note">We’ll ask the parent or guardian to confirm on WhatsApp first. Read our <a href="/privacy-policy/#applications" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>' +
       '<div class="ap-hp" aria-hidden="true"><label for="ap-website">Website</label><input id="ap-website" name="website" tabindex="-1" autocomplete="off"></div>' +
       '<div class="ap-wide"><div class="ap-msg" role="alert"></div><button class="btn btn-green btn-lg btn-block" type="submit">Submit application</button></div></form>';
 

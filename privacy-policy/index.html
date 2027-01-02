@@ -14,6 +14,7 @@
   <!--
     MAINTAINERS — keep this page true to the live setup:
     • Data retention below says 14 months: it must match GA4 → Admin → Data collection → Data retention.
+    • Applications to YoungPreneur: keep the list of fields in step with the form on /youngpreneur/.
     • If Meta Pixel (or any other tracker) is switched on in GTM, update "Services we use", the cookie
       table and the "We do not use Meta" line BEFORE publishing that GTM version.
     • Have the "Students under 18" section reviewed against the DPDP Act 2023 and its Rules.
@@ -99,7 +100,7 @@
     <div class="container">
       <span class="eyebrow">Legal</span>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 1 January 2027</p>
+      <p class="updated">Last updated: 2 January 2027</p>
     </div>
   </div>
 
@@ -112,6 +113,7 @@
         <li>On these pages, we do not use advertising cookies, advertising tracking or ad personalisation.</li>
         <li>You can change your choice at any time.</li>
         <li>If you use the chat on our homepage or <a href="/about/">About</a> page, we receive your name, your contact details and your messages so we can reply. Some replies may be written by an AI assistant.</li>
+        <li>If you apply for <a href="../youngpreneur/">YoungPreneur</a> on our website, we store the application in a private spreadsheet so our team can contact the parent or guardian. See <a href="#applications">Applications to YoungPreneur</a>.</li>
       </ul>
     </div>
 
@@ -133,6 +135,7 @@
         <li>which FAQ questions were opened, and which “Read more” links on reviews were used</li>
         <li>whether a student video was played, played halfway, or finished</li>
         <li>on the YoungPreneur page, which stops of the 100-day journey were reached or selected, and use of the student review carousels</li>
+        <li>on the YoungPreneur page, whether the application form was seen and started, which steps were completed, and whether it was sent or showed an error (never your answers or what you type)</li>
         <li>on the InnovationSchool page, which stops of the learning journey were reached or selected, which Design Thinking stages, technology areas and highlight cards were opened, and whether the fees section was viewed</li>
         <li>clicks on the “Book” buttons and the WhatsApp link, and the address of any link that takes you to another website</li>
       </ul>
@@ -149,6 +152,31 @@
         <li>Google signals and ad personalisation are turned off, and advertising cookies stay switched off even if you accept, so this data is not used to build advertising profiles.</li>
         <li>We do not use Meta (Facebook or Instagram) tracking on these pages.</li>
       </ul>
+    </section>
+
+    <section aria-labelledby="applications">
+      <!-- Keep in step with the form (youngpreneur/apply.js) and its Apps Script. Nothing is deleted
+           automatically: someone must delete old and declined rows by hand for "How long we keep it" to be true. -->
+      <h2 id="applications">Applications to YoungPreneur</h2>
+      <p>If you apply through the form on our <a href="../youngpreneur/#apply">YoungPreneur</a> page, we collect:</p>
+      <ul>
+        <li>whether a student or a parent or guardian filled in the form</li>
+        <li>the student's name and age</li>
+        <li>the parent or guardian's name and WhatsApp number</li>
+        <li>an email address, and your city and state, if you choose to give them</li>
+        <li>your answers to the three questions, and the first founder task we suggest from them</li>
+        <li>your agreement to be contacted, when you gave it, and which version of the statement you agreed to</li>
+        <li>when you applied, which button you used to reach the form, and the campaign link you came from, if any (for example <code>utm_source</code>)</li>
+      </ul>
+      <p>Nothing is sent to us until you press <strong>Submit application</strong>.</p>
+      <h3>Why we collect it</h3>
+      <p>We use it to contact the parent or guardian on WhatsApp, by phone or by email, confirm that they agree to the application, and explain the next steps.</p>
+      <h3>Where it is kept</h3>
+      <p>Applications are kept in a private Google Sheet in our Google account, which only the YoungMinds team handling applications can open. We don't send application details to Google Analytics or to any advertising service.</p>
+      <h3>If the student is under 18</h3>
+      <p>A parent or guardian must apply, or agree to the student applying. We ask the parent or guardian to confirm on WhatsApp before we go further. If they say no, we delete the application.</p>
+      <h3>How long we keep it</h3>
+      <p>We delete applications within 12 months of the date you applied. If the student joins the programme, we keep the details we need to run it. A parent or guardian can ask us to delete an application at any time: <a href="#contact">contact us</a> and mention the student's name or your reference number.</p>
     </section>
 
     <section aria-labelledby="chat">
@@ -196,6 +224,7 @@
       <h2 id="services">Services we use</h2>
       <ul>
         <li><strong>Google Analytics and Google Tag Manager</strong> (Google LLC): page analytics, as described above, only after you accept. Google may process this data outside India.</li>
+        <li><strong>Google Sheets and Google Apps Script</strong> (Google LLC): receive and store YoungPreneur applications, as described <a href="#applications">above</a>. Google may process this data outside India.</li>
         <li><strong>Convyflow</strong> (Codely.AI Private Limited): the chat on our homepage and About page, as described <a href="#chat">above</a>. It uses Microsoft Azure for hosting and AI replies. <a href="https://convyflow.com/legal/privacy/" target="_blank" rel="noopener">Convyflow's privacy policy</a>.</li>
         <li><strong>Google Fonts</strong>: our pages load their font from Google, which receives your IP address to deliver it. No cookies are set.</li>
         <li><strong>GitHub Pages</strong> (GitHub, Inc.): hosts this website. Like any web host, it may log technical information such as IP addresses for security.</li>
@@ -221,7 +250,7 @@
            A lawyer must decide whether page analytics on these pages is permitted, and on what basis, before
            the relevant provisions take effect, and whether this paragraph needs changing. Do not describe
            the site as "DPDP compliant" without that sign-off. -->
-      <p>Many visitors to our website are students aged 8 to 18, or their parents. Because of this, analytics stays off unless someone clicks Accept. We keep names and contact details out of analytics, and on these pages we do not use advertising cookies, advertising tracking or ad personalisation. If you are under 18, please decide about cookies, and use the chat, together with a parent or guardian. A parent or guardian can also contact us to ask about, or have us delete, information about their child.</p>
+      <p>Many visitors to our website are students aged 8 to 18, or their parents. Because of this, analytics stays off unless someone clicks Accept. We keep names and contact details out of analytics, and on these pages we do not use advertising cookies, advertising tracking or ad personalisation. If you are under 18, please decide about cookies, use the chat, and apply for YoungPreneur together with a parent or guardian. A parent or guardian can also contact us to ask about, or have us delete, information about their child.</p>
     </section>
 
     <section aria-labelledby="choices">
