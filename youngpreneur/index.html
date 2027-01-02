@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20270102" />
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -56,7 +56,7 @@
         <a href="#pricing">Fees</a>
         <a href="#faq">FAQs</a>
       </nav>
-      <a class="btn btn-yellow btn-sm header-cta" href="https://www.youngminds.app/100-young-founders/" data-cta="header">Apply<span class="hide-sm"> now</span></a>
+      <a class="btn btn-yellow btn-sm header-cta" href="#apply" data-cta="header">Apply<span class="hide-sm"> now</span></a>
     </div>
   </header>
 
@@ -86,7 +86,7 @@
           </div>
         </figure>
         <div class="hero-ctas">
-          <a class="btn btn-yellow btn-lg" href="https://www.youngminds.app/100-young-founders/" data-hero="build_something" data-cta="hero">Build Something <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-yellow btn-lg" href="#apply" data-hero="build_something" data-cta="hero">Build Something <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
 
@@ -186,6 +186,21 @@
             <blockquote class="v-quote">“The idea came from my grandparents. Older people don’t know how to use technology.” <span>Nehan</span></blockquote>
           </div>
         </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02a APPLICATION FORM ============
+         Rendered by apply.js. Answers go to config.application.endpoint (Google Apps Script → private Sheet). -->
+    <section class="section apply" id="apply" aria-labelledby="apply-title">
+      <div class="container">
+        <header class="section-head center">
+          <p class="eyebrow">Apply for YoungPreneur</p>
+          <h2 id="apply-title">Your startup journey <span class="u-green">starts with an idea.</span></h2>
+          <p class="lede">Tell us a little about yourself. Discover your first founder task.</p>
+        </header>
+        <div class="ap-panel" id="apply-panel" role="group" aria-labelledby="apply-title">
+          <noscript><p>The application form needs JavaScript. You can also <a href="https://wa.me/919496040431">message us on WhatsApp</a>.</p></noscript>
         </div>
       </div>
     </section>
@@ -485,7 +500,7 @@
               <li>Develop an initial concept or prototype</li>
               <li>Experience personalised mentoring</li>
             </ul>
-            <a class="btn btn-green btn-lg btn-block" href="https://www.youngminds.app/100-young-founders/" data-offer="999_seven_day_experience" data-cta="pricing" data-trial>Start your 7-day experience <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-green btn-lg btn-block" href="#apply" data-offer="999_seven_day_experience" data-cta="pricing" data-trial>Start your 7-day experience <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </div>
         <div class="price-help">
@@ -520,14 +535,14 @@
     </section>
 
     <!-- ============ 10 FINAL CTA ============ -->
-    <section class="final" id="apply" aria-labelledby="final-title">
+    <section class="final" id="final-cta" aria-labelledby="final-title">
       <div class="container final-inner">
         <div class="final-logo"><img src="assets/brand/youngpreneur-logo.svg" alt="YoungPreneur by YoungMinds.app" width="851" height="154" loading="lazy" /></div>
         <h2 id="final-title">Your first startup could start here.</h2>
         <p>Explore the YoungPreneur experience and take the first step towards building something of your own.</p>
         <div class="final-ctas">
-          <a class="btn btn-green btn-lg" href="https://www.youngminds.app/100-young-founders/" data-offer="full_programme" data-cta="final">Apply for YoungPreneur <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="https://www.youngminds.app/100-young-founders/" data-offer="999_seven_day_experience" data-cta="final" data-trial>Explore the 7-day experience</a>
+          <a class="btn btn-green btn-lg" href="#apply" data-offer="full_programme" data-cta="final">Apply for YoungPreneur <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#apply" data-offer="999_seven_day_experience" data-cta="final" data-trial>Explore the 7-day experience</a>
         </div>
       </div>
     </section>
@@ -554,7 +569,7 @@
   </footer>
 
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-    <a class="btn btn-yellow btn-block" href="https://www.youngminds.app/100-young-founders/" data-offer="full_programme" data-cta="sticky" tabindex="-1">Apply for YoungPreneur <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-yellow btn-block" href="#apply" data-offer="full_programme" data-cta="sticky" tabindex="-1">Apply for YoungPreneur <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 
   <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
@@ -565,8 +580,9 @@
     </div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="app.js" defer></script>
-  <script src="analytics.js" defer></script>
+  <script src="config.js?v=20270102"></script>
+  <script src="app.js?v=20270102" defer></script>
+  <script src="apply.js?v=20270102" defer></script>
+  <script src="analytics.js?v=20270102" defer></script>
 </body>
 </html>

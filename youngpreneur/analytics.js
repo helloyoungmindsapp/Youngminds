@@ -18,7 +18,7 @@
      yp_page_view                   on load
      yp_hero_cta_click              any hero button (cta_name: build_something | full_programme, offer_type, destination)
      yp_full_programme_click        ₹19,999 "Apply" button → WhatsApp (offer_type=full_programme, cta_location, destination)
-     yp_999_trial_click             ₹999 button → /100-young-founders/ (offer_type=999_seven_day_experience, cta_location, destination)
+     yp_999_trial_click             ₹999 button → #apply on this page (offer_type=999_seven_day_experience, cta_location, destination)
      yp_whatsapp_click              any WhatsApp link opened (cta_location, offer_type: full_programme | 999_seven_day_experience | general)
      (yp_99_session_click was retired with the ₹99 session in the Dec 2026 rebuild.)
      (yp_student_review_interaction is no longer sent: the reviews slider is not on the rebuilt page.)
@@ -30,6 +30,14 @@
      yp_video_50                    a video passed 50 %, once per video (video_id, content_type, video_location)
      yp_faq_open                    FAQ opened, once per question (faq_id)
      yp_scroll_depth                25 / 50 / 75 / 90 %
+     Application form (#apply, apply.js), added Jan 2027. The only extra value is "interaction"
+     (a step name or an error code); never an answer, name, number or email:
+     yp_application_form_view           form on screen for 1 s, once
+     yp_application_form_started        first question answered, once
+     yp_application_step_completed      interaction: step_1 | step_2 | step_3, once per step
+     yp_application_submitted           valid details sent to the server (an attempt)
+     yp_application_submission_success  the server confirmed the application was stored
+     yp_application_submission_error    interaction: network | duplicate | validation | too_many | …
 
    A hero "Apply" click sends yp_hero_cta_click + yp_full_programme_click + yp_whatsapp_click.
    A ₹19,999 click elsewhere sends BOTH yp_full_programme_click and yp_whatsapp_click.
@@ -271,6 +279,27 @@
         sx.order = i + 1; el._ypSection = sx; sectionIO.observe(el);
       });
     }, 0);
+  }
+
+  // Application form (dispatched by apply.js): step names and error codes only, never answers or contact details
+  var applySec = $("#apply"), stepSeen = {};
+  if (applySec) {
+    applySec.addEventListener("yp:application", function (e) {
+      var d = e.detail || {};
+      if (d.kind === "started") track("yp_application_form_started", {});
+      else if (d.kind === "step") { if (!stepSeen[d.detail]) { stepSeen[d.detail] = true; track("yp_application_step_completed", { interaction: d.detail }); } }
+      else if (d.kind === "submitted") track("yp_application_submitted", {});
+      else if (d.kind === "success") track("yp_application_submission_success", {});
+      else if (d.kind === "error") track("yp_application_submission_error", { interaction: d.detail });
+    });
+    var applyPanel = $("#apply-panel"), viewTimer = null;
+    if (applyPanel && "IntersectionObserver" in window) {
+      var applyIO = new IntersectionObserver(function (es) {
+        clearTimeout(viewTimer);
+        if (es[es.length - 1].isIntersecting) viewTimer = setTimeout(function () { applyIO.disconnect(); track("yp_application_form_view", {}); }, 1000);
+      }, { threshold: 0.4 });
+      applyIO.observe(applyPanel);
+    }
   }
 
   // FAQ opens — once per question per page view

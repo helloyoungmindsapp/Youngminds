@@ -12,16 +12,16 @@
    ===================================================================== */
 window.YP_CONFIG = {
   /* ---------------- SEVEN-DAY FOUNDER EXPERIENCE (₹999, was ₹2,000) ----------------
-     Since the Dec 2026 post-build brief every ₹999 button (and the hero
-     "Build something" button) goes to the 100 Young Founders page, in the
-     same tab. It replaced the Google Form (https://forms.gle/kXyv9iSWpZmeNMRKA).
-     The URL is also written in index.html (no-JS fallback).
+     Since Jan 2027 every ₹999 button scrolls to the application form on this
+     page (#apply), and the application records that the visitor came from a
+     ₹999 button. It replaced /100-young-founders/, whose campaign has ended.
+     The link is also written in index.html.
      Click tracking: yp_999_trial_click (a click, not an application).
      No refund / credit terms are shown until confirmed.                     */
-  bookingFormUrl: "https://www.youngminds.app/100-young-founders/",
+  bookingFormUrl: "#apply",
 
   /* ---------------- FULL YOUNGPRENEUR PROGRAMME (₹19,999, was ₹40,000) ----------------
-     Every "Apply" button opens a WhatsApp chat with the official number
+     The pricing "Apply for the full programme" button opens a WhatsApp chat with the official number
      (contact below) and this pre-filled message the visitor can edit.
      Also written in index.html for no-JS. Click tracking:
      yp_full_programme_click (a click, not a confirmed application).
@@ -29,6 +29,17 @@ window.YP_CONFIG = {
   fullProgramme: {
     whatsappMessage:
       "Hi YoungMinds! I'm interested in joining the YoungPreneur 100-Day Full Programme (₹19,999). I'd like to know more about the enrolment process.",
+  },
+
+  /* ---------------- APPLICATION FORM (#apply, apply.js) ----------------
+     endpoint: the YoungPreneur Google Apps Script web app. It writes to the private
+     spreadsheet "YoungPreneur – Application Responses 2027". The URL is not a secret:
+     it can only add a validated application, never read one.
+     consentVersion: change it together with the consent text in apply.js AND
+     APP.consentVersion in the Apps Script.                                         */
+  application: {
+    endpoint: "https://script.google.com/macros/s/AKfycbyjDzg5YDC4O9-RutTqdfh2EeWuN6CXcDHU-TgDVo93yW9e7xXeYDf8B0OqHQu2oq7tFg/exec",
+    consentVersion: "YP-CONSENT-2027-01-v1",
   },
 
   contact: {

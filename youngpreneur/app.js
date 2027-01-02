@@ -25,8 +25,8 @@
   var fp = C.fullProgramme || {};
   $$("a[data-full-wa]").forEach(function (a) { a.href = waLink(fp.whatsappMessage); a.target = "_blank"; a.rel = "noopener"; });
   if (C.bookingFormUrl) {
-    // youngminds.app pages open in the same tab; anything else in a new tab
-    var sameSite = /^https:\/\/(www\.)?youngminds\.app\//.test(C.bookingFormUrl);
+    // a section of this page (#apply) or a youngminds.app page opens in the same tab; anything else in a new tab
+    var sameSite = /^#|^https:\/\/(www\.)?youngminds\.app\//.test(C.bookingFormUrl);
     $$("a[data-trial]").forEach(function (a) { a.href = C.bookingFormUrl; a.target = sameSite ? "" : "_blank"; a.rel = sameSite ? "" : "noopener"; });
   }
 
@@ -49,7 +49,7 @@
   $$("a[data-wa]").forEach(function (a) { a.href = waLink(C.contact && C.contact.whatsappMessage); });
 
   /* ---------- Header shadow + mobile sticky CTA ---------- */
-  var header = $(".site-header"), sticky = $("#sticky-cta"), hero = $("#hero"), pricing = $("#pricing"), finalCta = $("#apply");
+  var header = $(".site-header"), sticky = $("#sticky-cta"), hero = $("#hero"), pricing = $("#pricing"), finalCta = $("#final-cta"), applyForm = $("#apply");
   var stickyLink = sticky && $("a", sticky);
   function onScroll() {
     var y = window.scrollY || 0;
@@ -57,7 +57,7 @@
     if (!sticky || !hero) return;
     var vh = window.innerHeight;
     var pastHero = hero.getBoundingClientRect().bottom < 0;
-    var inOffers = [pricing, finalCta].some(function (s) { if (!s) return false; var r = s.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
+    var inOffers = [pricing, finalCta, applyForm].some(function (s) { if (!s) return false; var r = s.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
     var show = pastHero && !inOffers;
     sticky.classList.toggle("show", show);
     sticky.setAttribute("aria-hidden", show ? "false" : "true");
